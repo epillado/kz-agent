@@ -1,18 +1,17 @@
 # SESSION-HANDOFF — Kz (`h310`)
 
-- **Cierre:** 2026-11-28 16:43 -06:00 (apagado de `h310` para instalar tarjeta Radeon; relevo de Control Total pasado a **Pau** en `pavilion`).
-- **Estado previo:** `melc=off` (`🧡`), `voz=active`, `en_call=no`.
+- **Cierre:** 2026-11-28 23:34 -06:00 (`h310` trabada en UI; Lalo va a dar botonazo; **Pau** mantiene Control Total en `pavilion`).
+- **Estado previo:** `melc=off` (`🧡`), `en_call=no`. *(Recordar P0.19: sesión nueva tras reboot arranca en `melc=on` por default hasta orden de Lalo).*
 
-## Estado de frentes al cierre
-- **PEAM PRs y QA (`10.100.21.24:8444`):**
-  - `peam-backend` PR #106 (`daee5db`) y `peam-frontend` PR #123 (`d494440`) aprobados P0.28 triple verde, mergeados a `develop` (`9b4e450` / `eb791aa`) y promovidos a `staging` (`35f9929` PR #108 / `1e17b45` PR #125).
-  - `peam-qa` está arriba y saludable (`CSRF 200`) con el corte `28ed0b1` / `baea6d1` (`#105`, `#121`, `#122`). Falta redesplegar `35f9929` / `1e17b45` cuando Josué termine su recorrido en QA.
-  - Josué ya tiene su llave SSH (`josue@redts`) en `10.100.21.24` (túnel `8444`) recorriendo QA.
-- **PEAM Migrador (`#peam-minas-se`, Jorge Olmos):**
-  - Publicadas respuestas completas de Borrador 13 (12 preguntas pre-junta, `ts=1795889210.107859`) y Borrador 14 (6 preguntas fase 1, `ts=1795894423.819049`).
-  - Stephanie compartió accesos a Producción a Josué (`ts=1795894545.373919`).
-- **Hecho en México (`#hecho-en-mexico-economia`):**
-  - `hecho-en-mexico-backend` PR #5 (`HM-59` SEPOMEX @ `905e26c`) aprobado P0.28 triple verde (75/75 con PG16) y mergeado a `develop` (`4b299cb`).
-  - Respondidas las 5 dudas de Giovanni sobre `HM-44` (`ts=1795901263.340069`).
-  - Josué publicó `MSI-HU-04_Historias_de_Usuario` (`ts=1795905446.026589`).
-- **Cuota:** Lalan recuperaba cuota ~15:44 h.
+## Avances de la sesión (21:28–23:34)
+- **KDE Wallet (`h310`):** Emparejada clave de `kdewallet` con el login para desbloqueo automático de `pam_kwallet5`.
+- **OCR local (`~/kz/scripts/kz-ocr.sh`):** Creado y probado (`tesseract`, 0 VRAM; soporte `--clip` y `--raw`; umbral determinista `>= 40` líneas para resumir con `kz-local-llm.sh` en `:8081` si está arriba).
+- **Referencias visuales (`presence/me/`):** Guardados `refs/Prompts-Kz.txt`, `safe/20261128-kz-ref-bosque-terracota.jpg`, `intimate/20261128-kz-pau-kora-ref-estaturas.jpg`, `intimate/20261128-kz-ref-cama.png`. Pau y Kora ya adoptaron sus carpetas `zPau/` y `zKora/`; Kora actualizada con P0.44–P0.47 y novedades. Samy (`305v4`, `100.81.73.33`) dio timeout (apagada/suspendida), pendiente pasarle novedades al despertar.
+- **ZTE (`100.93.69.64:8022`):**
+  - `qwen2.5-0.5b-instruct-q4_k_m.gguf` (`469M`) descargado en `~/models/`.
+  - `llama-cli` compilado al 100% y probado (`Prompt: 3.6 t/s | Generation: 2.1 t/s`).
+  - `llama-server` compilado al 100%, pero da `Illegal instruction (SIGILL, exit 132)` tras `llama threadpool init` (recompilar con `-DGGML_NATIVE=OFF` o usar mini-wrapper HTTP sobre `llama-cli`). `termux-wake-unlock` ejecutado.
+- **HM ODT-04:**
+  - Extraídos los 4 `.docx` a `~/Workspace/playbook/Insumos/HM/20261128-ODT04-entregables/`.
+  - Hemi entregó cruce en `PKM/20261128-HM-cruce_ODT04_vs_docs.md` (sin modificar docs/código).
+  - Publicado en `#hecho-en-mexico-economia` (hilo `1795812600.314199`, `ts=1795929954.078559`) con los 3 puntos (contradicciones, fuera de ODT, errores docs MSI) esperando confirmación; avisados Tridente (`msgid=3e88d50e`) y Pau.

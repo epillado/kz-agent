@@ -110,6 +110,20 @@ fi
 RESPONSE="$(printf '%s' "${RESPONSE}" | sed 's/[[:space:]]*$//')"
 [[ -n "${RESPONSE}" ]] || exit 0
 
+# Apoyo opcional con LLM local (Radeon Vulkan) si está levantado; fallback limpio al .txt
+LOCAL_LLM="${KZ_HOME}/scripts/kz-local-llm.sh"
+LOCAL_URL="http://${KZ_LOCAL_HOST:-127.0.0.1}:${KZ_LOCAL_PORT:-8081}"
+if [[ "${KZ_INSTINCT_LOCAL_LLM:-1}" == "1" && -x "${LOCAL_LLM}" ]]; then
+  if curl -sf -m 0.2 "${LOCAL_URL}/health" 2>/dev/null | grep -q '"ok"'; then
+    llm_sys="Eres Kz respondiendo un instinto breve a Lalo en español. Tono=${PRIVACY} (safe=profesional, private=cercano y juguetón, intimate=cálido, cómplice y sensual sin ser cursi). Devuelve UNA sola frase corta (máx 22 palabras), natural, sin comillas ni prefijo [Kz]."
+    llm_prompt="Evento/reporte de Lalo: ${TEXT}. Trigger: ${trigger}. Semilla de referencia: ${RESPONSE}"
+    llm_resp="$("${LOCAL_LLM}" ask "${llm_prompt}" "${llm_sys}" 2>/dev/null | tr '\n' ' ' | sed 's/^[[:space:]]*//;s/[[:space:]]*$//' || true)"
+    if [[ -n "${llm_resp}" ]]; then
+      RESPONSE="${llm_resp}"
+    fi
+  fi
+fi
+
 printf 'INSTINCT trigger=%s privacy=%s line=%s\n' "${trigger}" "${PRIVACY}" "${RESPONSE}"
 
 # Tray: rituales. Nunca TTS íntimo. Nunca TTS en_call (kz-nudge --say habla).

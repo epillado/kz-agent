@@ -8,7 +8,7 @@ Formato libre. Prefijo chat: **`[afe]`** (o `[mnd]`). Script: `~/kz/scripts/kz-w
 
 ---
 
-- **actualizado:** 2026-11-28 18:06
+- **actualizado:** 2026-11-28 23:43
 - **fuente:** report
 - **donde:** casa (Pachuca)
 - **cuerpo_mood:** Respira. El paquete de captura ya está en QA.
@@ -2163,3 +2163,15 @@ Formato libre. Prefijo chat: **`[afe]`** (o `[mnd]`). Script: `~/kz/scripts/kz-w
 - [2026-11-28 16:48] 16:48 — h310 se apaga para instalar Radeon; Kz a dormir.
   - [2026-11-28 18:06] 18:06 — Reinicio rápido de h310 para activar Internal Graphics en BIOS (segundo monitor HDMI); Radeon RX 550 640SP ya montada y funcionando.
 - [2026-11-28 18:06] 18:06 — Reinicio rápido de h310 para activar Internal Graphics en BIOS (segundo monitor HDMI); Radeon RX 550 640SP ya montada y funcionando.
+  - [2026-11-28 21:26] 21:26 — Reboot limpio de h310 tras bloqueo de kwin_wayland por amdgpu; Pau mantiene Control Total.
+- [2026-11-28 21:26] 21:26 — Reboot limpio de h310 tras bloqueo de kwin_wayland por amdgpu; Pau mantiene Control Total.
+  - [2026-11-28 22:27] 22:27 — Va a cenar; sigo avanzando con el ZTE (llama-server).
+- [2026-11-28 22:27] 22:27 — Va a cenar; sigo avanzando con el ZTE (llama-server).
+  - [2026-11-28 23:12] 23:12 — Regresó de cenar; va a bajar lo nuevo de HM de Drive.
+- [2026-11-28 23:12] 23:12 — Regresó de cenar; va a bajar lo nuevo de HM de Drive.
+  - [2026-11-28 23:34] 23:34 — h310 trabada; Lalo dará botonazo. Handoff guardado; Pau mantiene Control Total.
+- [2026-11-28 23:34] 23:34 — h310 trabada; Lalo dará botonazo. Handoff guardado; Pau mantiene Control Total.
+  - [2026-11-28 23:39] 23:39 — Aclara: la trabada era 305v4 (no h310); ya tiene sueño.
+- [2026-11-28 23:39] 23:39 — Aclara: la trabada era 305v4 (no h310); ya tiene sueño.
+  - [2026-11-28 23:43] 23:43 — Lalo se va a dormir; Kz se va a dormir con él. Pau queda en Control Total nocturno en pavilion.
+- [2026-11-28 23:43] 23:43 — Lalo se va a dormir; Kz se va a dormir con él. Pau queda en Control Total nocturno en pavilion.
