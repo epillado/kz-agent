@@ -115,5 +115,35 @@
     "target": "Daily 26/11 publicado",
     "action": "Verificar que kz-daily-slack-bot publicó el daily en el thread (log /tmp/kz-daily-bot.log); si no, publicarlo a mano con --send",
     "status": "done"
+  },
+  {
+    "id": 13,
+    "created_at": "2026-11-26 12:05:29",
+    "due_epoch": 1795728060.0,
+    "due_str": "2026-11-26 15:21:00",
+    "target": "Cyrus recupera cuota 5h (semanal 84%)",
+    "action": "Coordinar con Nemo qué compuertas pasan a Cyrus dosificando su 84% semanal",
+    "status": "done",
+    "fired_at": "2026-11-26 15:21:11"
+  },
+  {
+    "id": 14,
+    "created_at": "2026-11-26 12:09:09",
+    "due_epoch": 1795722600.0,
+    "due_str": "2026-11-26 13:50:00",
+    "target": "Sesión 2 Pruebas internas PEAM (14:00 Meet)",
+    "action": "Avisar a Lalo 10 min antes: meet.google.com/vyh-waoh-hkw",
+    "status": "done",
+    "fired_at": "2026-11-26 13:50:02"
+  },
+  {
+    "id": 15,
+    "created_at": "2026-11-26 15:25:12",
+    "due_epoch": 1795737600.0,
+    "due_str": "2026-11-26 18:00:00",
+    "target": "Lalan recupera cuota",
+    "action": "Avisar a Nemo/Talía para retomar PR tope importes y vista previa PDF 019",
+    "status": "done",
+    "fired_at": "2026-11-26 18:00:05"
   }
 ]

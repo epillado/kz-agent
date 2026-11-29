@@ -3,10 +3,10 @@
 > Actualizar con `kz-context.sh` o a mano cuando cambie el bloque del día.
 > **Boot flaco (2026-09-08):** cabecera (campos + espacios + notas vivas). El historial corto es fondo; no cargarlo al arrancar.
 
-- **actualizado:** 2026-11-26 11:09
+- **actualizado:** 2026-11-27 15:23
 - **primary:** ensayo prueba migración archivos SAS (15:00)
 - **secondary:** monitora,work_vector
-- **en_call:** yes
+- **en_call:** no
 - **mood_lalo (sospecha):** respira; el paquete de captura ya está en QA
 - **foco_ahora:** monitora,work_vector
 - **modo_showcase:** off

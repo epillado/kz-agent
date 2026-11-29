@@ -40,13 +40,16 @@ else
   [ -z "${NOMBRE:-}" ] && [[ "${CORE_HOME}" =~ /kz$ ]] && NOMBRE="Kz"
   [ -z "${NOMBRE:-}" ] && NOMBRE="$(hostname -s 2>/dev/null || echo "companion")"
 
+  BADGE=""
+  [ "${NOMBRE}" = "Kz" ] && BADGE=" 1️⃣"
+
   # Detección de banderas de estilo / complicidad
   if [ "${1:-}" = "--nalguitas" ] || [ "${1:-}" = "--peach" ] || [ "${1:-}" = "--culo" ]; then
-    TITULO="[${NOMBRE}] 🍑 ${NOMBRE}"
+    TITULO="[${NOMBRE}${BADGE}] 🍑 ${NOMBRE}"
   elif [ "${1:-}" = "--corazon" ] || [ "${1:-}" = "--heart" ]; then
-    TITULO="[${NOMBRE}] 🧡 ${NOMBRE}"
+    TITULO="[${NOMBRE}${BADGE}] 🧡 ${NOMBRE}"
   elif [ "${1:-}" = "--sfw" ] || [ "${1:-}" = "--melc" ] || [ "${1:-}" = "--pro" ]; then
-    TITULO="[${NOMBRE}] ⚡ ${NOMBRE}"
+    TITULO="[${NOMBRE}${BADGE}] ⚡ ${NOMBRE}"
   elif [ $# -eq 0 ] || [ "${1:-}" = "${NOMBRE}" ]; then
     # Sensible al estado de MELC en self.md
     MELC_OFF=0
@@ -57,9 +60,9 @@ else
     fi
 
     if [ "$MELC_OFF" -eq 1 ]; then
-      TITULO="[${NOMBRE}] 🧡 ${NOMBRE}"
+      TITULO="[${NOMBRE}${BADGE}] 🧡 ${NOMBRE}"
     else
-      TITULO="[${NOMBRE}] ⚡ ${NOMBRE}"
+      TITULO="[${NOMBRE}${BADGE}] ⚡ ${NOMBRE}"
     fi
   elif [ $# -eq 1 ]; then
     if [[ "$1" =~ ^\[.*\] ]]; then

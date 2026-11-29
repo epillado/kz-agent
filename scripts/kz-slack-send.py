@@ -395,6 +395,70 @@ class SlackClient:
         res = self.api_call("chat.postMessage", payload)
         return res, dest_id, dest_label, thread_ts
 
+    def upload_file(self, target, file_path, text=None, thread_ts=None, force_root=False):
+        if not os.path.isfile(file_path):
+            raise FileNotFoundError(f"Archivo no encontrado: {file_path}")
+
+        dest_id, dest_label = self.resolve_destination(target)
+        if dest_id.startswith("U"):
+            open_res = self.api_call("conversations.open", {"users": dest_id})
+            if open_res.get("ok"):
+                dest_id = open_res["channel"]["id"]
+
+        if (dest_id.startswith("C") or dest_id.startswith("G")) and not thread_ts and not force_root:
+            mention_uid = None
+            if text:
+                m_user = re.search(r"<@(U[0-9A-Z]{8,12})>", text)
+                mention_uid = m_user.group(1) if m_user else None
+            resolved_thread = self.find_best_thread(dest_id, mention_uid)
+            if resolved_thread:
+                thread_ts = resolved_thread
+            else:
+                sys.stderr.write(f"[WARN]: No se encontró hilo activo en {dest_label}. Enviando a raíz por falta de hilos.\n")
+
+        if thread_ts and (dest_id.startswith("C") or dest_id.startswith("G")):
+            if self.parent_is_deleted(dest_id, thread_ts):
+                return (
+                    {"ok": False, "error": "dead_parent"},
+                    dest_id,
+                    dest_label,
+                    thread_ts,
+                )
+
+        filename = os.path.basename(file_path)
+        size = os.path.getsize(file_path)
+        qs = urllib.parse.urlencode({"filename": filename, "length": size})
+        url_res = self.api_call(f"files.getUploadURLExternal?{qs}")
+        if not url_res.get("ok"):
+            return url_res, dest_id, dest_label, thread_ts
+
+        upload_url = url_res["upload_url"]
+        file_id = url_res["file_id"]
+        with open(file_path, "rb") as fp:
+            raw_bytes = fp.read()
+
+        up_req = urllib.request.Request(
+            upload_url,
+            data=raw_bytes,
+            headers={"Content-Type": "application/octet-stream"},
+            method="POST",
+        )
+        with urllib.request.urlopen(up_req) as up_resp:
+            if up_resp.status not in (200, 201):
+                return {"ok": False, "error": f"upload_http_{up_resp.status}"}, dest_id, dest_label, thread_ts
+
+        complete_payload = {
+            "files": [{"id": file_id, "title": filename}],
+            "channel_id": dest_id,
+        }
+        if thread_ts:
+            complete_payload["thread_ts"] = thread_ts
+        if text:
+            complete_payload["initial_comment"] = text
+
+        res = self.api_call("files.completeUploadExternal", complete_payload)
+        return res, dest_id, dest_label, thread_ts
+
     def delete_message(self, target, ts):
         dest_id, dest_label = self.resolve_destination(target)
         if dest_id.startswith("U"):
@@ -451,6 +515,7 @@ def main():
     parser = argparse.ArgumentParser(description="Efector de Slack para Kz y hermanas.")
     parser.add_argument("--to", help="Destinatario: @usuario, nombre, ID de usuario o canal")
     parser.add_argument("--say", help="Texto del mensaje a enviar")
+    parser.add_argument("--file", help="Ruta de archivo a adjuntar en Slack")
     parser.add_argument("--delete", help="Timestamp (ts) del mensaje a borrar en el canal/usuario especificado")
     parser.add_argument("--force", action="store_true", help="Ignora advertencias del filtro MELC")
     parser.add_argument("--thread-ts", help="Timestamp del hilo si se responde a un mensaje específico")
@@ -494,11 +559,11 @@ def main():
         return
 
     text = args.say
-    if not text:
+    if not text and not args.file:
         if not sys.stdin.isatty():
             text = sys.stdin.read().strip()
 
-    if not args.to or not text:
+    if not args.to or (not text and not args.file):
         parser.print_help()
         sys.exit(1)
 
@@ -513,9 +578,10 @@ def main():
     }
     who_key = (args.who or "kz").strip().lower()
     expected_sig = signatures.get(who_key, "— Kz ⚡")
-    is_daily_report = (":white_check_mark:" in text or "✅" in text) and "AYER" in text and "HOY" in text
-    if not args.no_sign and not is_daily_report and not any(sig in text for sig in signatures.values()):
-        text = f"{text.rstrip()} {expected_sig}"
+    if text:
+        is_daily_report = (":white_check_mark:" in text or "✅" in text) and "AYER" in text and "HOY" in text
+        if not args.no_sign and not is_daily_report and not any(sig in text for sig in signatures.values()):
+            text = f"{text.rstrip()} {expected_sig}"
 
     if no_slack_active():
         sys.stderr.write(
@@ -523,11 +589,12 @@ def main():
         )
         sys.exit(4)
 
-    try:
-        check_melc_safety(text, force=args.force)
-    except ValueError as ve:
-        sys.stderr.write(f"[MELC GUARD]: {ve}\n")
-        sys.exit(3)
+    if text:
+        try:
+            check_melc_safety(text, force=args.force)
+        except ValueError as ve:
+            sys.stderr.write(f"[MELC GUARD]: {ve}\n")
+            sys.exit(3)
 
     try:
         dest_id, dest_label = client.resolve_destination(args.to)
@@ -541,22 +608,32 @@ def main():
         if args.thread_ts:
             print(f"[DRY-RUN] Hilo   : {args.thread_ts}")
         elif (dest_id.startswith("C") or dest_id.startswith("G")) and not args.force_root:
-            m_user = re.search(r"<@(U[0-9A-Z]{8,12})>", text)
+            m_user = re.search(r"<@(U[0-9A-Z]{8,12})>", text or "")
             mention_uid = m_user.group(1) if m_user else None
             auto_th = client.find_best_thread(dest_id, mention_uid)
             print(f"[DRY-RUN] Auto-Hilo resuelto: {auto_th}")
-        print(f"[DRY-RUN] Mensaje: {text}")
+        if args.file:
+            print(f"[DRY-RUN] Archivo: {args.file}")
+        print(f"[DRY-RUN] Mensaje: {text or ''}")
         return
 
-    res, ch_id, ch_label, used_thread = client.send_message(
-        args.to, text, args.thread_ts, force_root=args.force_root
-    )
+    if args.file:
+        res, ch_id, ch_label, used_thread = client.upload_file(
+            args.to, args.file, text=text, thread_ts=args.thread_ts, force_root=args.force_root
+        )
+    else:
+        res, ch_id, ch_label, used_thread = client.send_message(
+            args.to, text, args.thread_ts, force_root=args.force_root
+        )
     if res.get("ok"):
-        log_outbound(args.who, ch_label, ch_id, text, True, thread_ts=used_thread)
-        print(f"OK: Mensaje enviado a {ch_label} (ts={res.get('ts')})")
+        log_text = f"[file:{os.path.basename(args.file)}] {text or ''}".strip() if args.file else text
+        log_outbound(args.who, ch_label, ch_id, log_text, True, thread_ts=used_thread)
+        ts_out = res.get("ts") or (res.get("files", [{}])[0].get("id") if res.get("files") else "")
+        print(f"OK: Mensaje enviado a {ch_label} (ts={ts_out})")
     else:
         err = res.get("error", "unknown")
-        log_outbound(args.who, ch_label, ch_id, text, False, err, thread_ts=used_thread)
+        log_text = f"[file:{os.path.basename(args.file)}] {text or ''}".strip() if args.file else text
+        log_outbound(args.who, ch_label, ch_id, log_text, False, err, thread_ts=used_thread)
         sys.stderr.write(f"Error al enviar a {ch_label}: {err}\n")
         sys.exit(2)
 

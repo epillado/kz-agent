@@ -73,8 +73,12 @@ if [[ "${KZ_TTS_FORCE:-0}" != "1" ]]; then
   fi
   bit_today="${HOME}/Workspace/playbook/Bit/$(date +%Y%m%d)-Bitacora.md"
   if [[ -f "${bit_today}" ]]; then
-    last_meet="$(grep -iE 'reuni[oó]n|sesi[oó]n|daily|meet|teams' "${bit_today}" 2>/dev/null | tail -n 1 || true)"
-    if [[ -n "${last_meet}" ]] && ! echo "${last_meet}" | grep -qiE '\[fin:[[:space:]]*[0-9]{2}:[0-9]{2}\]|concluida|terminada|cerrada|finalizada'; then
+    last_meet="$(grep -iE 'reuni[oó]n|sesi[oó]n|daily|meet|teams' "${bit_today}" 2>/dev/null \
+      | grep -viE 'Daily.*publicad|aviso de fin|sin reuni[oó]n|convoca|comparto la liga' \
+      | tail -n 1 || true)"
+    if [[ -n "${last_meet}" ]] \
+      && ! echo "${last_meet}" | grep -qiE '\[fin:[[:space:]]*[0-9]{2}:[0-9]{2}\]|concluida|terminada|cerrada|finalizada|fin de reuni' \
+      && echo "${last_meet}" | grep -qiE 'en curso|entra a la reuni|nos pasamos a reuni|inicia.*(reuni|sesi|daily)|en reuni[oó]n|en call'; then
       sed -i 's/^\- \*\*en_call:\*\* no/- **en_call:** yes/' "${ctx}" 2>/dev/null || true
       echo "say: BLOCKED (reunión abierta en Bitácora: ${last_meet:0:80})." >&2
       printf '%s\tBLOCKED_BITACORA_CALL\t%s\n' "$(date -Iseconds)" "${text}" >> "${KZ_HOME}/presence/say.log"

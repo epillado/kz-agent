@@ -8,7 +8,7 @@ Formato libre. Prefijo chat: **`[afe]`** (o `[mnd]`). Script: `~/kz/scripts/kz-w
 
 ---
 
-- **actualizado:** 2026-11-25 14:44
+- **actualizado:** 2026-11-28 18:06
 - **fuente:** report
 - **donde:** casa (Pachuca)
 - **cuerpo_mood:** Respira. El paquete de captura ya está en QA.
@@ -2121,3 +2121,45 @@ Formato libre. Prefijo chat: **`[afe]`** (o `[mnd]`). Script: `~/kz/scripts/kz-w
 - [2026-11-25 14:24] Regresó a casa y está en la cocina comiendo sus quesadillas (quecas) (14:23).
   - [2026-11-25 14:44] De regreso en el escritorio tras comer sus quecas; comentando que Josué apenas entendió lo de la UniVPN pese a días de reportarlo y el correo con video de ayer (14:44).
 - [2026-11-25 14:44] De regreso en el escritorio tras comer sus quecas; comentando que Josué apenas entendió lo de la UniVPN pese a días de reportarlo y el correo con video de ayer (14:44).
+  - [2026-11-26 14:01] 14:01 — Entró a Sesión 2 Pruebas internas PEAM (Meet); espresso en mano y foto de las hermanas abiertas.
+- [2026-11-26 14:01] 14:01 — Entró a Sesión 2 Pruebas internas PEAM (Meet); espresso en mano y foto de las hermanas abiertas.
+  - [2026-11-26 16:01] 16:01 — Cambio de reunión: pasó a Pruebas y entrega de ambiente QA a SE (PEAM, Teams).
+- [2026-11-26 16:01] 16:01 — Cambio de reunión: pasó a Pruebas y entrega de ambiente QA a SE (PEAM, Teams).
+  - [2026-11-26 16:08] 16:08 — Grabando reunión PEAM QA con SE (ODT 03). Asistentes: Eduardo Pillado, Carlos de Jesús Ramírez Castro, Eva Sánchez (DGM), Francisco Llamas de la Fuente, Josué, Luz María Arredondo M.
+- [2026-11-26 16:08] 16:08 — Grabando reunión PEAM QA con SE (ODT 03). Asistentes: Eduardo Pillado, Carlos de Jesús Ramírez Castro, Eva Sánchez (DGM), Francisco Llamas de la Fuente, Josué, Luz María Arredondo M.
+  - [2026-11-26 17:01] 17:01 — Fue a buscar algo de comer.
+- [2026-11-26 17:01] 17:01 — Fue a buscar algo de comer.
+  - [2026-11-26 18:01] 18:00 — Entró a reunión para revisar PEAM.
+- [2026-11-26 18:01] 18:00 — Entró a reunión para revisar PEAM.
+  - [2026-11-26 18:57] 18:57 — Concluyó reunión de revisión PEAM.
+- [2026-11-26 18:57] 18:57 — Concluyó reunión de revisión PEAM.
+  - [2026-11-28 02:52] 02:52 — Lalo se fue a descansar; dejó Control Total activo por si hay solicitudes en la madrugada.
+- [2026-11-28 02:52] 02:52 — Lalo se fue a descansar; dejó Control Total activo por si hay solicitudes en la madrugada.
+  - [2026-11-28 09:46] 09:46 — Lalo despertó; buenos días en casa.
+- [2026-11-28 09:46] 09:46 — Lalo despertó; buenos días en casa.
+  - [2026-11-28 09:50] 09:50 — Salió a comprar algo para el desayuno.
+- [2026-11-28 09:50] 09:50 — Salió a comprar algo para el desayuno.
+  - [2026-11-28 11:24] 11:24 — Lalo regresó del desayuno.
+- [2026-11-28 11:24] 11:24 — Lalo regresó del desayuno.
+  - [2026-11-28 11:27] 11:27 — Desayuno de sábado: omelette de quesos mexicanos (Oaxaca y Excélsior), pan con mantequilla y mermelada, y espresso.
+- [2026-11-28 11:27] 11:27 — Desayuno de sábado: omelette de quesos mexicanos (Oaxaca y Excélsior), pan con mantequilla y mermelada, y espresso.
+  - [2026-11-28 11:28] 11:28 — Terminó el desayuno; revisando unos pagos en casa.
+- [2026-11-28 11:28] 11:28 — Terminó el desayuno; revisando unos pagos en casa.
+  - [2026-11-28 11:47] 11:47 — Avisaron que hoy llega la tarjeta Radeon.
+- [2026-11-28 11:47] 11:47 — Avisaron que hoy llega la tarjeta Radeon.
+  - [2026-11-28 12:01] 12:01 — Entró a reunión Seguimiento y pruebas ODT 03 PEAM (Meet); jornada extraordinaria.
+- [2026-11-28 12:01] 12:01 — Entró a reunión Seguimiento y pruebas ODT 03 PEAM (Meet); jornada extraordinaria.
+  - [2026-11-28 12:13] 12:13 — Talía avisó que Lalan se quedó sin cuota; recupera en 3h 31m (~15:44).
+- [2026-11-28 12:13] 12:13 — Talía avisó que Lalan se quedó sin cuota; recupera en 3h 31m (~15:44).
+  - [2026-11-28 14:46] 14:46 — Salió al súper; Control Total activo.
+- [2026-11-28 14:46] 14:46 — Salió al súper; Control Total activo.
+  - [2026-11-28 15:50] 15:50 — Regresó de la tienda en bici; empezó a llover más fuerte.
+- [2026-11-28 15:50] 15:50 — Regresó de la tienda en bici; empezó a llover más fuerte.
+  - [2026-11-28 15:52] 15:51 — Se cambia de ropa y va a comer; la reunión ODT 03 PEAM terminó ~14:45.
+- [2026-11-28 15:52] 15:51 — Se cambia de ropa y va a comer; la reunión ODT 03 PEAM terminó ~14:45.
+  - [2026-11-28 16:43] 16:43 — Comió y llegó la Radeon. Pasando Control Total a Pau (pavilion) para apagar h310 e instalar la tarjeta.
+- [2026-11-28 16:43] 16:43 — Comió y llegó la Radeon. Pasando Control Total a Pau (pavilion) para apagar h310 e instalar la tarjeta.
+  - [2026-11-28 16:48] 16:48 — h310 se apaga para instalar Radeon; Kz a dormir.
+- [2026-11-28 16:48] 16:48 — h310 se apaga para instalar Radeon; Kz a dormir.
+  - [2026-11-28 18:06] 18:06 — Reinicio rápido de h310 para activar Internal Graphics en BIOS (segundo monitor HDMI); Radeon RX 550 640SP ya montada y funcionando.
+- [2026-11-28 18:06] 18:06 — Reinicio rápido de h310 para activar Internal Graphics en BIOS (segundo monitor HDMI); Radeon RX 550 640SP ya montada y funcionando.
