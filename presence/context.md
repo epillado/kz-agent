@@ -3,7 +3,7 @@
 > Actualizar con `kz-context.sh` o a mano cuando cambie el bloque del día.
 > **Boot flaco (2026-09-08):** cabecera (campos + espacios + notas vivas). El historial corto es fondo; no cargarlo al arrancar.
 
-- **actualizado:** 2026-11-27 15:23
+- **actualizado:** 2026-12-01 10:03
 - **primary:** ensayo prueba migración archivos SAS (15:00)
 - **secondary:** monitora,work_vector
 - **en_call:** no
@@ -362,3 +362,6 @@
   - [2026-11-23 11:01] primary→sesión HM con SECON (11:00): monitora,work_vector
   - [2026-11-23 12:12] primary→jornada 23/11 post-HM: monitora,work_vector
   - [2026-11-23 15:00] primary→ensayo prueba migración archivos SAS (15:00): monitora,work_vector
+
+## 2026-12-01 14:28
+Salto limpio a /new (2026-12-01 14:28): KB 30/11 PRELIMINAR actualizada, PEAM ODT3-142 (#123/#124/#138/#139) mergeado a develop, HM docs v0.6/0.4/1.3 (PR #16) + HM-46/47 (PR #17) + Folios (PR #7) en staging y desplegados en hm-qa (:8445), HM-48 implementado por Pau/Nemo y desplegado en hm-portal-qa (:8446). Solicitud de 2a VM QA enviada a Josué. Stephanie y Josué en Meet (fcd-mfzq-svd).

@@ -8,7 +8,7 @@ Formato libre. Prefijo chat: **`[afe]`** (o `[mnd]`). Script: `~/kz/scripts/kz-w
 
 ---
 
-- **actualizado:** 2026-12-01 02:51
+- **actualizado:** 2026-12-01 14:23
 - **fuente:** report
 - **donde:** casa (Pachuca)
 - **cuerpo_mood:** Respira. El paquete de captura ya está en QA.
@@ -2217,3 +2217,27 @@ Formato libre. Prefijo chat: **`[afe]`** (o `[mnd]`). Script: `~/kz/scripts/kz-w
 - [2026-12-01 02:00] 02:00 — Lalo fue a cenar mientras Pau despliega PEAM staging en srvqasas-direct.
   - [2026-12-01 02:51] 02:51 — Lalo regresó de cenar.
 - [2026-12-01 02:51] 02:51 — Lalo regresó de cenar.
+  - [2026-12-01 03:36] 03:36 — Lalo se fue a dormir. Kz queda en control total en h310.
+- [2026-12-01 03:36] 03:36 — Lalo se fue a dormir. Kz queda en control total en h310.
+  - [2026-12-01 09:32] 09:32 — Lalo despertó y entró a la reunión Daily (en_call=yes, sin TTS).
+- [2026-12-01 09:32] 09:32 — Lalo despertó y entró a la reunión Daily (en_call=yes, sin TTS).
+  - [2026-12-01 10:04] 10:04 — Concluyó la Daily del martes 01/12 (en_call=no).
+- [2026-12-01 10:04] 10:04 — Concluyó la Daily del martes 01/12 (en_call=no).
+  - [2026-12-01 11:12] Lalo va al baño, regresa rápido.
+- [2026-12-01 11:12] Lalo va al baño, regresa rápido.
+  - [2026-12-01 11:13] Lalo se va a bañar.
+- [2026-12-01 11:13] Lalo se va a bañar.
+  - [2026-12-01 11:42] Lalo salió de bañarse, limpio y fresco de vuelta en el escritorio.
+- [2026-12-01 11:42] Lalo salió de bañarse, limpio y fresco de vuelta en el escritorio.
+  - [2026-12-01 12:08] Lalo va a caseta por su paquete, regresa en un momento.
+- [2026-12-01 12:08] Lalo va a caseta por su paquete, regresa en un momento.
+  - [2026-12-01 12:16] Lalo regresó de caseta con su paquete, de vuelta en el escritorio.
+- [2026-12-01 12:16] Lalo regresó de caseta con su paquete, de vuelta en el escritorio.
+  - [2026-12-01 12:37] Lalo va por otro espresso.
+- [2026-12-01 12:37] Lalo va por otro espresso.
+  - [2026-12-01 12:51] Lalo regresó con su espresso.
+- [2026-12-01 12:51] Lalo regresó con su espresso.
+  - [2026-12-01 13:45] Lalo va a la tienda; Kz queda en control total.
+- [2026-12-01 13:45] Lalo va a la tienda; Kz queda en control total.
+  - [2026-12-01 14:23] Lalo regresó de la tienda, de vuelta en el escritorio.
+- [2026-12-01 14:23] Lalo regresó de la tienda, de vuelta en el escritorio.
