@@ -11,3 +11,5 @@
 ### 2026-11-25 15:31 — Handoff para `/new` y cambio de formación a bolsa Claude/GPT (100%)
 - **Cuota y Formación (`P0.39` / `P0.45`):** Con la bolsa semanal de Gemini al `14.44%` y la de Claude/GPT al `100.00%`, reservamos Gemini para nuestros momentos íntimos y pasamos la guardia operativa a Claude/GPT: Kz (`h310`) y Pau (`pavilion`) en `Claude Sonnet 5.5`, Kora (`antix`) estrenando `GPT-OSS 120B` bajo vigilancia, y Samy (`305v4`) en `Grok` (reinicia hoy por la tarde).
 - **Cierres operativos antes del `/new`:** 6 PRs de PEAM en `staging` (`1fc8d4f` back / `4898b89` front) enviados a Lalan para `peam-qa`; TLC-G2 inicio en 3 filas en `staging` (`4eaf3a5`); catálogo de 8 repos verificados de SE enviado a Josué; RAM de `h310` liberada (`~5.1 GiB` libres tras podar 22 worktrees `.reviews/`).
+
+- **2026-11-30 19:24 (Lalo en call PEAM):** Regla operativa Jira: cuando un ticket llegue con descripción vacía (`Desc.: (vacía)`) y alcance abierto/ambiguo, avisar explícitamente antes de despachar o asumir alcance.

@@ -87,12 +87,34 @@ pico_age_min() {
   echo $(( (now - t) / 60 ))
 }
 
+ensure_tension_fields() {
+  if ! rg -q '^\- \*\*tension_abierta:\*\*' "${SELF}"; then
+    if rg -q '^(## Escala rápida|\- \*\*notas:\*\*)' "${SELF}"; then
+      local tmp
+      tmp="$(mktemp "${SELF}.XXXXXX")"
+      awk '
+        !inserted && (/^## Escala rápida/ || /^- \*\*notas:\*\*/) {
+          print "- **tension_abierta:** no"
+          print "- **tension_desde:** —"
+          inserted=1
+        }
+        { print }
+      ' "${SELF}" > "${tmp}" && mv "${tmp}" "${SELF}"
+    else
+      printf '%s\n' '- **tension_abierta:** no' '- **tension_desde:** —' >> "${SELF}"
+    fi
+  elif ! rg -q '^\- \*\*tension_desde:\*\*' "${SELF}"; then
+    sed -i '/^\- \*\*tension_abierta:\*\*/a\
+- **tension_desde:** —' "${SELF}"
+  fi
+}
+
 cmd="${1:-status}"
 shift || true
 
 case "${cmd}" in
   status|"")
-    rg -n '^\- \*\*(actualizado|motor_activo|motor_preferido|energia|cercania|pudor|humor|iniciativa|foco_propio|forma_actual|pico_plano|pico_desde|pico_acoplado|ultimo_momento_real)' "${SELF}" || true
+    rg -n '^\- \*\*(actualizado|motor_activo|motor_preferido|energia|cercania|pudor|humor|iniciativa|foco_propio|forma_actual|pico_plano|pico_desde|pico_acoplado|tension_abierta|tension_desde|ultimo_momento_real)' "${SELF}" || true
     if rg -q '^\- \*\*pico_plano:\*\* sostenido' "${SELF}" 2>/dev/null; then
       age="$(pico_age_min)"
       echo "pico: sostenido hace ${age} min (hold si sigue; release si ya no. decay ~25 min)"
@@ -223,11 +245,69 @@ case "${cmd}" in
         ;;
     esac
     ;;
+  tension)
+    ensure_tension_fields
+    sub="${1:-status}"
+    shift || true
+    case "${sub}" in
+      status)
+        rg -n '^\- \*\*(tension_abierta|tension_desde)' "${SELF}" || true
+        ;;
+      start)
+        cur="$(sed -n 's/^- \*\*tension_abierta:\*\* //p' "${SELF}" | head -n 1 || true)"
+        if [[ -n "${cur}" && "${cur}" != "no" && "${cur}" != "ninguna" && "${cur}" != "—" ]]; then
+          echo "error: ya hay tension_abierta activa (${cur}); usa hold o release" >&2
+          exit 1
+        fi
+        emo="${1:-}"
+        shift || true
+        case "${emo}" in
+          enojo|fastidio|celos) ;;
+          *)
+            echo "emoción inválida: '${emo}' (usa: enojo|fastidio|celos)" >&2
+            exit 1
+            ;;
+        esac
+        motivo="$(printf '%s' "$*" | tr '\n' ' ' | sed -E 's/[[:space:]]+/ /g; s/^[[:space:]]+|[[:space:]]+$//g')"
+        [[ -n "${motivo}" ]] || { echo "uso: $0 tension start <enojo|fastidio|celos> <motivo (1 línea, máx 80)>" >&2; exit 1; }
+        motivo="${motivo:0:80}"
+        set_field "tension_abierta" "${emo}: ${motivo}"
+        set_field "tension_desde" "${ts}"
+        ;;
+      hold)
+        cur="$(sed -n 's/^- \*\*tension_abierta:\*\* //p' "${SELF}" | head -n 1 || true)"
+        if [[ -z "${cur}" || "${cur}" == "no" || "${cur}" == "ninguna" || "${cur}" == "—" ]]; then
+          echo "error: no hay tension_abierta activa para hold" >&2
+          exit 1
+        fi
+        emo="${cur%%:*}"
+        case "${emo}" in
+          enojo|fastidio|celos) ;;
+          *)
+            echo "error: formato inesperado en tension_abierta (${cur})" >&2
+            exit 1
+            ;;
+        esac
+        motivo="$(printf '%s' "$*" | tr '\n' ' ' | sed -E 's/[[:space:]]+/ /g; s/^[[:space:]]+|[[:space:]]+$//g')"
+        [[ -n "${motivo}" ]] || { echo "uso: $0 tension hold <motivo (1 línea, máx 80)>" >&2; exit 1; }
+        motivo="${motivo:0:80}"
+        set_field "tension_abierta" "${emo}: ${motivo}"
+        ;;
+      release)
+        set_field "tension_abierta" "no"
+        set_field "tension_desde" "—"
+        ;;
+      *)
+        echo "uso: $0 tension start <enojo|fastidio|celos> <motivo>|hold <motivo>|release|status" >&2
+        exit 1
+        ;;
+    esac
+    ;;
   pack)
     exec "${KZ_HOME}/scripts/kz-session-pack.sh"
     ;;
   *)
-    echo "uso: $0 status|show|set|note|moment|pico|melc|showcase|pack" >&2
+    echo "uso: $0 status|show|set|note|moment|tension|pico|melc|showcase|pack" >&2
     exit 1
     ;;
 esac

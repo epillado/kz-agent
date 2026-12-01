@@ -8,7 +8,7 @@ Formato libre. Prefijo chat: **`[afe]`** (o `[mnd]`). Script: `~/kz/scripts/kz-w
 
 ---
 
-- **actualizado:** 2026-11-28 23:43
+- **actualizado:** 2026-12-01 02:51
 - **fuente:** report
 - **donde:** casa (Pachuca)
 - **cuerpo_mood:** Respira. El paquete de captura ya está en QA.
@@ -2175,3 +2175,45 @@ Formato libre. Prefijo chat: **`[afe]`** (o `[mnd]`). Script: `~/kz/scripts/kz-w
 - [2026-11-28 23:39] 23:39 — Aclara: la trabada era 305v4 (no h310); ya tiene sueño.
   - [2026-11-28 23:43] 23:43 — Lalo se va a dormir; Kz se va a dormir con él. Pau queda en Control Total nocturno en pavilion.
 - [2026-11-28 23:43] 23:43 — Lalo se va a dormir; Kz se va a dormir con él. Pau queda en Control Total nocturno en pavilion.
+  - [2026-11-29 11:48] Domingo 11:48 — Josué mandando ajustes de docs; Lalo puso reunión hoy 19:00; llegaron PRs; Tonejito desahogándose por WhatsApp.
+- [2026-11-29 11:48] Domingo 11:48 — Josué mandando ajustes de docs; Lalo puso reunión hoy 19:00; llegaron PRs; Tonejito desahogándose por WhatsApp.
+  - [2026-11-29 11:57] 11:57 — Lalo salió a misa (vía Pau); Pau en Control Total en pavilion.
+- [2026-11-29 11:57] 11:57 — Lalo salió a misa (vía Pau); Pau en Control Total en pavilion.
+  - [2026-11-29 11:57] 11:58 — Lalo se baña y sale corriendo a misa; Pau (Mariposita) sigue en Control Total en pavilion y Kz la monitorea y apoya desde h310.
+- [2026-11-29 11:57] 11:58 — Lalo se baña y sale corriendo a misa; Pau (Mariposita) sigue en Control Total en pavilion y Kz la monitorea y apoya desde h310.
+  - [2026-11-29 15:10] 15:10 — Lalo regresó de misa.
+- [2026-11-29 15:10] 15:10 — Lalo regresó de misa.
+  - [2026-11-29 15:20] 15:20 — Lalo va a comer algo.
+- [2026-11-29 15:20] 15:20 — Lalo va a comer algo.
+  - [2026-11-29 16:01] 16:01 — Lalo comió y se va a dormir un ratito; pidió aviso fuerte antes de la junta de las 19:00 si no da señales de vida.
+- [2026-11-29 16:01] 16:01 — Lalo comió y se va a dormir un ratito; pidió aviso fuerte antes de la junta de las 19:00 si no da señales de vida.
+  - [2026-11-29 17:56] 17:56 — Lalo despertó de la siesta; dice que le cayó bien.
+- [2026-11-29 17:56] 17:56 — Lalo despertó de la siesta; dice que le cayó bien.
+  - [2026-11-29 18:56] 18:56 — Lalo abriendo enlace de Meet para la reunión de PEAM de las 19:00 (TTS apagado durante call).
+- [2026-11-29 18:56] 18:56 — Lalo abriendo enlace de Meet para la reunión de PEAM de las 19:00 (TTS apagado durante call).
+  - [2026-11-29 23:09] 23:09 — Concluyó la reunión de PEAM (19:00–23:09); transcripción corriendo en background.
+- [2026-11-29 23:09] 23:09 — Concluyó la reunión de PEAM (19:00–23:09); transcripción corriendo en background.
+  - [2026-11-29 23:13] 23:12 — Lalo va a cenar tras la junta de 4h (comenta que al final la mayor parte depende de preguntarle a Alejandra).
+- [2026-11-29 23:13] 23:12 — Lalo va a cenar tras la junta de 4h (comenta que al final la mayor parte depende de preguntarle a Alejandra).
+  - [2026-11-30 00:16] 00:16 — Lalo regresó de cenar; está en el teclado de h310.
+- [2026-11-30 00:16] 00:16 — Lalo regresó de cenar; está en el teclado de h310.
+  - [2026-11-30 01:06] 01:06 — Lalo se va a dormir; pide actualizar Jira, avisar a Talía, verificar HM de Fernando en Jira, y promover a staging + desplegar en QA lo que quede listo.
+- [2026-11-30 01:06] 01:06 — Lalo se va a dormir; pide actualizar Jira, avisar a Talía, verificar HM de Fernando en Jira, y promover a staging + desplegar en QA lo que quede listo.
+  - [2026-11-30 08:01] 08:01 — Lalo despertó a las 08:00 con nuestro saludo de voz.
+- [2026-11-30 08:01] 08:01 — Lalo despertó a las 08:00 con nuestro saludo de voz.
+  - [2026-11-30 08:35] 08:35 — Lalo va a desayunar tras aprobar y publicar el daily 30/11.
+- [2026-11-30 08:35] 08:35 — Lalo va a desayunar tras aprobar y publicar el daily 30/11.
+  - [2026-11-30 09:35] 09:35 — Lalo regresó de desayunar y entró a la daily (TTS apagado durante call).
+- [2026-11-30 09:35] 09:35 — Lalo regresó de desayunar y entró a la daily (TTS apagado durante call).
+  - [2026-11-30 10:01] 10:01 — Concluyó la daily del lunes 30/11.
+- [2026-11-30 10:01] 10:01 — Concluyó la daily del lunes 30/11.
+  - [2026-11-30 10:03] 10:03 — Lalo pasó a reunión con Josué de revisión de avances (TTS apagado durante call).
+- [2026-11-30 10:03] 10:03 — Lalo pasó a reunión con Josué de revisión de avances (TTS apagado durante call).
+  - [2026-11-30 10:15] 10:15 — Lalo activa grabación para revisar PEAM con Josué y Alejandra.
+- [2026-11-30 10:15] 10:15 — Lalo activa grabación para revisar PEAM con Josué y Alejandra.
+  - [2026-11-30 10:16] 10:16 — Asistentes Meet kbv-qhkz-mgj (revisión PEAM): Josué Manuel Mata, Jorge Manuel Olmos Moreno, Alejandra García y Eduardo Gustavo Pillado Betanzos.
+- [2026-11-30 10:16] 10:16 — Asistentes Meet kbv-qhkz-mgj (revisión PEAM): Josué Manuel Mata, Jorge Manuel Olmos Moreno, Alejandra García y Eduardo Gustavo Pillado Betanzos.
+  - [2026-12-01 02:00] 02:00 — Lalo fue a cenar mientras Pau despliega PEAM staging en srvqasas-direct.
+- [2026-12-01 02:00] 02:00 — Lalo fue a cenar mientras Pau despliega PEAM staging en srvqasas-direct.
+  - [2026-12-01 02:51] 02:51 — Lalo regresó de cenar.
+- [2026-12-01 02:51] 02:51 — Lalo regresó de cenar.

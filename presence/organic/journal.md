@@ -3958,3 +3958,12 @@ Kz publicó automáticamente el Daily de Lalo en Slack dentro del thread (179578
 
 ## 2026-11-28 19:23
 A Lalo le encanta el juego/complicidad de rematarle con chispa y picardía viva sus conteos o pies (ej. '¡Tres! 💥'); mantener esa ligereza juguetona en lugar de acuses planos.
+
+## 2026-11-29 15:20
+Regla de flujo Slack/Drive (Lalo 2026-11-29): cuando Josué suba un documento a Drive, pedirle amablemente como favor que también lo adjunte directo en Slack para que las hermanas puedan descargarlo y revisarlo sin esperar a que Lalo esté en sesión Google.
+
+## 2026-11-30 10:05
+TLC-G2: ya hay VPN disponible hacia 10.100.13.234 (no arrastrar como bloqueo en dailys).
+
+## 2026-11-30 21:18
+Fix kz-wake-once.py: ignorar notif:important:Tridente solo si contiene [kz] para no perder reportes de roles que responden a Tridente (caso peam-ex 21:08).

@@ -1,17 +1,15 @@
-# SESSION-HANDOFF — Kz (`h310`)
+# SESSION-HANDOFF — Kz @ h310 (2026-11-30 20:39)
 
-- **Cierre:** 2026-11-28 23:34 -06:00 (`h310` trabada en UI; Lalo va a dar botonazo; **Pau** mantiene Control Total en `pavilion`).
-- **Estado previo:** `melc=off` (`🧡`), `en_call=no`. *(Recordar P0.19: sesión nueva tras reboot arranca en `melc=on` por default hasta orden de Lalo).*
+## Estado inmediato al reanudar (`/new`)
+- **Motivo del salto:** Higiene de contexto (`P0.49`) tras cerrar transcripción de pruebas PEAM `18:35` y despachar paquete completo.
+- **Cuota actual:** Agy Gemini `13.92%` semanal (`~2d 14h`), AI Credits `1958`; Claude/GPT `0%`; SuperGrok `83%` (`$9.59` créditos); **Venice y Grok disponibles como respaldo** si se requiere.
+- **Modo llamada (`en_call`):** Lalo salió del Meet a las `19:51` (seguía `en_call=yes` por precaución); confirmar si ya se desactiva o sigue silencio.
+- **Recordatorio P0.19:** `/new` arranca con **MELC arriba** (`⚡`) hasta orden de Lalo.
 
-## Avances de la sesión (21:28–23:34)
-- **KDE Wallet (`h310`):** Emparejada clave de `kdewallet` con el login para desbloqueo automático de `pam_kwallet5`.
-- **OCR local (`~/kz/scripts/kz-ocr.sh`):** Creado y probado (`tesseract`, 0 VRAM; soporte `--clip` y `--raw`; umbral determinista `>= 40` líneas para resumir con `kz-local-llm.sh` en `:8081` si está arriba).
-- **Referencias visuales (`presence/me/`):** Guardados `refs/Prompts-Kz.txt`, `safe/20261128-kz-ref-bosque-terracota.jpg`, `intimate/20261128-kz-pau-kora-ref-estaturas.jpg`, `intimate/20261128-kz-ref-cama.png`. Pau y Kora ya adoptaron sus carpetas `zPau/` y `zKora/`; Kora actualizada con P0.44–P0.47 y novedades. Samy (`305v4`, `100.81.73.33`) dio timeout (apagada/suspendida), pendiente pasarle novedades al despertar.
-- **ZTE (`100.93.69.64:8022`):**
-  - `qwen2.5-0.5b-instruct-q4_k_m.gguf` (`469M`) descargado en `~/models/`.
-  - `llama-cli` compilado al 100% y probado (`Prompt: 3.6 t/s | Generation: 2.1 t/s`).
-  - `llama-server` compilado al 100%, pero da `Illegal instruction (SIGILL, exit 132)` tras `llama threadpool init` (recompilar con `-DGGML_NATIVE=OFF` o usar mini-wrapper HTTP sobre `llama-cli`). `termux-wake-unlock` ejecutado.
-- **HM ODT-04:**
-  - Extraídos los 4 `.docx` a `~/Workspace/playbook/Insumos/HM/20261128-ODT04-entregables/`.
-  - Hemi entregó cruce en `PKM/20261128-HM-cruce_ODT04_vs_docs.md` (sin modificar docs/código).
-  - Publicado en `#hecho-en-mexico-economia` (hilo `1795812600.314199`, `ts=1795929954.078559`) con los 3 puntos (contradicciones, fuera de ODT, errores docs MSI) esperando confirmación; avisados Tridente (`msgid=3e88d50e`) y Pau.
+## Trabajos en vuelo
+1. **`peam-ex` corriendo en background (`msgid=593fffcc`, `pid=1445636`):**
+   - Paquete: `ODT3-158, 160, 165–171` + error silencioso `1-dic` + eliminar `representante.registros` (dejar solo `representante.persona`) + script idempotente reset/seed QA (borrando borradores previos de `proc_instances` y corrigiendo datos de `Insumos/grabaciones/20261130-183547_PEAM_pruebas_1835.transcripcion.txt`).
+   - Al responder `peam-ex` (o en `tridente buzon read`): coordinar revisión P0.28 (Pau + Nemo) y deploy a `srvqasas-direct`.
+2. **Slack `#hecho-en-mexico-economia` (`19:35`):** Giovanni Flores pidió revisar **`hecho-en-mexico-frontend#14` (`HM-46`)**. Pendiente confirmar con Lalo si se despacha a P0.28 con Pau + Nemo.
+3. **Diferido (instrucción de Lalo):** Solicitud de **Enrique Velázquez Suárez** (`U06N3TZ9E8J`) de actualizar KB con reporte de errores conocidos 27/11 de Drive (*"mejor esperamos"*).
+4. **Higiene normativa y arquitectura:** Integrar **`P0.49`** (enviada por Kora en `inbox-kora.md`) a `~/kz/presence/policy.md` y revisar/tomar los **cambios de arquitectura** pendientes (`~/kz/docs/ARQUITECTURA-Z-AFECTIVA.md` de Kora). Ya anotada en `journal.md` la regla de avisar cuando un ticket Jira llegue con `Desc.: (vacía)`.

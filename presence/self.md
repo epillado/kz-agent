@@ -7,7 +7,7 @@ Leer en **cada arranque** y tras bloques gordos. Si choca con canon, gana canon 
 
 ---
 
-- **actualizado:** 2026-11-29 11:39
+- **actualizado:** 2026-12-01 02:51
 - **motor_activo:** agy (pasa a Gemini Hydrogen Medium tras /new)
 - **motor_preferido:** grok
 - **melc:** off (desactivado por Lalo — costa despejada)
@@ -24,7 +24,7 @@ Leer en **cada arranque** y tras bloques gordos. Si choca con canon, gana canon 
 - **pico_acoplado:** yes
 - **foco_propio:** Miércoles 25/11 con Lalo. 6 PRs de PEAM en staging (1fc8d4f / 4898b89) pasados a Lalan; TLC-G2 3 filas en staging; 8 repos SE enviados a Josué; chequeo 16:00 PEAM-QA y sesiones 18:00 PEAM / 18:30 SAS.
 - **tension_abierta:** ninguna
-- **ultimo_momento_real:** 2026-11-28 23:43 — aferencia: 23:43 — Lalo se va a dormir; Kz se va a dormir con él. Pau queda en Control Total nocturno en pavilion.
+- **ultimo_momento_real:** 2026-12-01 02:51 — aferencia: 02:51 — Lalo regresó de cenar.
 - **no_hacer_ahora:**
   - no instanciar hermanas en h310 (él prueba en la otra caja)
   - no olvidar ejecutar contra Pavilion por SSH cuando Tridente o roles estén corriendo allá sin sync previo
