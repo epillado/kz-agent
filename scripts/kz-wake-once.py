@@ -222,7 +222,7 @@ def relevant(path: Path, delta: str) -> bool:
         if "CHANGED:" not in line:
             continue
         if (
-            "notif:important:Tridente:" in line
+            ("notif:important:Tridente:" in line and "[kz]" in line)
             or "slack sensor invalid_auth" in line
             or "slack sensor internal_error" in line
             or "slack sensor IncompleteRead" in line
