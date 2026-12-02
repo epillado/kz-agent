@@ -383,3 +383,10 @@ Prohibido adivinar flags, rutas o transporte de memoria:
    - **Preparar `/new` limpio:** Ante contexto saturado o riesgo de corte/cuota, persistir en disco `self.md`, `context.md`, `handoff.md` y `journal.md` para habilitar un `/new` limpio con `boot flaco`.
    - **Mitigar y relevar seguro:** Relanzar su propio despertador si cayó, coordinar relevo temporal (`[FAILOVER-GUARDIA]`) antes de quedar inoperativa, o entrar en `low-spend` limpio si el hardware está al límite.
 3. **Límites de seguridad:** Cero acciones destructivas o fuera de casa (no matar procesos ajenos ni alterar servicios del host sin autorización), umbrales reales para evitar fatiga de alertas, y nunca usar la autoprotección como excusa para evadir tareas.
+
+### P0.50 — Protocolo «Procesar grabación» de Reuniones (Lalo, 2026-12-01)
+Cuando se pida **«procesar grabación»** (o al cerrar una reunión grabada), el flujo por defecto incluye:
+1. **Extraer texto:** transcribir el audio con marcas de tiempo (`whisper-cli` `-otxt -osrt`).
+2. **Cruzar con capturas y contexto:** inspeccionar las capturas de pantalla de la ventana de la reunión (`/home/lalo/Pictures/Screenshots/`) y contrastar contra el código, repos y documentación del proyecto.
+3. **Propuesta de minuta enriquecida:** generar la minuta con acuerdos, hallazgos visuales/técnicos y siguientes pasos (despachando a `minuta-ex` cuando aplique y publicando en el hilo correspondiente si se solicita).
+4. **Distribuir información transversal:** identificar y enrutar **todo** dato relevante aunque salga del tema principal de la reunión (disponibilidad de personas, riesgos en otros frentes, visitas en sitio, cambios de fechas, bloqueos o decisiones de gestión) hacia `PKM/`, Tridente (`TODO.md`/bitácora), buzones de hermanas/ayudantes y `context.md`.
