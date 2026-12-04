@@ -294,6 +294,17 @@ def local_triage(path: Path, delta: str) -> str | None:
     quiet = is_slack or "buzon_rol_tridente" in path.name  # tráfico ajeno a Kz: solo lo gordo despierta
     if nivel == "ruido" or (quiet and nivel != "gordo"):
         return None  # Slack sin mención: solo lo gordo despierta (buzones: normal también, por regla del tubo)
+    if nivel == "normal" and len(delta) > 1500:
+        # Piso intermedio (Venice/Haiku): resumen del aviso largo para que la corteza no lea todo.
+        try:
+            r = subprocess.run(["python3", str(HOME / "scripts" / "kz-venice-mid.py"), "resumir", "-"],
+                               input=delta[-12000:], capture_output=True, text=True, timeout=60)
+            if r.returncode == 0 and r.stdout.strip():
+                with (PRESENCE / "venice-mid-digest.md").open("a", encoding="utf-8") as fh:
+                    fh.write(f"\n## {time.strftime('%Y-%m-%d %H:%M')} · {path.name}\n{r.stdout.strip()}\n")
+                return f"[normal] {data.get('resumen','')} (resumen Haiku en presence/venice-mid-digest.md) | "
+        except Exception:
+            pass
     return f"[{nivel}] {data.get('resumen','')} | "
 
 

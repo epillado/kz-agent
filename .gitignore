@@ -91,3 +91,5 @@ scripts/__pycache__/
 **/__pycache__/
 *.pyc
 presence/heart-last-cortex.ts
+presence/venice-mid-spend.json
+presence/venice-mid-digest.md

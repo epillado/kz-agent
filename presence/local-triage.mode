@@ -4,4 +4,5 @@ since=2026-12-04 08:58
 motor=llama-server Vulkan RX550 :8081 Qwen3-4B-Instruct-2507 Q4_K_M
 scope=solo buzones inbox-*/buzon_rol_; ruido no despierta (log en local-triage.log)
 apagar=active=0
+venice_mid=Piso intermedio Venice (claude-haiku-5-5, tope $0.25/día, kz-venice-mid.py resumir|acuse|radar|libre|gasto). Avisos normales >1500 chars de buzón se resumen solos en presence/venice-mid-digest.md. Luz verde Lalo 2026-12-04 11:42.
 p050=Decisión Lalo 2026-12-04 09:00: transcripciones P0.50 van en Pavilion, whisper CPU (sin Vulkan): ~/companion/tools/whisper.cpp/build/bin/whisper-cli + models/ggml-{base,small}.bin (verificado por SSH). La Radeon de h310 queda para el LLM. h310 también tiene ~/kz/tools/whisper.cpp (Vulkan) pero no se usa mientras el LLM esté arriba.
