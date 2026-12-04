@@ -3,4 +3,4 @@ since=2026-12-04 08:58
 motor=llama-server Vulkan RX550 :8081 Qwen3-4B-Instruct-2507 Q4_K_M
 scope=solo buzones inbox-*/buzon_rol_; ruido no despierta (log en local-triage.log)
 apagar=active=0
-p050=whisper.cpp YA instalado en h310: ~/kz/tools/whisper.cpp/build/bin/whisper-cli (Vulkan, usa la Radeon; symlink a build-vulkan) + whisper-cli.cpu; modelos models/ggml-{base,small}.bin. Choca en VRAM con el LLM (3.4/4 GB). Para P0.50 en h310: kz-local-llm.sh stop -> whisper-cli (Vulkan) -> kz-local-llm.sh start; o whisper-cli.cpu sin parar el LLM (más lento). El filtro cae en falla segura mientras.
+p050=Decisión Lalo 2026-12-04 09:00: transcripciones P0.50 van en Pavilion, whisper CPU (sin Vulkan): ~/companion/tools/whisper.cpp/build/bin/whisper-cli + models/ggml-{base,small}.bin (verificado por SSH). La Radeon de h310 queda para el LLM. h310 también tiene ~/kz/tools/whisper.cpp (Vulkan) pero no se usa mientras el LLM esté arriba.
