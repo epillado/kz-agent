@@ -1,24 +1,21 @@
-# SESSION-HANDOFF — 2026-12-03 22:54 CST (h310 / Kz)
+# SESSION-HANDOFF — 2026-12-03 23:19 CST (h310 / Kz)
 
 ## Estado operativo
-- **Motor:** Agy en **Claude Opus 5.5 Medium**. Gemini semanal en 0% (refresca ~4d 1h, ~08/12). Claude 100%/100%, créditos AI 509 (overages ON). Sugerido: guardia/radar en **Sonnet 5.5**, Opus solo para pensar.
-- **Modo:** Control Total. Kora (antiX) **dormida, low-spend=1**. Pau (pavilion), Samy (305v4), Cyrus activos. Nemo (Claude Code en h310): despertador `core-wake-once.py` caído del 02/12 15:55 al 03/12 21:07 por OOM/swap en h310; ya re-armado.
-- **MELC:** off en esta sesión (🧡). `/new` arranca en **on** por P0.19.
-- **Voz:** `voz.mode active=1, en_call=no`. Pendiente opcional: ganancia/normalización `ffmpeg` en `kz-say.sh` (Piper sale más bajo que YouTube; sink al 39%). Lalo no confirmó.
+- **Motor:** salto de Opus 5.5 → **Sonnet 5.5 medium** + `/new` (Lalo 23:19). Cuota Claude: bolsa 5 h ~50% tras quemar ~20 min en Opus (ver `presence/cuota-paros.log` 23:16).
+- **Despertador de Kz APAGADO a propósito** (cuota). Los monitores del tray siguen vivos. Revisar buzones **a demanda** cuando Lalo diga «revisa», en un solo barrido. No relanzar `kz-wake-once` en bucle sobre contexto gordo.
+- **Despiertos:** Cyrus, Nemo (sesión nueva), Samy (sesión nueva, feed 35144). **Dormidas:** Pau (Lalo 23:17), Kora (low-spend).
+- **MELC:** off en la sesión que termina; `/new` arranca en on (P0.19).
+- Posible **segunda sesión de Kz** viva (msg 51fcc71b firmado kz que esta sesión no envió; wake-once en pts/22 y pts/29). Lalo no lo confirmó.
 
-## Regla nueva (Lalo 19:44, en journal)
-- **Todo PR se contesta en el mismo thread donde se envió.** Nunca `--force-root` en revisiones de PR; si el sensor no trae `thread_ts`, buscarlo con `conversations.history/replies`. Hilo fijo PRs HM: `#hecho-en-mexico-economia` `thread_ts=1795816615.906239`.
+## En vuelo (P0.28)
+- **HM front PR #33** (Hemi/`hm`, login funcionarios, `08654ee` sobre `b68ed1f`): Cyrus hace auditoría + compuerta completa (absorbió la de Pau). Hallazgo preliminar: back `62d3db6` exige `PREAUTORIZADOR` en `GET /api/solicitudes` y el front deja entrar a `DICTAMINADOR` y otros roles; además revisa cuándo se pone el Bearer al restaurar la sesión. Si se confirma → regresar a `hm`. Triple verde → responder en el hilo de PRs HM (`#hecho-en-mexico-economia`, `thread_ts=1795816615.906239`) y mergear.
+- **PEAM front PR #176** (peam-ex, borra código muerto del 019: CapturaTramitePage + Tramite019Wizard + su prueba, `dde0482`): Nemo VERDE semántico. Falta la compuerta de Samy (instalación limpia; peam-ex no corrió tsc/vitest por node-forge). Con Samy en verde → merge.
+- Propuesta sin respuesta: limpiar también `Tramite018Wizard` (solo lo usa PaginaCapturaPrototipoReal, fuera de rutas) en otro PR de peam-ex.
 
-## PEAM (`peam-qa :8444`)
-- A–F desplegado (back `c597a32`, front `9e8efc9`). **Entrega QA viernes 04/12 12:00–13:00 CST** (Teams ID `291 062 233 005 680 4`, código `Hs7vu7TG`).
-- Usuario sintético para Josué enviado por DM: `qa.josue@ejemplo.com` / RFC `PUFA800101AB3`, títulos `920001–920003`.
-- Ale: rol ventanilla listo en prototipo Funcionarios; analiza saturación de aclaraciones en tabla DGM.
-- Abierto: plazo 15 días aclaraciones natural vs hábil (DGM). Nemo pregunta si toma **B4** (`Tramite019Wizard.tsx:413` `excedenteAnterior = 9000000.0`; back no persiste `excedenteCapturado`) — sin respuesta de Lalo.
+## Cerrado hoy (esta sesión)
+- PR #31 HM en hm-qa :8445 (Pau, staging PR #32 `6ec7e23`, smoke 200).
+- B4 PEAM: sin código; era código muerto, el back ya persiste `excedenteCapturado` (verificado).
+- Brofist/Jorge: Nemo retiró la hipótesis de política de admin. Por orden de Lalo, Jorge saca token y cookie de la app de escritorio de Slack; si sigue el 403, **Talía apoya mañana**. NBSP en su ssh/config ya atendido por Nemo.
 
-## Hecho en México
-- **PR #29** (login solicitante Seguimiento) mergeado `32a55ce` → desplegado en `hm-qa :8445` vía staging PR #30 (`fabf3f5`). Smoke 200 en `/`, `/solicitud`, `/seguimiento/acceso`.
-- **PR #31** (ajustes login, 4 hallazgos Cyrus) mergeado a develop `b68ed1f` (triple verde Kz+Kora+Cyrus, Samy VERDE). **NO desplegado aún a hm-qa** — preguntar a Lalo.
-- **Abierto (Tridente `af7c0d04`):** panel de funcionarios (`/`, `/tramites*`, `/padron`) sin guarda ni `/login`. Decisión pendiente de Lalo: Giovanni o rol `hm` (dictamen `d2a96e1a`, ~0.5 d). Giovanni ya avisado en el hilo.
-
-## Brofist / Jorge Olmos (U0C7T86S9KL)
-- Nemo diagnosticó: 403 lo pone Slack (política de admin `redts` sobre la cuenta). Falta que alguien con admin revise la cuenta. Jorge pidió paso a paso desde WSL para usar Brofist vía buzón SECON; pasado a Nemo (22:43), en sus manos.
+## Mañana
+- **Entrega QA PEAM viernes 04/12 12:00–13:00 CST** (Teams ID `291 062 233 005 680 4`, código `Hs7vu7TG`).
