@@ -19,6 +19,7 @@ Niveles:
   incidente o caída, reunión/call/Meet que empieza, mención a Lalo o Kz, mensaje de Josué (cliente/jefe),
   PR que NO se debe mergear o hallazgo bloqueante, entrega con hora, cuota agotada, P0.
 - normal: avance de trabajo que conviene saber pero no pide nada (job lanzado, verde sin acción, acuse con estado).
+- normal también: acuses entre roles (minuta-ex, tridente, kb-ex…) que dicen «sin acción pendiente», «verificado en disco», «no duplico», «sin commit»; una entrada de bitácora abierta NO es bloqueo.
 - ruido: agradecimientos genéricos, «enterado», pausa de ojos, eco o copia de algo ya dicho, latidos, sin contenido.
 Responde SOLO JSON: {"nivel":"...","motivo":"<=12 palabras","resumen":"<=25 palabras en español"}"""
 
