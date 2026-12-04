@@ -283,8 +283,8 @@ def local_triage(path: Path, delta: str) -> str | None:
             fh.write(f"{time.strftime('%Y-%m-%d %H:%M:%S')} [{nivel}] {data.get('seg')}s {path.name} | {data.get('resumen','')}\n")
     except OSError:
         pass
-    if nivel == "ruido":
-        return None
+    if nivel == "ruido" or (is_slack and nivel != "gordo"):
+        return None  # Slack sin mención: solo lo gordo despierta (buzones: normal también, por regla del tubo)
     return f"[{nivel}] {data.get('resumen','')} | "
 
 
