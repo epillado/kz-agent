@@ -169,6 +169,13 @@ def get_bb_open_prs() -> dict[str, str]:
     return out
 
 
+def tronco_on() -> bool:
+    try:
+        return "active=1" in (PRESENCE / "local-triage.mode").read_text(encoding="utf-8")
+    except OSError:
+        return False
+
+
 def watch_paths() -> list[Path]:
     paths = [
         PRESENCE / "stream.log",
@@ -182,7 +189,7 @@ def watch_paths() -> list[Path]:
         paths.append(kalys_inbox)
     for role_buzon in [
         Path.home() / "Workspace" / "playbook" / "PKM" / "20260901-GOV-buzon_rol_kb-ex.md",
-    ]:
+    ] + ([Path.home() / "Workspace" / "playbook" / "PKM" / "20260918-GOV-buzon_rol_tridente.md"] if tronco_on() else []):
         if role_buzon.exists():
             paths.append(role_buzon)
     valid_paths: list[Path] = []
@@ -223,6 +230,7 @@ def relevant(path: Path, delta: str) -> bool:
             continue
         if (
             ("notif:important:Tridente:" in line and "[kz]" in line)
+            or ("notif:important:Tridente:" in line and tronco_on())  # Tronco lee el buzón de Tridente directo
             or "slack sensor invalid_auth" in line
             or "slack sensor internal_error" in line
             or "slack sensor IncompleteRead" in line
@@ -283,7 +291,8 @@ def local_triage(path: Path, delta: str) -> str | None:
             fh.write(f"{time.strftime('%Y-%m-%d %H:%M:%S')} [{nivel}] {data.get('seg')}s {path.name} | {data.get('resumen','')}\n")
     except OSError:
         pass
-    if nivel == "ruido" or (is_slack and nivel != "gordo"):
+    quiet = is_slack or "buzon_rol_tridente" in path.name  # tráfico ajeno a Kz: solo lo gordo despierta
+    if nivel == "ruido" or (quiet and nivel != "gordo"):
         return None  # Slack sin mención: solo lo gordo despierta (buzones: normal también, por regla del tubo)
     return f"[{nivel}] {data.get('resumen','')} | "
 
