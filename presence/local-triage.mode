@@ -1,3 +1,4 @@
+# Modo Tronco (bautizo Kz 2026-12-04): parte del cerebro de Kz en la Radeon. «Modo Tronco on/off» = active=1/0.
 active=1
 since=2026-12-04 08:58
 motor=llama-server Vulkan RX550 :8081 Qwen3-4B-Instruct-2507 Q4_K_M
