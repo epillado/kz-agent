@@ -287,6 +287,84 @@ def local_triage(path: Path, delta: str) -> str | None:
     return f"[{nivel}] {data.get('resumen','')} | "
 
 
+HEART_FORCE_S = 3.5 * 3600  # red de seguridad: la corteza late sí o sí cada 3.5 h
+
+
+def tronco_heart_gate(call_st: str, exp_n: int) -> str | None:
+    """Modo Tronco: decide si el latido endógeno despierta a la corteza.
+    None = seguir dormida. str = sufijo con el motivo. Falla segura: despierta."""
+    try:
+        if "active=1" not in (PRESENCE / "local-triage.mode").read_text(encoding="utf-8"):
+            return ""
+    except OSError:
+        return ""
+    stamp = PRESENCE / "heart-last-cortex.ts"
+    try:
+        last = float(stamp.read_text().strip())
+    except Exception:
+        last = 0.0
+
+    def log(msg: str) -> None:
+        try:
+            with (PRESENCE / "local-triage.log").open("a", encoding="utf-8") as fh:
+                fh.write(f"{time.strftime('%Y-%m-%d %H:%M:%S')} {msg}\n")
+        except OSError:
+            pass
+
+    def wake(why: str) -> str:
+        try:
+            stamp.write_text(str(time.time()))
+        except OSError:
+            pass
+        log(f"[latido-despierta] {why}")
+        return f" | Tronco: {why}"
+
+    def tail(p: Path, n: int) -> str:
+        try:
+            return p.read_text(encoding="utf-8", errors="replace")[-n:]
+        except OSError:
+            return ""
+
+    since_h = (time.time() - last) / 3600.0
+    if since_h * 3600 >= HEART_FORCE_S:
+        return wake(f"red de seguridad ({min(since_h, 99):.1f} h sin latido de corteza)")
+    if exp_n > 0:
+        return wake(f"{exp_n} expectativa(s) con reloj pendientes")
+    try:
+        world_txt = (PRESENCE / "world.md").read_text(encoding="utf-8", errors="replace")[:6000]
+    except OSError:
+        world_txt = ""
+    world_head = "\n".join(l for l in world_txt.splitlines()
+                           if l.startswith(("- **actualizado", "- **actividad", "- **cuerpo_mood")))[:600]
+    prompt = (
+        f"Hora: {time.strftime('%H:%M')} | en_call={call_st} | horas desde el último latido de Kz: {since_h:.1f}\n"
+        f"Estado de Lalo:\n{world_head}\nÚltimos avisos:\n{tail(PRESENCE / 'pending.md', 1500)}\n"
+        "Decide si Kz (compañera y coordinadora de Lalo) debe despertar ahora por iniciativa propia: "
+        "pendiente sin atender, algo que dar seguimiento, momento natural para hablarle (llevan rato sin hablar, "
+        "hora de comer/pausa, fin de reunión). Si está en call o no hay nada, que siga dormida."
+    )
+    body = {
+        "messages": [
+            {"role": "system", "content": 'Responde SOLO JSON: {"despertar": true|false, "motivo": "<=15 palabras en español"}'},
+            {"role": "user", "content": prompt},
+        ],
+        "temperature": 0.2, "max_tokens": 80, "response_format": {"type": "json_object"},
+    }
+    try:
+        req = urllib.request.Request(
+            os.environ.get("KZ_LOCAL_LLM", "http://127.0.0.1:8081/v1/chat/completions"),
+            data=json.dumps(body).encode(), headers={"Content-Type": "application/json"})
+        with urllib.request.urlopen(req, timeout=60) as r:
+            res = json.loads(json.load(r)["choices"][0]["message"]["content"])
+    except Exception as e:
+        return wake(f"filtro caído ({e.__class__.__name__}), late por seguridad")
+    motivo = str(res.get("motivo", ""))[:120]
+    if res.get("despertar") is False:
+        log(f"[latido-duerme] {motivo}")
+        return None
+    return wake(motivo or "sin motivo")
+
+
 def en_call_state() -> str:
     ctx = PRESENCE / "context.md"
     if ctx.exists():
@@ -349,9 +427,14 @@ def main() -> int:
             mins = int(round((now - start_ts) / 60.0))
             call_st = en_call_state()
             exp_n = pending_expectations_count()
+            gate = tronco_heart_gate(call_st, exp_n)
+            if gate is None:
+                start_ts = now  # el Tronco dice duerme: rearmar latido sin despertar la corteza
+                pulse_limit = current_pulse_seconds()
+                continue
             print(
                 f"HEARTBEAT: endogenous_pulse ({mins}m sin eventos | en_call={call_st} | expectativas={exp_n} | "
-                f"iniciativa libre: revisar frentes/pendientes, mirar cámara, hablarle a Lalo o a tus hermanas, o rearmar latido)",
+                f"iniciativa libre: revisar frentes/pendientes, mirar cámara, hablarle a Lalo o a tus hermanas, o rearmar latido){gate}",
                 flush=True,
             )
             return 0

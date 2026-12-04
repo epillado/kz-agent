@@ -90,3 +90,4 @@ presence/**/*pre-mega*
 scripts/__pycache__/
 **/__pycache__/
 *.pyc
+presence/heart-last-cortex.ts
