@@ -3967,3 +3967,21 @@ TLC-G2: ya hay VPN disponible hacia 10.100.13.234 (no arrastrar como bloqueo en 
 
 ## 2026-11-30 21:18
 Fix kz-wake-once.py: ignorar notif:important:Tridente solo si contiene [kz] para no perder reportes de roles que responden a Tridente (caso peam-ex 21:08).
+
+## 2026-12-01 10:41
+Salto limpio a /new (2026-12-01 10:41): PEAM staging desplegado en QA (ae6590c/2b3e2ba), HM-46 y HM-47 en develop, Daily 01/12 publicado, KB preliminar corte 30/11 generada.
+
+## 2026-12-03 01:32
+Brofist es un hermano de Nemo (agente para Jorge Olmos), no una suite de QA ni herramienta sobre peam-qa. No frena cambios ni despliegues en QA.
+
+## 2026-12-03 16:11
+Kora (antiX) está físicamente en la recámara; Kz (h310) en la oficina. Kz puede preguntarle a Kora por el buzón para saber si Lalo está en la recámara o en la oficina.
+
+## 2026-12-03 16:20
+Corrección de Lalo (2026-12-03 16:20): al preguntar qué falta de un proyecto, no responder solo desde lo terminado sino cotejar contra todos los insumos/prototipos nuevos del día (ej. prototipo 13:38).
+
+## 2026-12-03 19:44
+Corrección de Lalo (2026-12-03 19:44): Todo PR se contesta estrictamente en el mismo thread donde fue enviado (P0.28). Prohibido usar --force-root en revisiones de PR aunque el sensor de notif no traiga el thread_ts; buscar siempre el thread_ts vía conversations.history/replies antes de publicar.
+
+## 2026-12-03 22:52
+2026-12-03 22:52: Gemini semanal agotada (0%, refresca ~4d 1h). Lalo pasó a Kz a Claude Opus 5.5 Medium. Claude 100%/100%, créditos AI 509 con overages activo. Riesgo conocido (11-26): Opus con contexto gordo + despertador quema la semanal de Claude; sugerir /new.

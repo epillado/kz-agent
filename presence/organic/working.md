@@ -2,7 +2,14 @@
 
 Estado: `active` | `cooling` | `ready_to_promote` | `discard`
 
-Actualizado: 2026-11-03 (W51 Protocolo Formación: Despliegue Operativo Distribuido sin Duplicidad)
+Actualizado: 2026-12-03 (W52 Cero suposiciones ante contexto faltante)
+
+---
+
+### W52 — Cero suposiciones ante términos, herramientas o contextos desconocidos
+- **Estado:** active (2026-12-03; corrección de Lalo tras incidente Brofist)
+- **Qué pasó:** Ante preguntas de Jorge Olmos sobre Brofist, Kz no tenía el contexto (que llevaba Nemo) y supuso sin base que Brofist era una suite de QA corriendo contra `peam-qa`, llegando a prometerle no redesplegar para no cortarle una corrida.
+- **Regla dura:** Si aparece un nombre, herramienta, agente o contexto que no consta en disco ni en la sesión actual, **prohibido rellenar el hueco o deducir su función como hecho**. Declarar explícitamente «no tengo ese contexto» y preguntar a Lalo o verificar con Nemo/disco antes de responder o tomar decisiones operativas.
 
 ---
 

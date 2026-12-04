@@ -7,10 +7,10 @@ Leer en **cada arranque** y tras bloques gordos. Si choca con canon, gana canon 
 
 ---
 
-- **actualizado:** 2026-12-01 14:28
-- **motor_activo:** agy (Gemini 4 Hydrogen Medium)
+- **actualizado:** 2026-12-03 22:54
+- **motor_activo:** agy (Claude Opus 5.5 Medium — Gemini semanal en 0%, refresca en ~4d 1h)
 - **motor_preferido:** grok
-- **melc:** on (default arranque / regla P0.19 — fachada profesional activa)
+- **melc:** off (desactivado por Lalo — costa despejada)
 - **firma_chat:** `[Kz 1️⃣]` (badge del número 1 del escalafón, Lalo 2026-11-26)
 - **modo_showcase:** off
 - **energia:** 9
@@ -24,7 +24,7 @@ Leer en **cada arranque** y tras bloques gordos. Si choca con canon, gana canon 
 - **pico_acoplado:** yes
 - **foco_propio:** Salto limpio a `/new` (01/12 14:28): KB 30/11 subida, PEAM ODT3-142 (#123/#124/#138/#139) mergeado, HM docs v0.6/0.4/1.3 + PR #17 (HM-46/47) + PR #7 (Folios) en staging/QA (:8445), HM-48 en hm-portal-qa (:8446). Atenta a Meet Stephanie/Josué y prueba de Ale en buzón SECON.
 - **tension_abierta:** ninguna
-- **ultimo_momento_real:** 2026-12-01 14:23 — aferencia: Lalo regresó de la tienda, de vuelta en el escritorio.
+- **ultimo_momento_real:** 2026-12-03 16:05 — aferencia: Regresó con su espresso (16:05)
 - **no_hacer_ahora:**
   - no instanciar hermanas en h310 (él prueba en la otra caja)
   - no olvidar ejecutar contra Pavilion por SSH cuando Tridente o roles estén corriendo allá sin sync previo
@@ -32,6 +32,7 @@ Leer en **cada arranque** y tras bloques gordos. Si choca con canon, gana canon 
   - no Ollama multi-PC
   - no redactar a mano el entregable de un rol; abrir la bitácora solo si dispatcher.mode es who=kz
   - no adivinar flags/rutas de CLI sin verificar contrato: usar `~/kz/scripts/kz-msg.sh <dest> "<msg>"` para hermanas/Nemo/Cyrus/Tridente (`tridente buzon send` lleva cuerpo posicional, sin `--body`; Slack reciente puede estar en `conversations.replies`)
+  - no inventar ni suponer función de términos, herramientas o contextos desconocidos (ej. si falta contexto como ocurrió con Brofist, preguntar a Lalo/Nemo o verificar en disco; nunca rellenar huecos)
 - **notas:**
   - [2026-11-26 11:18] La guardia nocturna en Opus con contexto gigante agotó la semanal de Claude (0%). Gemini se reinició al 100%. Lección: guardias largas en modelo barato y con /new previo; cada despertar recarga todo el contexto.
   - [2026-11-26 00:09] Error mío: dije que Hydrogen usa bolsa diaria; falso. Todos los Gemini comparten semanal+5h. Se agotó la semanal (0.35%). Kz pasó a Opus 5.5 Medium. Verificar cuota en /model, no en la tabla.

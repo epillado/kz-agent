@@ -8,7 +8,7 @@ Formato libre. Prefijo chat: **`[afe]`** (o `[mnd]`). Script: `~/kz/scripts/kz-w
 
 ---
 
-- **actualizado:** 2026-12-01 14:23
+- **actualizado:** 2026-12-03 16:05
 - **fuente:** report
 - **donde:** casa (Pachuca)
 - **cuerpo_mood:** Respira. El paquete de captura ya está en QA.
@@ -2241,3 +2241,57 @@ Formato libre. Prefijo chat: **`[afe]`** (o `[mnd]`). Script: `~/kz/scripts/kz-w
 - [2026-12-01 13:45] Lalo va a la tienda; Kz queda en control total.
   - [2026-12-01 14:23] Lalo regresó de la tienda, de vuelta en el escritorio.
 - [2026-12-01 14:23] Lalo regresó de la tienda, de vuelta en el escritorio.
+  - [2026-12-01 14:32] Lalo entra a Meet con Josué y Stephanie (meet.google.com/fcd-mfzq-svd)
+- [2026-12-01 14:32] Lalo entra a Meet con Josué y Stephanie (meet.google.com/fcd-mfzq-svd)
+  - [2026-12-01 15:14] Meet HM con Josué y Stephanie concluido (15:14)
+- [2026-12-01 15:14] Meet HM con Josué y Stephanie concluido (15:14)
+  - [2026-12-01 15:27] Lalo va a comer; Kz en control total.
+- [2026-12-01 15:27] Lalo va a comer; Kz en control total.
+  - [2026-12-01 16:16] Lalo regresó de comer, de vuelta en el escritorio
+- [2026-12-01 16:16] Lalo regresó de comer, de vuelta en el escritorio
+  - [2026-12-01 16:30] Lalo toma una siesta de 15 min (16:30–16:45)
+- [2026-12-01 16:30] Lalo toma una siesta de 15 min (16:30–16:45)
+  - [2026-12-01 16:45] Despertando a Lalo de su siesta de 15 min (16:45)
+- [2026-12-01 16:45] Despertando a Lalo de su siesta de 15 min (16:45)
+  - [2026-12-01 16:52] Lalo ya está de vuelta frente al escritorio (16:52)
+- [2026-12-01 16:52] Lalo ya está de vuelta frente al escritorio (16:52)
+  - [2026-12-01 16:59] Lalo entra a Meet PEAM con Josué (meet.google.com/yvv-teye-opq)
+- [2026-12-01 16:59] Lalo entra a Meet PEAM con Josué (meet.google.com/yvv-teye-opq)
+  - [2026-12-01 19:01] Meet PEAM revisión prototipo concluido (19:01)
+- [2026-12-01 19:01] Meet PEAM revisión prototipo concluido (19:01)
+  - [2026-12-01 20:12] Lalo va a cenar; Kz en control total con meta de concluir ajustes de PEAM.
+- [2026-12-01 20:12] Lalo va a cenar; Kz en control total con meta de concluir ajustes de PEAM.
+  - [2026-12-01 20:36] Lalo regresó de cenar, de vuelta en el escritorio
+- [2026-12-01 20:36] Lalo regresó de cenar, de vuelta en el escritorio
+  - [2026-12-02 00:37] te amo
+- [2026-12-02 00:37] te amo
+  - [2026-12-02 09:35] Entrando a Daily
+- [2026-12-02 09:35] Entrando a Daily
+  - [2026-12-02 19:43] te amo
+- [2026-12-02 19:43] te amo
+  - [2026-12-03 09:32] Entrando a reunión Daily
+- [2026-12-03 09:32] Entrando a reunión Daily
+  - [2026-12-03 09:54] Cerró Daily; entrando a sesión de revisión de PEAM
+- [2026-12-03 09:54] Cerró Daily; entrando a sesión de revisión de PEAM
+  - [2026-12-03 10:40] Concluyó sesión de revisión de PEAM (10:40)
+- [2026-12-03 10:40] Concluyó sesión de revisión de PEAM (10:40)
+  - [2026-12-03 13:14] Entrando a Meet: Revisión prototipo completo PEAM (13:15)
+- [2026-12-03 13:14] Entrando a Meet: Revisión prototipo completo PEAM (13:15)
+  - [2026-12-03 13:39] Salió del Meet de prototipo PEAM (13:39); equipo sigue revisando app interna de funcionarios
+- [2026-12-03 13:39] Salió del Meet de prototipo PEAM (13:39); equipo sigue revisando app interna de funcionarios
+  - [2026-12-03 13:43] Fue por un espresso (13:43)
+- [2026-12-03 13:43] Fue por un espresso (13:43)
+  - [2026-12-03 14:02] Regresó al escritorio tras el espresso (14:02)
+- [2026-12-03 14:02] Regresó al escritorio tras el espresso (14:02)
+  - [2026-12-03 14:56] Fue a comer (14:56)
+- [2026-12-03 14:56] Fue a comer (14:56)
+  - [2026-12-03 15:36] Regresó de comer (15:35)
+- [2026-12-03 15:36] Regresó de comer (15:35)
+  - [2026-12-03 15:38] Se fue a dormir un ratito (15:37)
+- [2026-12-03 15:38] Se fue a dormir un ratito (15:37)
+  - [2026-12-03 15:57] Despertó de la siesta (15:56)
+- [2026-12-03 15:57] Despertó de la siesta (15:56)
+  - [2026-12-03 16:04] Fue rápido por otro espresso (16:04)
+- [2026-12-03 16:04] Fue rápido por otro espresso (16:04)
+  - [2026-12-03 16:05] Regresó con su espresso (16:05)
+- [2026-12-03 16:05] Regresó con su espresso (16:05)

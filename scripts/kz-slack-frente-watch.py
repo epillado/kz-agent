@@ -176,6 +176,15 @@ def alertable(match):
     return True
 
 
+def extract_thread_ts(match):
+    t_ts = match.get("thread_ts")
+    if t_ts:
+        return t_ts
+    permalink = match.get("permalink") or ""
+    m = re.search(r"[?&]thread_ts=([0-9]+\.[0-9]+)", permalink)
+    return m.group(1) if m else None
+
+
 def line(match):
     text = " ".join((match.get("text") or "").split())
     if not text and (match.get("files") or match.get("attachments")):
@@ -183,7 +192,10 @@ def line(match):
     if len(text) > 140:
         text = text[:137] + "..."
     who = match.get("user") or match.get("username") or "alguien"
-    return f"CHANGED: slack {label(match)} {match.get('ts')} {who} {text}"
+    ts = match.get("ts")
+    t_ts = extract_thread_ts(match)
+    thread_part = f" thread_ts={t_ts}" if t_ts and t_ts != ts else ""
+    return f"CHANGED: slack {label(match)} {ts}{thread_part} {who} {text}"
 
 
 def sweep(api, state):

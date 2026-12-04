@@ -100,11 +100,14 @@ if [[ "${KZ_TTS_ENGINE:-piper}" == "piper" && -n "${PIPER_BIN}" && -f "${PIPER_M
     local wav; wav="$(mktemp /tmp/say-XXXXXX.wav)"
     local sp=(); [[ -n "${KZ_TTS_PIPER_SPEAKER:-}" ]] && sp=(--speaker "${KZ_TTS_PIPER_SPEAKER}")
     if printf '%s' "${clean_text}" | "${PIPER_BIN}" -m "${PIPER_MODEL}" "${sp[@]}" -f "${wav}" >/tmp/kz-say.log 2>&1; then
-      if command -v pw-play >/dev/null 2>&1 && pgrep -x pipewire >/dev/null 2>&1; then
-        pw-play "${wav}" >>/tmp/kz-say.log 2>&1 || aplay -q "${wav}" >>/tmp/kz-say.log 2>&1
-      else
-        aplay -q "${wav}" >>/tmp/kz-say.log 2>&1
-      fi
+      (
+        flock -x 9 || true
+        if command -v pw-play >/dev/null 2>&1 && pgrep -x pipewire >/dev/null 2>&1; then
+          pw-play "${wav}" >>/tmp/kz-say.log 2>&1 || aplay -q "${wav}" >>/tmp/kz-say.log 2>&1
+        else
+          aplay -q "${wav}" >>/tmp/kz-say.log 2>&1
+        fi
+      ) 9>/tmp/kz-say.lock
       rm -f "${wav}"; return 0
     fi
     rm -f "${wav}"; return 1
