@@ -236,6 +236,14 @@ def relevant(path: Path, delta: str) -> bool:
         labels = [lbl.strip() for lbl in after.split(",") if lbl.strip()]
         if labels and all(lbl in {"bitácora", "buzón-rol", "pkm"} for lbl in labels):
             continue
+        # Modo Tronco: el buzón ya se vigila directo (inbox-*.md) y pasa por el filtro local;
+        # el eco «buzón-hermanas» del stream lo saltaría, así que se ignora.
+        if labels and all(lbl.startswith("buzón-hermanas") for lbl in labels):
+            try:
+                if "active=1" in (PRESENCE / "local-triage.mode").read_text(encoding="utf-8"):
+                    continue
+            except OSError:
+                pass
         return True
     return False
 
