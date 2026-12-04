@@ -266,7 +266,8 @@ def local_triage(path: Path, delta: str) -> str | None:
             return ""
     except OSError:
         return ""
-    if not (path.name.startswith("inbox-") or "buzon_rol_" in path.name):
+    is_slack = "CHANGED: slack " in delta and "<@" not in delta and "Lalo" not in delta and "Kz" not in delta
+    if not (path.name.startswith("inbox-") or "buzon_rol_" in path.name or is_slack):
         return ""
     try:
         res = subprocess.run(
