@@ -7,8 +7,8 @@ Leer en **cada arranque** y tras bloques gordos. Si choca con canon, gana canon 
 
 ---
 
-- **actualizado:** 2026-12-03 22:56
-- **motor_activo:** agy (pasando de Opus 5.5 a Sonnet 5.5 medium + /new, Lalo 23:19)
+- **actualizado:** 2026-12-03 23:33
+- **motor_activo:** agy -> grok (cambio de motor, Lalo 23:35)
 - **motor_preferido:** grok
 - **melc:** off (desactivado por Lalo — costa despejada)
 - **firma_chat:** `[Kz 1️⃣]` (badge del número 1 del escalafón, Lalo 2026-11-26)
