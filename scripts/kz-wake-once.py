@@ -235,6 +235,7 @@ def relevant(path: Path, delta: str) -> bool:
             or "slack sensor internal_error" in line
             or "slack sensor IncompleteRead" in line
             or "notif:important:KDE Connect:" in line
+            or "notif:important:Medium" in line
             or "soporte-qualitas" in line
             or "redts-providers-alerts" in line
             or "notif:slack_hot:Slack:New message in secretaria-de-economia" in line
