@@ -1,0 +1,5 @@
+active=1
+since=2026-12-04 08:58
+motor=llama-server Vulkan RX550 :8081 Qwen3-4B-Instruct-2507 Q4_K_M
+scope=solo buzones inbox-*/buzon_rol_; ruido no despierta (log en local-triage.log)
+apagar=active=0

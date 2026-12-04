@@ -248,6 +248,37 @@ def preview(delta: str) -> str:
     return delta.strip().replace("\n", " ")[:160]
 
 
+def local_triage(path: Path, delta: str) -> str | None:
+    """Filtro local (Radeon, llama-server :8081) solo para buzones.
+    Devuelve None si es ruido (no despertar), o un prefijo '[nivel] resumen | '.
+    Activo solo si presence/local-triage.mode contiene active=1. Falla segura: despierta."""
+    mode = PRESENCE / "local-triage.mode"
+    try:
+        if "active=1" not in mode.read_text(encoding="utf-8"):
+            return ""
+    except OSError:
+        return ""
+    if not (path.name.startswith("inbox-") or "buzon_rol_" in path.name):
+        return ""
+    try:
+        res = subprocess.run(
+            ["python3", str(HOME / "scripts" / "kz-local-triage.py"), "-"],
+            input=delta[-4000:], capture_output=True, text=True, timeout=75,
+        )
+        data = json.loads(res.stdout.strip().splitlines()[-1])
+    except Exception:
+        return ""
+    nivel = data.get("nivel", "gordo")
+    try:
+        with (PRESENCE / "local-triage.log").open("a", encoding="utf-8") as fh:
+            fh.write(f"{time.strftime('%Y-%m-%d %H:%M:%S')} [{nivel}] {data.get('seg')}s {path.name} | {data.get('resumen','')}\n")
+    except OSError:
+        pass
+    if nivel == "ruido":
+        return None
+    return f"[{nivel}] {data.get('resumen','')} | "
+
+
 def en_call_state() -> str:
     ctx = PRESENCE / "context.md"
     if ctx.exists():
@@ -340,7 +371,10 @@ def main() -> int:
             cursors[p] = size
             if not relevant(p, delta):
                 continue
-            print(f"CHANGED: {p.name}: {preview(delta)}", flush=True)
+            tag = local_triage(p, delta)
+            if tag is None:
+                continue  # ruido según el filtro local: no despierta a Kz
+            print(f"CHANGED: {p.name}: {tag}{preview(delta)}", flush=True)
             return 0
 
 
