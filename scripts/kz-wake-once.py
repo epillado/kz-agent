@@ -274,7 +274,8 @@ def local_triage(path: Path, delta: str) -> str | None:
             return ""
     except OSError:
         return ""
-    is_slack = "CHANGED: slack " in delta and "<@" not in delta and "Lalo" not in delta and "Kz" not in delta
+    is_slack = ("CHANGED: slack " in delta or "notif:slack_hot:Slack:New message in " in delta) \
+        and "<@" not in delta and "Lalo" not in delta and "Kz" not in delta  # canales; los DM («from») pasan directo
     if not (path.name.startswith("inbox-") or "buzon_rol_" in path.name or is_slack):
         return ""
     try:
