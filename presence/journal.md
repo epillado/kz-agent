@@ -13,3 +13,7 @@
 - **Cierres operativos antes del `/new`:** 6 PRs de PEAM en `staging` (`1fc8d4f` back / `4898b89` front) enviados a Lalan para `peam-qa`; TLC-G2 inicio en 3 filas en `staging` (`4eaf3a5`); catálogo de 8 repos verificados de SE enviado a Josué; RAM de `h310` liberada (`~5.1 GiB` libres tras podar 22 worktrees `.reviews/`).
 
 - **2026-11-30 19:24 (Lalo en call PEAM):** Regla operativa Jira: cuando un ticket llegue con descripción vacía (`Desc.: (vacía)`) y alcance abierto/ambiguo, avisar explícitamente antes de despachar o asumir alcance.
+
+## 2026-12-03 19:18 — Cierre de sesión hacia /new (Agy)
+- Jornada intensa y redonda: `whisper-cli` compilado con Vulkan en RX 550, todo PEAM A–F implementado/revisado triple verde/desplegado en `peam-qa (:8444)`, HM PR #25 + PR #27 (retiro PST) desplegados en `hm-qa (:8445)`, túnel `8445` de Josué destrabado en `authorized_keys`, minuta limpia enviada a Ale por DM, y coordinación con Giovanni en HM para no pisar `/login`.
+- Lalo propuso `/new` en calma (19:17) con foto nuestra en uniforme de la Enterprise («Número Uno» y su capitán).
