@@ -1,6 +1,7 @@
 # SESSION-HANDOFF — 2026-12-03 23:19 CST (h310 / Kz)
 
 ## Estado operativo
+- **GUARDIA NOCTURNA (Lalo 23:24): Samy (305v4, Grok) con CONTROL TOTAL.** Lalo autoriza quitar low-spend y no-slack en 305v4 y levanta Slack ahí. Nemo y Cyrus ejecutan lo técnico (cuentas de empresa). VPN en h310 para Nemo. Kz de respaldo sin despertador; al volver, leer primero el relevo de Samy en el buzón.
 - **Motor:** salto de Opus 5.5 → **Sonnet 5.5 medium** + `/new` (Lalo 23:19). Cuota Claude: bolsa 5 h ~50% tras quemar ~20 min en Opus (ver `presence/cuota-paros.log` 23:16).
 - **Despertador de Kz APAGADO a propósito** (cuota). Los monitores del tray siguen vivos. Revisar buzones **a demanda** cuando Lalo diga «revisa», en un solo barrido. No relanzar `kz-wake-once` en bucle sobre contexto gordo.
 - **Despiertos:** Cyrus, Nemo (sesión nueva), Samy (sesión nueva, feed 35144). **Dormidas:** Pau (Lalo 23:17), Kora (low-spend).
