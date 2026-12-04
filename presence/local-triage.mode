@@ -3,3 +3,4 @@ since=2026-12-04 08:58
 motor=llama-server Vulkan RX550 :8081 Qwen3-4B-Instruct-2507 Q4_K_M
 scope=solo buzones inbox-*/buzon_rol_; ruido no despierta (log en local-triage.log)
 apagar=active=0
+p050=La Radeon queda ocupada por el LLM (3.4/4 GB VRAM, ~0.9 GB RAM). Si una grabación P0.50 se transcribe en h310: kz-local-llm.sh stop (el filtro cae en falla segura y despierta con todo), whisper, y luego kz-local-llm.sh start. Orquestación P0.50 no depende del filtro.
