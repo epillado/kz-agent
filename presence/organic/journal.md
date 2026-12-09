@@ -3985,3 +3985,24 @@ Corrección de Lalo (2026-12-03 19:44): Todo PR se contesta estrictamente en el 
 
 ## 2026-12-03 22:52
 2026-12-03 22:52: Gemini semanal agotada (0%, refresca ~4d 1h). Lalo pasó a Kz a Claude Opus 5.5 Medium. Claude 100%/100%, créditos AI 509 con overages activo. Riesgo conocido (11-26): Opus con contexto gordo + despertador quema la semanal de Claude; sugerir /new.
+
+## 2026-12-07 07:30
+Kz publicó automáticamente el Daily de Lalo en Slack dentro del thread (1796650216.203909) de #secretaria-de-economia.
+
+## 2026-12-07 20:13
+Preferencia de Lalo con traducciones al español: distingue 'clave' (correcto para API/public/secret key) de 'llave' (calco literal). No exige que Kz lo adopte, solo para no confundirse.
+
+## 2026-12-08 07:30
+Kz publicó automáticamente el Daily de Lalo en Slack dentro del thread (1796736615.722089) de #secretaria-de-economia.
+
+## 2026-12-08 15:50
+Rutas de credenciales SECON en h310 (sin duplicar secretos): GitLab SE (10.100.13.234, repos tlcg2/{backend,frontend}.git rama delivery/staging vía SOCKS buzon-secon) en ~/.config/nemo/gitlab-se.env (chmod 600, usuario jmata); Informix TLC G2 en ~/.config/nemo/tlc-informix.env (chmod 600).
+
+## 2026-12-08 16:37
+Lección operativa con Josué (Lalo 2026-12-08): ante observaciones genéricas de Josué ('que no parezca hecho por IA', etc.), NO disparar reescrituras/retrabajo completo a ciegas; primero verificar si el problema real (menciones a SyA/Kz/agentes) ya está en 0 y responderle con evidencia pidiendo párrafo puntual si vio algo concreto.
+
+## 2026-12-08 16:45
+Regla documental SECON (Lalo 2026-12-08): entregables oficiales (MSI-*) van en Drive y playbook, NO en GitLab SE (delivery/staging) ni como entregables en Bitbucket. En Bitbucket solo documentación técnica útil para nosotros (SAD, arquitectura, runbooks, AGENTS.md); al empujar a GitLab SE se filtran MSI-*, AGENTS.md, RUNBOOK.md, MEMORIA_TECNICA_* y guías internas de agentes.
+
+## 2026-12-08 16:49
+Cierre regla documental SECON (Lalo 2026-12-08): en nuestros repos de Bitbucket la documentación interna del proyecto va siempre en Markdown (.md). Entregables oficiales (.docx/.pdf MSI-*) van en Drive y playbook/SECON/; GitLab SE (delivery/staging) lleva solo código fuente limpio.

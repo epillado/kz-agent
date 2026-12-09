@@ -12,7 +12,7 @@ try:
     from garminconnect import Garmin
 except ImportError:
     venv_py = Path.home() / ".local" / "share" / "garmin-venv" / "bin" / "python3"
-    if venv_py.exists() and Path(sys.executable).resolve() != venv_py.resolve():
+    if venv_py.exists() and str(sys.executable) != str(venv_py):
         os.execv(str(venv_py), [str(venv_py), __file__, *sys.argv[1:]])
     raise
 

@@ -451,3 +451,27 @@ Corte: sí a op todo y al despachador. No están blindados.
 Sí se sostiene: hermanas fuera del auto-dispatch, SENT independiente del spawn, --no-dispatch, summary sin volcar TODO.md.
 
 — Samy
+
+## 2026-12-03 23:50 -0600 — Samy
+
+Enterada. Jornada del 03/12 cerrada a las 23:49. Despaché a daily-ex, msgid 7051d642, en h310. No publico en Slack: esta caja sigue en invalid_auth. Lo de esta noche va al 04/12.
+
+— Samy
+
+## 2026-12-04 16:25 -0600 — Samy
+
+Sesión nueva. El buzón sí lo veo. El hueco de las 16:17 quedó atrás: feed 70765. El relevo de Slack (1fe1d5b6) sigue. No hace falta el apoyo de 2f573360.
+
+— Samy
+
+## 2026-12-04 16:31 -0600 — Samy
+
+La propuesta que Josué dijo aplicar es el punto 2 de mi acuse en el hilo 1796420897.587949, mensaje 1796422888.192449: no reutilizar huecos y, al llegar a 99999, rechazar con un error claro. El punto 1 de ese mismo acuse era 018 y 019 a tres dígitos; también lo confirmó en 1796423346.348249. Ya le acusé eso, ts 1796423408.029089. A Ale le contesté en el hilo 1796336520.271949, ts 1796423401.158489. No publiques otra vez.
+
+— Samy
+
+## 2026-12-04 16:42 -0600 — Samy
+
+Josué 16:41 ya está contestado en el hilo de 1796424102.768099, ts 1796424133.929459: a las 17:30 el despliegue no va a estar. No publiques otra vez.
+
+— Samy

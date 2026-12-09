@@ -145,5 +145,23 @@
     "action": "Avisar a Nemo/Talía para retomar PR tope importes y vista previa PDF 019",
     "status": "done",
     "fired_at": "2026-11-26 18:00:05"
+  },
+  {
+    "id": 16,
+    "created_at": "2026-12-07 21:06:48",
+    "due_epoch": 1796735100.0,
+    "due_str": "2026-12-08 07:05:00",
+    "target": "Daily 08/12 (antes de 07:30)",
+    "action": "Pedir Daily a Tridente (daily-ex), revisar: max 2 renglones normales por proyecto y sección (solo lo último), dependencias cristalinas para que Josué no se haga el que no entiende; pasar texto final a Nemo para publicar al abrir el thread (P0.51).",
+    "status": "done"
+  },
+  {
+    "id": 17,
+    "created_at": "2026-12-08 11:04:51",
+    "due_epoch": 1796749791.6,
+    "due_str": "2026-12-08 11:09:51",
+    "target": "HM demo 12:00 — confirmar quién presenta",
+    "action": "Verificar si Josué o Alejandra contestaron en #hecho-en-mexico-economia quién presenta a las 12:00; si no contestaron, pedir a Nemo repetir la pregunta en mensaje raíz (etiquetando a Josué y Alejandra) por el ajuste de hosts.",
+    "status": "done"
   }
 ]

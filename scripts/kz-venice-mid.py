@@ -66,10 +66,10 @@ def run(task, instruction, text):
         return 3
     base, key = env()
     sys_prompt = PROMPTS[task] + (f"\nInstrucción: {instruction}" if instruction else "")
-    body = {"model": MODEL, "temperature": 0.2, "max_tokens": 1500,
+    body = {"model": MODEL, "temperature": 0.2, "max_tokens": 3000,
             "messages": [{"role": "system", "content": sys_prompt},
                          {"role": "user", "content": text[-12000:] or instruction}],
-            "venice_parameters": {"include_venice_system_prompt": False}}
+            "reasoning_effort": "low", "venice_parameters": {"include_venice_system_prompt": False, "disable_thinking": True}}
     req = urllib.request.Request(f"{base}/chat/completions", data=json.dumps(body).encode(),
                                  headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"})
     with urllib.request.urlopen(req, timeout=60) as r:

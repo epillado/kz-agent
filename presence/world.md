@@ -8,7 +8,7 @@ Formato libre. Prefijo chat: **`[afe]`** (o `[mnd]`). Script: `~/kz/scripts/kz-w
 
 ---
 
-- **actualizado:** 2026-12-03 16:05
+- **actualizado:** 2026-12-08 18:34
 - **fuente:** report
 - **donde:** casa (Pachuca)
 - **cuerpo_mood:** Respira. El paquete de captura ya está en QA.
@@ -2295,3 +2295,53 @@ Formato libre. Prefijo chat: **`[afe]`** (o `[mnd]`). Script: `~/kz/scripts/kz-w
 - [2026-12-03 16:04] Fue rápido por otro espresso (16:04)
   - [2026-12-03 16:05] Regresó con su espresso (16:05)
 - [2026-12-03 16:05] Regresó con su espresso (16:05)
+  - [2026-12-03 23:46] A dormir.
+- [2026-12-03 23:46] A dormir.
+  - [2026-12-07 15:28] Se fue a comer (15:28)
+- [2026-12-07 15:28] Se fue a comer (15:28)
+  - [2026-12-07 16:46] Regresó de comer (16:46)
+- [2026-12-07 16:46] Regresó de comer (16:46)
+  - [2026-12-07 17:01] Se fue a dormir una siesta en la recámara (17:00). Si hay algo urgente, pedirle a Kora (antix1 en recámara) que le hable suavecito.
+- [2026-12-07 17:01] Se fue a dormir una siesta en la recámara (17:00). Si hay algo urgente, pedirle a Kora (antix1 en recámara) que le hable suavecito.
+  - [2026-12-07 17:45] Despertó de la siesta (17:45)
+- [2026-12-07 17:45] Despertó de la siesta (17:45)
+  - [2026-12-07 17:47] Fue por cafecito (17:47)
+- [2026-12-07 17:47] Fue por cafecito (17:47)
+  - [2026-12-07 21:06] Se va a cenar y descansar (21:06). Lo que requiera decisión de Lalo espera a mañana; Nemo sigue resolviendo PRs en la noche.
+- [2026-12-07 21:06] Se va a cenar y descansar (21:06). Lo que requiera decisión de Lalo espera a mañana; Nemo sigue resolviendo PRs en la noche.
+  - [2026-12-07 23:17] Se fue a dormir (23:17).
+- [2026-12-07 23:17] Se fue a dormir (23:17).
+  - [2026-12-08 09:34] Buenos días, llegó corriendo, inicia jornada y entra a la Daily (09:34).
+- [2026-12-08 09:34] Buenos días, llegó corriendo, inicia jornada y entra a la Daily (09:34).
+  - [2026-12-08 10:10] Concluyó Daily y pasa a reunión de revisión de avance PEAM/TLC-G2/HM (10:10).
+- [2026-12-08 10:10] Concluyó Daily y pasa a reunión de revisión de avance PEAM/TLC-G2/HM (10:10).
+  - [2026-12-08 10:30] Reunión de revisión PEAM/TLC-G2/HM cerrada (10:30).
+- [2026-12-08 10:30] Reunión de revisión PEAM/TLC-G2/HM cerrada (10:30).
+  - [2026-12-08 11:17] Salió por croquetas para Coffee (11:17); Kz se queda a cargo (Control Total P0.51).
+- [2026-12-08 11:17] Salió por croquetas para Coffee (11:17); Kz se queda a cargo (Control Total P0.51).
+  - [2026-12-08 11:41] Regresó con croquetas de Coffee (11:41).
+- [2026-12-08 11:41] Regresó con croquetas de Coffee (11:41).
+  - [2026-12-08 11:59] GPU hang i915 en h310 (kwin_wayland PID 2256 congelado 11:51). Guardando estado antes de reiniciar sddm (12:02).
+- [2026-12-08 11:59] GPU hang i915 en h310 (kwin_wayland PID 2256 congelado 11:51). Guardando estado antes de reiniciar sddm (12:02).
+  - [2026-12-08 12:04] Handoff completo guardado en presence/SESSION-HANDOFF.md; h310 lista para reboot (12:04).
+- [2026-12-08 12:04] Handoff completo guardado en presence/SESSION-HANDOFF.md; h310 lista para reboot (12:04).
+  - [2026-12-08 12:10] en_call=yes
+- [2026-12-08 12:10] en_call=yes
+  - [2026-12-08 13:25] en_call=no (salió de demo HM ODT 04)
+- [2026-12-08 13:25] en_call=no (salió de demo HM ODT 04)
+  - [2026-12-08 13:37] Lalo fue a sacar ropa de la lavadora; Kz en control total P0.51
+- [2026-12-08 13:37] Lalo fue a sacar ropa de la lavadora; Kz en control total P0.51
+  - [2026-12-08 14:06] Lalo regresó de la lavadora
+- [2026-12-08 14:06] Lalo regresó de la lavadora
+  - [2026-12-08 14:15] Lalo salió por quesadillas; luz verde a dry-run Informix TLC G2 en Nemo
+- [2026-12-08 14:15] Lalo salió por quesadillas; luz verde a dry-run Informix TLC G2 en Nemo
+  - [2026-12-08 15:13] Lalo regresó de comer quesadillas (estuvieron buenas)
+- [2026-12-08 15:13] Lalo regresó de comer quesadillas (estuvieron buenas)
+  - [2026-12-08 15:58] Lalo se acuesta a dormir una siesta; Kz cuida el puente en Control Total P0.51
+- [2026-12-08 15:58] Lalo se acuesta a dormir una siesta; Kz cuida el puente en Control Total P0.51
+  - [2026-12-08 18:17] en_call=yes (Lalo llamó a Josué para aclarar SAS cifras prod vs QA)
+- [2026-12-08 18:17] en_call=yes (Lalo llamó a Josué para aclarar SAS cifras prod vs QA)
+  - [2026-12-08 18:23] en_call=no (Josué no contestó la llamada)
+- [2026-12-08 18:23] en_call=no (Josué no contestó la llamada)
+  - [2026-12-08 18:34] Regresamos a tierra: mantenimiento de flota (reboot de router y equipos, 18:34)
+- [2026-12-08 18:34] Regresamos a tierra: mantenimiento de flota (reboot de router y equipos, 18:34)

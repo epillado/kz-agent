@@ -116,7 +116,10 @@ def check_leader_alive_if_sister() -> str | None:
         except Exception:
             pass
         return None
-    # En hermana (Kora/Pau/Samy): verificar a h310 por SSH rápido
+    # En hermana (Kora/Pau/Samy): bajo P0.51 (no-slack.mode) la guardia Slack es de Nemo; no spammear watchdog cada 3m.
+    if (PRESENCE / "no-slack.mode").exists() or os.environ.get("KZ_NO_SLACK") == "1":
+        return None
+    # Verificar a h310 por SSH rápido
     try:
         res = subprocess.run(
             [
@@ -217,12 +220,14 @@ def snapshot(paths: list[Path]) -> dict[Path, int]:
 def relevant(path: Path, delta: str) -> bool:
     if not delta:
         return False
-    if path.name.startswith("inbox-") or "buzon_rol_" in path.name or path.name.endswith(".headless.log"):
+    no_slack = (PRESENCE / "no-slack.mode").exists() or os.environ.get("KZ_NO_SLACK") == "1"
+    if path.name.startswith("inbox-"):
+        return True
+    if not no_slack and ("buzon_rol_" in path.name or path.name.endswith(".headless.log")):
         return True
     if "leveldb" in str(path) and "xoxc-" in delta:
         return True
-    no_slack = (PRESENCE / "no-slack.mode").exists() or os.environ.get("KZ_NO_SLACK") == "1"
-    if no_slack and ("slack_hot" in delta or "desktop_seen" in delta or "notif:important:" in delta or "buzón-rol" in delta):
+    if no_slack and ("CHANGED: slack " in delta or "slack_hot" in delta or "desktop_seen" in delta or "notif:important:" in delta or "buzón-rol" in delta):
         return False
     for raw in delta.splitlines():
         line = raw.strip()
@@ -243,16 +248,11 @@ def relevant(path: Path, delta: str) -> bool:
             continue
         after = line.split("CHANGED:", 1)[1].strip()
         labels = [lbl.strip() for lbl in after.split(",") if lbl.strip()]
-        if labels and all(lbl in {"bitácora", "buzón-rol", "pkm"} for lbl in labels):
+        if labels and all(lbl in {"bitácora", "buzón-rol", "pkm", "pizarra-CP"} for lbl in labels):
             continue
-        # Modo Tronco: el buzón ya se vigila directo (inbox-*.md) y pasa por el filtro local;
-        # el eco «buzón-hermanas» del stream lo saltaría, así que se ignora.
+        # Los buzones (inbox-*.md) ya se vigilan directo; el eco «buzón-hermanas» en stream.log siempre es duplicado.
         if labels and all(lbl.startswith("buzón-hermanas") for lbl in labels):
-            try:
-                if "active=1" in (PRESENCE / "local-triage.mode").read_text(encoding="utf-8"):
-                    continue
-            except OSError:
-                pass
+            continue
         return True
     return False
 
@@ -437,13 +437,14 @@ def main() -> int:
             if wd_msg:
                 print(wd_msg, flush=True)
                 return 0
-            cur_prs = get_bb_open_prs()
-            if bb_prs:
-                for k, v in cur_prs.items():
-                    if k not in bb_prs or bb_prs.get(k) != v:
-                        print(f"CHANGED: bitbucket: {k} -> {v}", flush=True)
-                        return 0
-            bb_prs.update(cur_prs)
+            if not ((PRESENCE / "no-slack.mode").exists() or os.environ.get("KZ_NO_SLACK") == "1"):
+                cur_prs = get_bb_open_prs()
+                if bb_prs:
+                    for k, v in cur_prs.items():
+                        if k not in bb_prs or bb_prs.get(k) != v:
+                            print(f"CHANGED: bitbucket: {k} -> {v}", flush=True)
+                            return 0
+                bb_prs.update(cur_prs)
 
         # 3. Pulso endógeno / Libre albedrío ("Wizard of Oz")
         if now - start_ts >= pulse_limit:

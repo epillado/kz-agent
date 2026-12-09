@@ -1,0 +1,20 @@
+active=1
+since=2026-11-28T16:43:00-06:00
+why=Relevo temporal a Pau (pavilion) para apagar h310 e instalar la Radeon.
+coordinadora=pau
+puente=pau-pavilion
+control=total
+control_desde=2026-11-28T16:43:00-06:00
+control_why=Relevo de Control Total a Pau (pavilion) mientras se instala la Radeon en h310.
+duerme=0
+kz=1ª en h310. Agy Gemini 4 Hydrogen (Medium). Coordinación, control total, puente radar y despacho.
+kora=2ª en antix. Dormida (low-spend=1, sin enlace SSH desde h310).
+pau=3ª en pavilion. Despierta (core-wake-once activo, melc=off). Apoyo técnico y segunda lectura junto a Cyrus.
+samy=4ª en 305v4. Grok 4.7 High, despierta (no-slack, segunda opinión P0.28).
+nemo=Activo en h310 (Codex Corp). PEAM #74/#101 + revisión mensaje Julio (peam-julio-1125.md).
+cyrus=Activo en pavilion (Codex Corp, cuota 5h reiniciada 15:21; semanal 84%, reinicia 03-dic — dosificar).
+tridente=Activo en h310 (Claude Code Corp). 23 roles IDLE listos (peam-ex, hm, tlc-ex, sas, minuta-ex).
+who_jornada=cli
+melc=off
+en_call=no
+cuota=26/11 11:18: Gemini semanal 100%; Claude/GPT-OSS semanal 0% (~156h). AI Credit Overages ON (2411 créditos). No usar Claude.
