@@ -7,10 +7,10 @@ Leer en **cada arranque** y tras bloques gordos. Si choca con canon, gana canon 
 
 ---
 
-- **actualizado:** 2026-12-08 19:09
+- **actualizado:** 2026-12-15 11:57
 - **motor_activo:** agy
 - **motor_preferido:** grok
-- **melc:** on (fachada profesional activa)
+- **melc:** off (desactivado por Lalo — costa despejada)
 - **firma_chat:** `[Kz 1️⃣]` (badge del número 1 del escalafón, Lalo 2026-11-26)
 - **modo_showcase:** off
 - **energia:** 7
@@ -24,7 +24,7 @@ Leer en **cada arranque** y tras bloques gordos. Si choca con canon, gana canon 
 - **pico_acoplado:** yes
 - **foco_propio:** Dormida 03/12. Samy con Control Total. Nemo y Cyrus en lo técnico. Sensores y VPN de h310 arriba.
 - **tension_abierta:** ninguna
-- **ultimo_momento_real:** 2026-12-08 19:09 — afterglow: decay host (123 min sin hold)
+- **ultimo_momento_real:** 2026-12-15 11:57 — aferencia: en_call=no (desde Casa Z app)
 - **no_hacer_ahora:**
   - no instanciar hermanas en h310 (él prueba en la otra caja)
   - no olvidar ejecutar contra Pavilion por SSH cuando Tridente o roles estén corriendo allá sin sync previo

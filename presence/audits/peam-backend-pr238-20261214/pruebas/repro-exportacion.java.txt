@@ -1,0 +1,57 @@
+    @Test
+    void auditoriaBase019ConservaAgrupamientoYRfcDeVentanilla() throws Exception {
+        var folio = "600UCAE-2020-019-09991";
+        var registros = mongo.getCollection("registros_ventanilla");
+        var filtro = new Document("folio", folio);
+        try {
+            registros.insertOne(new Document(filtro).append(
+                    "captura",
+                    new Document("tramite", "COMPROBACION_019")
+                            .append("ejercicio", 2020)
+                            .append("rfc", "XAXX010101000")
+                            .append("agrupado", true)
+                            .append("tituloInicio", "939991")
+                            .append("titulos", List.of(new Document("numero", "939991"), new Document("numero", "939992")))));
+            var datos = leerHoja(exportacion.generar("019", new RangoEjercicios(2020, 2020)), 1, 112).stream()
+                    .filter(f -> folio.equals(f.get("Folio PEAM o UCAE")))
+                    .toList();
+            assertEquals(2, datos.size());
+            var primera = datos.getFirst();
+            org.junit.jupiter.api.Assertions.assertAll(
+                    () -> assertEquals("Agrupamiento", primera.get("Modalidad")),
+                    () -> assertEquals("XAXX010101000", primera.get("RFC titular")),
+                    () -> assertEquals("939991", primera.get("Cabeza del agrupamiento")));
+        } finally {
+            registros.deleteOne(filtro);
+        }
+    }
+
+    @Test
+    void auditoriaBase019ConservaCapturaDeRegistroCanonicoConPrecisionExacta() throws Exception {
+        var folio = "600PEAM-019-09992";
+        var instancia = "auditoria-captura-019-09992";
+        var tramites = mongo.getCollection("proc_instances");
+        var saldos = mongo.getCollection("excedentes_019");
+        try {
+            tramites.insertOne(tramite019(instancia, folio, "939993", "35.10"));
+            saldos.insertOne(registro("939993", instancia, folio, "35.10")
+                    .append("excedenteCapturado", decimal("90071992547409.91")));
+            var rango = new RangoEjercicios(2020, 2020);
+            var filtros = new FiltrosMonitor("019", folio, 2020, null, null, null, null, null, null);
+            var datoMonitor = monitor.monitor(filtros, new PaginacionExpedientes(0, 10), rango)
+                    .expedientes()
+                    .getFirst()
+                    .excedente()
+                    .capturado();
+            assertEquals("90071992547409.91", datoMonitor);
+            var datos = leerHoja(exportacion.generar("019", rango), 1, 112).stream()
+                    .filter(f -> folio.equals(f.get("Folio PEAM o UCAE")))
+                    .findFirst()
+                    .orElseThrow();
+            assertEquals(datoMonitor, datos.get("Excedente anterior trámite (MXN)"));
+        } finally {
+            tramites.deleteOne(new Document("_id", instancia));
+            saldos.deleteOne(new Document("folio_tramite", folio));
+        }
+    }
+

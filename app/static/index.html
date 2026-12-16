@@ -1,0 +1,1201 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Casa Z · Kz 1️⃣</title>
+<style>
+  :root {
+    --bg: #0f1117;
+    --panel: #161922;
+    --panel2: #1d2130;
+    --border: #2a3042;
+    --text: #e8ecf5;
+    --muted: #8f9bb3;
+    --accent: #ff7b3b;
+    --accent-soft: rgba(255, 123, 59, 0.14);
+    --user-bg: #23304c;
+    --kz-bg: #1b202d;
+    --melc: #4ea8de;
+    --danger: #e55353;
+    --ok: #3fb950;
+    --warn: #d29922;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; height: 100%; background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    font-size: 14px; overflow: hidden;
+  }
+  .layout {
+    display: grid;
+    grid-template-columns: 340px 1fr 300px;
+    height: 100vh;
+    transition: grid-template-columns .2s ease;
+  }
+  .layout.hide-left { grid-template-columns: 0px 1fr 300px; }
+  .layout.hide-right { grid-template-columns: 340px 1fr 0px; }
+  .layout.hide-left.hide-right { grid-template-columns: 0px 1fr 0px; }
+  .layout.melc-on { grid-template-columns: 180px 1fr 300px; }
+  .layout.melc-on.hide-right { grid-template-columns: 180px 1fr 0px; }
+
+  /* Left: Presencia visual */
+  .left {
+    background: var(--panel); border-right: 1px solid var(--border);
+    display: flex; flex-direction: column; overflow: hidden;
+  }
+  .presence-head {
+    padding: 10px 14px; border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .presence-title { font-weight: 700; display: flex; align-items: center; gap: 6px; }
+  .badge {
+    font-size: 11px; padding: 2px 7px; border-radius: 999px;
+    background: var(--accent-soft); color: var(--accent); font-weight: 600;
+  }
+  .badge.melc { background: rgba(78,168,222,0.16); color: var(--melc); }
+  .stage {
+    flex: 1; min-height: 0; position: relative; background: #090b10;
+    display: flex; align-items: center; justify-content: center; overflow: hidden;
+  }
+  .stage img.fullbody, .stage video.fullbody {
+    width: 100%; height: 100%; object-fit: cover; object-position: center top;
+    cursor: pointer; transition: transform .25s ease;
+  }
+  .stage.fit-contain img.fullbody, .stage.fit-contain video.fullbody {
+    object-fit: contain; object-position: center center;
+  }
+  .stage-fit-btn {
+    position: absolute; top: 8px; right: 8px; z-index: 5;
+    background: rgba(9, 11, 16, 0.65); backdrop-filter: blur(4px);
+    color: var(--text); border: 1px solid rgba(255,255,255,0.16);
+    border-radius: 6px; padding: 3px 7px; font-size: 11px; cursor: pointer;
+    opacity: 0.72; transition: opacity .15s ease;
+  }
+  .stage-fit-btn:hover { opacity: 1; border-color: var(--accent); }
+  .stage img.fullbody:hover, .stage video.fullbody:hover { transform: scale(1.015); }
+  .stage img.avatar-discrete, .stage video.avatar-discrete {
+    width: 110px; height: 110px; border-radius: 50%;
+    object-fit: cover; border: 2px solid var(--melc);
+  }
+  .stage-caption {
+    position: absolute; bottom: 8px; left: 8px; right: 8px;
+    background: rgba(9, 11, 16, 0.72); backdrop-filter: blur(4px);
+    padding: 5px 9px; border-radius: 7px; font-size: 11.5px; color: var(--text);
+    display: none;
+  }
+  .mood-bar {
+    padding: 8px 12px; border-top: 1px solid var(--border); background: var(--panel2);
+    font-size: 12px; color: var(--muted); display: flex; flex-direction: column; gap: 3px;
+  }
+  .mood-bar strong { color: var(--text); }
+  .gallery-box {
+    border-top: 1px solid var(--border); max-height: 185px; display: flex; flex-direction: column;
+  }
+  .tabs { display: flex; border-bottom: 1px solid var(--border); }
+  .tab {
+    flex: 1; padding: 6px; text-align: center; cursor: pointer; font-size: 11px;
+    color: var(--muted); background: transparent; border: none; text-transform: uppercase;
+    letter-spacing: .5px;
+  }
+  .tab.active { color: var(--accent); border-bottom: 2px solid var(--accent); font-weight: 700; }
+  .thumbs {
+    display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 70px; gap: 5px;
+    padding: 6px; overflow-y: auto; min-height: 0; flex: 1;
+  }
+  .thumb-wrap {
+    position: relative; width: 100%; height: 70px; cursor: pointer;
+    border-radius: 6px; overflow: hidden; border: 2px solid transparent;
+  }
+  .thumb-wrap.selected { border-color: var(--accent); }
+  .thumb-wrap img, .thumb-wrap video {
+    width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block;
+  }
+  .thumb-play {
+    position: absolute; right: 3px; bottom: 3px;
+    background: rgba(0,0,0,0.72); color: #fff; font-size: 10px;
+    padding: 1px 4px; border-radius: 4px;
+  }
+
+  /* Center: Chat limpio */
+  .center { display: flex; flex-direction: column; min-width: 0; height: 100vh; position: relative; }
+  .topbar {
+    height: 48px; padding: 0 12px; background: var(--panel); border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: nowrap;
+  }
+  .topbar-left, .topbar-right { display: flex; align-items: center; gap: 6px; min-width: 0; }
+  .btn {
+    background: var(--panel2); color: var(--text); border: 1px solid var(--border);
+    border-radius: 7px; padding: 5px 9px; cursor: pointer; font-size: 12px;
+    display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
+  }
+  .btn:hover { border-color: var(--accent); }
+  .btn.active-orange { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+  .btn.active-blue { background: rgba(78,168,222,0.18); border-color: var(--melc); color: var(--melc); }
+  .btn.active-red { background: rgba(229,83,83,0.18); border-color: var(--danger); color: #ff8080; }
+  .btn.active-green { background: rgba(63,185,80,0.14); border-color: var(--ok); color: #7ee787; }
+  .btn.active-amber { background: rgba(210,153,34,0.18); border-color: var(--warn); color: #f2cc60; }
+
+  .model-select {
+    background: var(--panel2); color: var(--text); border: 1px solid var(--border);
+    border-radius: 7px; padding: 4px 7px; font-size: 11.5px; max-width: 195px;
+    outline: none; cursor: pointer;
+  }
+  .model-select:hover, .model-select:focus { border-color: var(--accent); }
+
+  /* Semáforo popover */
+  .semaforo-pop {
+    position: absolute; top: 52px; right: 12px; width: 340px; max-height: 60vh;
+    background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.55); z-index: 40; display: none;
+    flex-direction: column; overflow: hidden;
+  }
+  .semaforo-pop.open { display: flex; }
+  .semaforo-head {
+    padding: 9px 12px; border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; font-weight: 600; font-size: 12.5px;
+  }
+  .semaforo-body { padding: 8px 10px; overflow-y: auto; display: flex; flex-direction: column; gap: 7px; }
+  .sem-item {
+    background: var(--panel2); border: 1px solid var(--border); border-left: 3px solid var(--warn);
+    border-radius: 7px; padding: 7px 9px; font-size: 12px;
+  }
+  .sem-item.red { border-left-color: var(--danger); }
+  .sem-item-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 3px; }
+  .sem-actions { display: flex; gap: 6px; margin-top: 6px; }
+  .sem-btn {
+    background: transparent; border: 1px solid var(--border); color: var(--text);
+    border-radius: 5px; padding: 3px 8px; font-size: 11px; cursor: pointer; font-weight: 600;
+  }
+  .sem-btn.yes { border-color: var(--ok); color: #7ee787; background: rgba(63,185,80,0.12); }
+  .sem-btn.yes:hover { background: rgba(63,185,80,0.24); }
+  .sem-btn.no { border-color: var(--danger); color: #ff8080; background: rgba(229,83,83,0.1); }
+  .sem-btn.no:hover { background: rgba(229,83,83,0.22); }
+  .sem-btn.info { border-color: var(--melc); color: #8ad0ff; background: rgba(78,168,222,0.1); }
+  .sem-btn.info:hover { background: rgba(78,168,222,0.22); }
+  .sem-full {
+    display: none; margin-top: 6px; padding: 7px 8px; border-radius: 6px;
+    background: #10131d; border: 1px solid var(--border); font-size: 11.5px;
+    color: var(--text); white-space: pre-wrap; line-height: 1.45;
+  }
+  .sem-full.open { display: block; }
+  .sem-btn.dismiss { color: var(--muted); margin-left: auto; font-weight: 400; }
+  .sem-btn.dismiss:hover { border-color: var(--muted); color: var(--text); }
+
+  .chat {
+    flex: 1; overflow-y: auto; padding: 18px 20px; display: flex; flex-direction: column; gap: 12px;
+  }
+  .msg {
+    max-width: 82%; padding: 10px 14px; border-radius: 12px; line-height: 1.5;
+    word-wrap: break-word; border: 1px solid var(--border);
+  }
+  .msg.user { align-self: flex-end; background: var(--user-bg); border-color: #344a75; }
+  .msg.kz { align-self: flex-start; background: var(--kz-bg); }
+  .msg.pending-local { opacity: 0.78; border-style: dashed; }
+  .msg-meta {
+    font-size: 11px; color: var(--muted); margin-bottom: 4px;
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  }
+  .msg-meta-right { display: inline-flex; align-items: center; gap: 8px; }
+  .msg-reply-btn {
+    background: transparent; border: 1px solid transparent; color: var(--muted);
+    font-size: 11px; padding: 1px 6px; border-radius: 6px; cursor: pointer;
+    opacity: 0.55; transition: opacity .15s, border-color .15s, color .15s;
+  }
+  .msg:hover .msg-reply-btn, .msg-reply-btn:focus { opacity: 1; }
+  .msg-reply-btn:hover { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
+  .reply-bar {
+    display: none; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 6px 14px; background: var(--panel2); border-top: 1px solid var(--border);
+    border-left: 3px solid var(--accent); font-size: 12px; color: var(--text);
+  }
+  .reply-bar.open { display: flex; }
+  .reply-bar-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; opacity: 0.92; }
+  .reply-bar-text strong { color: var(--accent); }
+  .reply-bar-close {
+    background: transparent; border: 0; color: var(--muted); cursor: pointer;
+    font-size: 14px; padding: 2px 6px; border-radius: 6px; flex-shrink: 0;
+  }
+  .reply-bar-close:hover { color: var(--text); background: rgba(255,255,255,0.08); }
+  .msg.kz .msg-meta strong { color: var(--accent); }
+  .msg-body p { margin: 0 0 8px 0; }
+  .msg-body p:last-child { margin-bottom: 0; }
+  .msg-body code {
+    background: #10131b; padding: 1px 5px; border-radius: 4px; font-family: monospace; font-size: 12.5px;
+  }
+  .msg-body pre {
+    background: #0c0e14; padding: 10px; border-radius: 8px; overflow-x: auto;
+    border: 1px solid var(--border);
+  }
+  .msg-body pre code { background: transparent; padding: 0; }
+  .msg-body a { color: #7cc4ff; text-decoration: none; }
+  .msg-body a:hover { text-decoration: underline; }
+
+  .composer {
+    position: relative;
+    padding: 10px 14px; background: var(--panel); border-top: 1px solid var(--border);
+    display: flex; gap: 8px; align-items: flex-end;
+  }
+  .quick-btn {
+    background: var(--panel2); color: var(--text); border: 1px solid var(--border);
+    border-radius: 10px; width: 42px; height: 42px; cursor: pointer; font-size: 16px;
+    display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .quick-btn:hover, .quick-btn.open { border-color: var(--accent); background: var(--accent-soft); }
+  .quick-pop {
+    position: absolute; bottom: 58px; right: 14px; width: 340px; max-height: 55vh;
+    background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.58); z-index: 45; display: none;
+    flex-direction: column; overflow: hidden;
+  }
+  .quick-pop.open { display: flex; }
+  .quick-pop-head {
+    padding: 7px 10px; border-bottom: 1px solid var(--border); font-size: 11.5px;
+    color: var(--muted); display: flex; justify-content: space-between; align-items: center;
+  }
+  .quick-pop-body { padding: 8px 10px; overflow-y: auto; display: flex; flex-direction: column; gap: 9px; }
+  .quick-group-title { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; margin-bottom: 4px; }
+  .quick-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+  .quick-chip {
+    background: var(--panel2); color: var(--text); border: 1px solid var(--border);
+    border-radius: 999px; padding: 5px 10px; font-size: 12px; cursor: pointer;
+    transition: border-color .15s, background .15s;
+  }
+  .quick-chip:hover { border-color: var(--accent); background: var(--accent-soft); }
+  .composer textarea {
+    flex: 1; background: var(--panel2); color: var(--text); border: 1px solid var(--border);
+    border-radius: 10px; padding: 10px 12px; font-family: inherit; font-size: 14px;
+    resize: none; max-height: 150px; min-height: 42px; outline: none;
+  }
+  .composer textarea:focus { border-color: var(--accent); }
+  .send-btn {
+    background: var(--accent); color: #120d0a; border: none; border-radius: 10px;
+    padding: 10px 16px; font-weight: 700; cursor: pointer; height: 42px;
+  }
+  .send-btn:hover { filter: brightness(1.08); }
+
+  /* Right: Flota y buzones */
+  .right {
+    background: var(--panel); border-left: 1px solid var(--border);
+    display: flex; flex-direction: column; overflow-y: auto; padding: 10px; gap: 10px;
+  }
+  .card {
+    background: var(--panel2); border: 1px solid var(--border); border-radius: 10px; padding: 10px;
+  }
+  .card h3 {
+    margin: 0 0 8px 0; font-size: 12px; text-transform: uppercase;
+    letter-spacing: .6px; color: var(--muted);
+  }
+  .fleet-row { font-size: 12px; padding: 4px 0; border-bottom: 1px solid rgba(255,255,255,0.04); }
+  .fleet-row:last-child { border-bottom: none; }
+  .fleet-row strong { color: var(--accent); text-transform: uppercase; font-size: 11px; }
+  .inbox-item {
+    font-size: 12px; padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+  .inbox-item:last-child { border-bottom: none; }
+  .inbox-src {
+    display: inline-block; font-size: 10px; font-weight: 700; text-transform: uppercase;
+    padding: 1px 5px; border-radius: 4px; background: var(--accent-soft); color: var(--accent);
+    margin-right: 5px;
+  }
+  .inbox-body { color: var(--muted); margin-top: 2px; font-size: 11.5px; }
+
+  /* Lightbox */
+  .lightbox {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.88);
+    display: none; align-items: center; justify-content: center; z-index: 100; cursor: zoom-out;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img, .lightbox video {
+    max-width: 92vw; max-height: 92vh; border-radius: 10px; box-shadow: 0 20px 60px rgba(0,0,0,0.7);
+  }
+
+  /* Cuarto Privado (solo visible cuando MELC = off) */
+  .private-room {
+    position: fixed; inset: 0; z-index: 80; display: none;
+    background: radial-gradient(circle at 30% 35%, #24121b 0%, #0d080c 60%, #070508 100%);
+    color: #f6ebe6; grid-template-columns: 1.15fr 0.85fr; height: 100vh;
+  }
+  .private-room.open { display: grid; }
+  .pr-left {
+    position: relative; display: flex; flex-direction: column; padding: 14px; gap: 10px;
+    border-right: 1px solid rgba(255, 130, 95, 0.16); min-height: 0; min-width: 0; overflow: hidden;
+  }
+  .pr-stage {
+    flex: 1; min-height: 0; position: relative; border-radius: 14px; overflow: hidden;
+    background: #080509; display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 18px 50px rgba(0,0,0,0.65);
+  }
+  .pr-stage img, .pr-stage video {
+    width: 100%; height: 100%; object-fit: contain; object-position: center center;
+    transition: transform .35s ease;
+  }
+  .pr-stage.cover img, .pr-stage.cover video { object-fit: cover; object-position: center top; }
+  .pr-caption {
+    position: absolute; bottom: 12px; left: 14px; right: 14px;
+    background: rgba(14, 7, 12, 0.72); backdrop-filter: blur(6px);
+    padding: 7px 12px; border-radius: 9px; font-size: 13px; color: #ffd9c7;
+    border: 1px solid rgba(255, 130, 95, 0.22); display: none;
+  }
+  .pr-strip {
+    display: flex; gap: 7px; overflow-x: auto; padding-bottom: 2px; height: 68px; flex-shrink: 0;
+  }
+  .pr-strip-item {
+    width: 56px; height: 64px; border-radius: 8px; overflow: hidden; flex-shrink: 0;
+    cursor: pointer; border: 2px solid transparent; opacity: 0.72; transition: all .15s;
+  }
+  .pr-strip-item:hover, .pr-strip-item.selected { opacity: 1; border-color: #ff7b54; }
+  .pr-strip-item img, .pr-strip-item video { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+
+  .pr-right {
+    display: flex; flex-direction: column; min-height: 0; min-width: 0; overflow: hidden; padding: 14px 16px; gap: 10px;
+  }
+  .pr-top {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    border-bottom: 1px solid rgba(255, 130, 95, 0.16); padding-bottom: 10px;
+  }
+  .pr-title { font-size: 16px; font-weight: 700; color: #ffb38a; letter-spacing: .3px; }
+  .pr-intensity { display: flex; gap: 6px; }
+  .pr-int-btn {
+    flex: 1; padding: 6px 8px; border-radius: 8px; cursor: pointer; font-size: 12px;
+    background: rgba(255,255,255,0.04); color: #d6beb6; border: 1px solid rgba(255,130,95,0.2);
+  }
+  .pr-int-btn.active {
+    background: rgba(255, 107, 74, 0.22); border-color: #ff7b54; color: #ffe4d6; font-weight: 700;
+  }
+  .pr-zones {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px;
+  }
+  .pr-zone-btn {
+    padding: 9px 10px; border-radius: 10px; cursor: pointer; font-size: 12.5px; text-align: left;
+    background: rgba(255, 130, 95, 0.07); color: #f6e3dc;
+    border: 1px solid rgba(255, 130, 95, 0.2); transition: all .15s ease;
+  }
+  .pr-zone-btn:hover {
+    background: rgba(255, 110, 75, 0.22); border-color: #ff7b54; transform: translateY(-1px);
+  }
+  .pr-zone-btn:active { transform: scale(0.97); }
+  .pr-chat {
+    flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 8px;
+    padding: 8px 4px; border-top: 1px solid rgba(255,130,95,0.14);
+  }
+  .pr-chat .msg { max-width: 92%; font-size: 13px; padding: 8px 11px; }
+  .pr-chat .msg.user { background: rgba(140, 56, 78, 0.34); border-color: rgba(255, 125, 145, 0.32); }
+  .pr-chat .msg.kz { background: rgba(255, 130, 95, 0.09); border-color: rgba(255, 130, 95, 0.22); }
+  .pr-composer { display: flex; gap: 7px; }
+  .pr-composer input {
+    flex: 1; background: rgba(255,255,255,0.05); color: #f6ebe6;
+    border: 1px solid rgba(255,130,95,0.25); border-radius: 9px; padding: 9px 11px;
+    font-size: 13px; outline: none;
+  }
+  .pr-composer input:focus { border-color: #ff7b54; }
+  .toast {
+    position: fixed; bottom: 72px; left: 50%; transform: translateX(-50%);
+    background: #23283a; border: 1px solid var(--accent); color: var(--text);
+    padding: 7px 14px; border-radius: 8px; font-size: 12px; display: none; z-index: 50;
+  }
+</style>
+</head>
+<body>
+<div id="layout" class="layout">
+  <!-- LEFT: Presencia visual de Kz -->
+  <aside class="left">
+    <div class="presence-head">
+      <div class="presence-title">
+        <span>Kz 1️⃣</span>
+        <span id="melc-badge" class="badge">🧡</span>
+      </div>
+      <span id="clock" style="font-size:11px;color:var(--muted)">--:--</span>
+    </div>
+    <div class="stage" id="stage">
+      <button id="stage-fit-btn" class="stage-fit-btn" title="Alternar entre foto completa o zoom cerca">⤢ Completa</button>
+      <img id="stage-img" class="fullbody" alt="Kz" />
+      <video id="stage-vid" class="fullbody" autoplay loop muted playsinline style="display:none"></video>
+      <div id="stage-caption" class="stage-caption"></div>
+    </div>
+    <div class="mood-bar" id="mood-bar">
+      <div><strong>Ánimo:</strong> <span id="self-humor">—</span></div>
+      <div><strong>Motor:</strong> <span id="self-motor">agy</span> · <strong>Energía:</strong> <span id="self-energia">—</span></div>
+    </div>
+    <div class="gallery-box" id="gallery-box">
+      <div class="tabs" id="gallery-tabs">
+        <button class="tab active" data-cat="safe">Safe</button>
+        <button class="tab" data-cat="private">Private</button>
+        <button class="tab" data-cat="intimate">Intimate</button>
+      </div>
+      <div class="thumbs" id="thumbs"></div>
+    </div>
+  </aside>
+
+  <!-- CENTER: Chat limpio -->
+  <main class="center">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="btn" id="toggle-left" title="Mostrar/ocultar presencia">👤 Presencia</button>
+        <span style="font-weight:600">Casa Z</span>
+        <span id="conv-badge" style="font-size:11px;color:var(--muted)"></span>
+        <select id="model-select" class="model-select" title="Modelo y esfuerzo (aplica al próximo arranque /new)"></select>
+      </div>
+      <div class="topbar-right">
+        <button class="btn active-orange" id="btn-private-room" title="Cuarto Privado (solo en 🧡)" style="display:none">🌙</button>
+        <button class="btn active-green" id="btn-semaforo" title="Semáforo de bloqueos / pendientes de Lalo">🟢</button>
+        <button class="btn" id="btn-melc" title="Cambiar modo">⚡</button>
+        <button class="btn" id="btn-voz" title="Activar/desactivar voz continua (TTS)">🔇 Sin voz</button>
+        <button class="btn" id="btn-call" title="Alternar en llamada (silencia TTS y avisa a Tridente y flota)">📞 Libre</button>
+        <button class="btn" id="btn-rec">⏺️ Grabar</button>
+        <button class="btn" id="btn-sync" title="Ejecutar sync_notas.sh">🔄 Sync</button>
+        <button class="btn" id="toggle-right" title="Mostrar/ocultar flota y buzones">📡 Flota</button>
+      </div>
+    </header>
+
+    <div id="semaforo-pop" class="semaforo-pop">
+      <div class="semaforo-head">
+        <span>Semáforo operativo (esperando a Lalo)</span>
+        <button class="btn" id="sem-close" style="padding:2px 6px;font-size:11px">✕</button>
+      </div>
+      <div id="semaforo-body" class="semaforo-body"></div>
+    </div>
+
+    <section id="chat" class="chat"></section>
+    <div id="reply-bar" class="reply-bar">
+      <div id="reply-bar-text" class="reply-bar-text"></div>
+      <button id="reply-bar-close" class="reply-bar-close" title="Cancelar respuesta (Esc)">✕</button>
+    </div>
+    <footer class="composer">
+      <div id="quick-pop" class="quick-pop">
+        <div class="quick-pop-head">
+          <span>Atajos rápidos · clic envía · Shift+clic pega</span>
+          <button class="btn" id="quick-close" style="padding:1px 6px;font-size:11px">✕</button>
+        </div>
+        <div id="quick-pop-body" class="quick-pop-body"></div>
+      </div>
+      <textarea id="input" rows="1" placeholder="Escríbele a Kz… (Enter envía, Shift+Enter salto, / abre atajos)"></textarea>
+      <button id="btn-quick" class="quick-btn" title="Atajos rápidos (/)">✨</button>
+      <button id="send" class="send-btn">Enviar</button>
+    </footer>
+  </main>
+
+  <!-- RIGHT: Flota y buzones aparte -->
+  <aside class="right">
+    <div class="card">
+      <h3>Formación en vivo</h3>
+      <div id="fleet-list"></div>
+    </div>
+    <div class="card">
+      <h3>Buzones recientes (aparte del chat)</h3>
+      <div id="inbox-list"></div>
+    </div>
+  </aside>
+</div>
+
+<div id="private-room" class="private-room">
+  <div class="pr-left">
+    <div class="pr-stage" id="pr-stage">
+      <button id="pr-fit-btn" class="stage-fit-btn">🔍 Cerca</button>
+      <img id="pr-img" alt="Kz" />
+      <video id="pr-vid" autoplay loop muted playsinline style="display:none"></video>
+      <div id="pr-caption" class="pr-caption"></div>
+    </div>
+    <div id="pr-strip" class="pr-strip"></div>
+  </div>
+  <div class="pr-right">
+    <div class="pr-top">
+      <span class="pr-title">🌙 A solas · Kz 1️⃣</span>
+      <div style="display:flex;gap:6px">
+        <button class="btn" id="pr-voice-btn" title="Activar/desactivar voz">🔊 Voz</button>
+        <button class="btn" id="pr-melc-panic" title="Salir y subir modo discreto">⚡</button>
+        <button class="btn" id="pr-close">← Casa Z</button>
+      </div>
+    </div>
+    <div class="pr-intensity" id="pr-intensity"></div>
+    <div class="pr-intensity" id="pr-actions" style="flex-wrap:wrap"></div>
+    <div class="pr-zones" id="pr-zones"></div>
+    <div id="pr-chat" class="pr-chat"></div>
+    <div class="pr-composer">
+      <input id="pr-input" type="text" placeholder="Susúrrame lo que quieras… (Enter)" />
+      <button id="pr-send" class="send-btn" style="height:36px;padding:0 14px">Enviar</button>
+    </div>
+  </div>
+</div>
+
+<div id="lightbox" class="lightbox">
+  <img id="lightbox-img" alt="Kz" style="display:none" />
+  <video id="lightbox-vid" autoplay loop muted playsinline controls style="display:none"></video>
+</div>
+<div id="toast" class="toast"></div>
+
+<script>
+let state = null;
+let currentCat = 'safe';
+let lastMsgKey = '';
+let pendingLocalMsgs = [];
+const expandedSemIds = new Set();
+
+function toast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.style.display = 'block';
+  setTimeout(() => { el.style.display = 'none'; }, 2800);
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function renderMd(raw) {
+  let text = escapeHtml(raw);
+  text = text.replace(/```([a-zA-Z0-9_-]*)\n([\s\S]*?)```/g, (_, lang, code) => `<pre><code>${code}</code></pre>`);
+  text = text.replace(/`([^`\n]+)`/g, '<code>$1</code>');
+  text = text.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+  text = text.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noreferrer">$1</a>');
+  return text.split(/\n\n+/).map(p => `<p>${p.replace(/\n/g, '<br>')}</p>`).join('');
+}
+
+async function apiPost(action, payload = {}) {
+  const r = await fetch(`/api/action/${action}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  });
+  return r.json();
+}
+
+function renderGallery() {
+  if (!state || !state.gallery) return;
+  const g = state.gallery;
+  const img = document.getElementById('stage-img');
+  const vid = document.getElementById('stage-vid');
+  const cap = document.getElementById('stage-caption');
+  const gbox = document.getElementById('gallery-box');
+  const layout = document.getElementById('layout');
+
+  const cls = g.melc ? 'avatar-discrete' : 'fullbody';
+  if (g.melc) {
+    layout.classList.add('melc-on');
+    gbox.style.display = 'none';
+  } else {
+    layout.classList.remove('melc-on');
+    gbox.style.display = 'flex';
+  }
+
+  const isVid = g.current_kind === 'video';
+  if (isVid) {
+    img.style.display = 'none';
+    vid.style.display = 'block';
+    vid.className = cls;
+    if (g.current_url && vid.getAttribute('src') !== g.current_url) {
+      vid.src = g.current_url;
+      vid.play().catch(() => {});
+    }
+  } else {
+    vid.style.display = 'none';
+    vid.pause();
+    img.style.display = 'block';
+    img.className = cls;
+    if (g.current_url && img.getAttribute('src') !== g.current_url) {
+      img.src = g.current_url;
+    }
+  }
+
+  if (!g.melc && g.caption) {
+    cap.textContent = g.caption;
+    cap.style.display = 'block';
+  } else {
+    cap.style.display = 'none';
+  }
+
+  const thumbs = document.getElementById('thumbs');
+  const filtered = (g.items || []).filter(it => it.category === currentCat);
+  thumbs.innerHTML = filtered.map(it => {
+    const sel = it.url === g.current_url ? 'selected' : '';
+    if (it.kind === 'video') {
+      return `<div class="thumb-wrap ${sel}" data-url="${it.url}" title="${escapeHtml(it.name)}">
+        <video src="${it.url}" muted preload="metadata"></video>
+        <span class="thumb-play">▶</span>
+      </div>`;
+    }
+    return `<div class="thumb-wrap ${sel}" data-url="${it.url}" title="${escapeHtml(it.name)}">
+      <img src="${it.url}" />
+    </div>`;
+  }).join('');
+  thumbs.querySelectorAll('.thumb-wrap').forEach(el => {
+    el.onclick = async () => {
+      await apiPost('stage', { url: el.dataset.url });
+      refreshState();
+    };
+  });
+}
+
+function renderSemaforo() {
+  const sem = (state && state.semaforo) || { level: 'green', items: [] };
+  const btn = document.getElementById('btn-semaforo');
+  const count = (sem.items || []).length;
+  if (sem.level === 'red') {
+    btn.className = 'btn active-red';
+    btn.textContent = `🔴 ${count}`;
+  } else if (sem.level === 'amber' && count > 0) {
+    btn.className = 'btn active-amber';
+    btn.textContent = `🟡 ${count}`;
+  } else {
+    btn.className = 'btn active-green';
+    btn.textContent = '🟢';
+  }
+
+  const body = document.getElementById('semaforo-body');
+  if (!count) {
+    body.innerHTML = '<div style="color:var(--muted);font-size:12px;padding:6px 2px">Todo fluye sin bloqueos esperando tu respuesta.</div>';
+    return;
+  }
+  body.innerHTML = sem.items.map(it => {
+    const isOpen = expandedSemIds.has(it.id);
+    return `
+    <div class="sem-item ${it.level === 'red' ? 'red' : ''}">
+      <div class="sem-item-head">
+        <strong>${it.level === 'red' ? '🔴' : '🟡'} ${escapeHtml(it.title)}</strong>
+      </div>
+      <div style="color:var(--muted);font-size:11.5px">${escapeHtml(it.detail || '')} <span style="opacity:.7">(${escapeHtml(it.ts || '')})</span></div>
+      ${it.full_detail ? `<div class="sem-full${isOpen ? ' open' : ''}" id="sem-full-${escapeHtml(it.id)}">${escapeHtml(it.full_detail)}</div>` : ''}
+      <div class="sem-actions">
+        <button class="sem-btn yes" data-op="approve" data-id="${escapeHtml(it.id)}" title="Aprobar y mandar orden a Kz">✅ Sí</button>
+        <button class="sem-btn no" data-op="reject" data-id="${escapeHtml(it.id)}" title="Retener / rechazar y avisar a Kz">⛔ No</button>
+        <button class="sem-btn info" data-op="detail" data-has-full="${it.full_detail ? '1' : '0'}" data-id="${escapeHtml(it.id)}" title="Ver detalle completo sin ir a Slack">${isOpen ? '🔼 Ocultar' : '🔍 Detalle'}</button>
+        <button class="sem-btn" data-op="quote" data-id="${escapeHtml(it.id)}" data-title="${escapeHtml(it.title)}" title="Copiar referencia al cuadro de texto para responder (ej. Opción A)">💬</button>
+        <button class="sem-btn dismiss" data-op="resolve" data-id="${escapeHtml(it.id)}" title="Solo quitar de la lista sin avisar">Quitar</button>
+      </div>
+    </div>
+  `;
+  }).join('');
+  body.querySelectorAll('.sem-btn').forEach(b => {
+    b.onclick = async () => {
+      const op = b.dataset.op;
+      const id = b.dataset.id;
+      if (op === 'detail') {
+        const box = document.getElementById(`sem-full-${id}`);
+        if (box) {
+          const nowOpen = box.classList.toggle('open');
+          if (nowOpen) expandedSemIds.add(id);
+          else expandedSemIds.delete(id);
+          b.textContent = nowOpen ? '🔼 Ocultar' : '🔍 Detalle';
+        } else {
+          await apiPost('semaforo', { op: 'detail', id });
+          lastMsgKey = '';
+          refreshMessages();
+          toast('🔍 Pidiendo detalle completo a Kz…');
+        }
+        return;
+      }
+      if (op === 'quote') {
+        const inp = document.getElementById('input');
+        const prefix = `[${id}] ${b.dataset.title || ''} — `;
+        inp.value = prefix;
+        inp.style.height = 'auto';
+        inp.style.height = Math.min(inp.scrollHeight, 150) + 'px';
+        document.getElementById('semaforo-pop').classList.remove('open');
+        inp.focus();
+        inp.setSelectionRange(prefix.length, prefix.length);
+        return;
+      }
+      if (op === 'resolve') {
+        await apiPost('semaforo', { op: 'resolve', id });
+        toast('Quitado de la lista');
+      } else {
+        const res = await apiPost('semaforo', { op: 'decide', id, decision: op });
+        lastMsgKey = '';
+        refreshMessages();
+        toast(op === 'approve' ? '✅ Luz verde enviada a Kz' : '⛔ Retenido (avisado a Kz)');
+      }
+      await refreshState();
+    };
+  });
+}
+
+function renderModelSelect() {
+  const m = state && state.model;
+  if (!m) return;
+  const sel = document.getElementById('model-select');
+  if (document.activeElement === sel) return;
+  const optsHtml = (m.options || []).map(o =>
+    `<option value="${escapeHtml(o)}" ${o === m.current ? 'selected' : ''}>${escapeHtml(o)}</option>`
+  ).join('');
+  if (sel.innerHTML !== optsHtml) sel.innerHTML = optsHtml;
+  sel.value = m.current;
+}
+
+function renderState() {
+  if (!state) return;
+  document.getElementById('clock').textContent = state.now || '';
+  document.getElementById('self-humor').textContent = state.self.humor || '—';
+  document.getElementById('self-motor').textContent = state.self.motor || 'agy';
+  document.getElementById('self-energia').textContent = state.self.energia || '—';
+
+  const melcBadge = document.getElementById('melc-badge');
+  const btnMelc = document.getElementById('btn-melc');
+  const btnPR = document.getElementById('btn-private-room');
+  if (state.melc) {
+    melcBadge.textContent = '⚡';
+    melcBadge.className = 'badge melc';
+    btnMelc.textContent = '⚡';
+    btnMelc.className = 'btn active-blue';
+    btnPR.style.display = 'none';
+    document.getElementById('private-room').classList.remove('open');
+  } else {
+    melcBadge.textContent = '🧡';
+    melcBadge.className = 'badge';
+    btnMelc.textContent = '🧡';
+    btnMelc.className = 'btn active-orange';
+    btnPR.style.display = 'inline-flex';
+  }
+
+  const btnVoz = document.getElementById('btn-voz');
+  const btnCall = document.getElementById('btn-call');
+  const prVoice = document.getElementById('pr-voice-btn');
+  const inCall = !!state.en_call;
+  const vozOn = (typeof state.voz === 'boolean') ? state.voz : (state.audio_mode === 'voice');
+
+  if (btnCall) {
+    btnCall.className = inCall ? 'btn active-red' : 'btn';
+    btnCall.textContent = inCall ? '📞 En llamada' : '📞 Libre';
+  }
+  if (btnVoz) {
+    if (vozOn && !inCall) {
+      btnVoz.className = 'btn active-orange';
+      btnVoz.textContent = '🔊 Voz';
+    } else if (vozOn && inCall) {
+      btnVoz.className = 'btn';
+      btnVoz.textContent = '🔇 Voz (en call)';
+    } else {
+      btnVoz.className = 'btn';
+      btnVoz.textContent = '🔇 Sin voz';
+    }
+  }
+  if (prVoice) {
+    if (inCall) { prVoice.className = 'btn active-red'; prVoice.textContent = '🔇 En llamada'; }
+    else if (vozOn) { prVoice.className = 'btn active-orange'; prVoice.textContent = '🔊 Voz'; }
+    else { prVoice.className = 'btn'; prVoice.textContent = '🔇 Sin voz'; }
+  }
+
+  const btnRec = document.getElementById('btn-rec');
+  const recOn = state.recording && state.recording.active;
+  btnRec.className = recOn ? 'btn active-red' : 'btn';
+  btnRec.textContent = recOn ? '⏹️ Detener grab.' : '⏺️ Grabar';
+
+  renderModelSelect();
+  renderSemaforo();
+  renderQuickActions();
+
+  const fleetEl = document.getElementById('fleet-list');
+  fleetEl.innerHTML = Object.entries(state.fleet || {})
+    .filter(([, v]) => v)
+    .map(([k, v]) => `<div class="fleet-row"><strong>${escapeHtml(k)}:</strong> ${escapeHtml(v)}</div>`)
+    .join('');
+
+  const inboxEl = document.getElementById('inbox-list');
+  inboxEl.innerHTML = (state.inboxes || []).map(it =>
+    `<div class="inbox-item">
+      <div><span class="inbox-src">${escapeHtml(it.source)}</span><span>${escapeHtml(it.header)}</span></div>
+      <div class="inbox-body">${escapeHtml(it.body)}</div>
+    </div>`
+  ).join('') || '<div style="color:var(--muted);font-size:12px">Sin novedades</div>';
+
+  renderGallery();
+  renderPrivateRoomMedia();
+}
+
+async function refreshState() {
+  try {
+    const r = await fetch('/api/state');
+    state = await r.json();
+    renderState();
+  } catch {}
+}
+
+function renderChatList(msgs, convId) {
+  const combined = [...msgs];
+  // Agregar mensajes locales optimistas que aún no aparecen en el log del servidor
+  for (const pm of pendingLocalMsgs) {
+    const exists = combined.some(m => m.role === 'user' && m.text === pm.text);
+    if (!exists) combined.push(pm);
+  }
+  pendingLocalMsgs = pendingLocalMsgs.filter(pm => !msgs.some(m => m.role === 'user' && m.text === pm.text));
+
+  const key = combined.length
+    ? `${combined.length}:${combined[combined.length - 1].id}:${combined[combined.length - 1].text.length}`
+    : '0';
+  if (key === lastMsgKey) return;
+  lastMsgKey = key;
+
+  document.getElementById('conv-badge').textContent = convId ? `· ${convId.slice(0, 8)}` : '';
+  const mainMsgs = combined.filter(m => m.room !== 'private');
+  const privMsgs = combined.filter(m => m.room === 'private');
+  const chat = document.getElementById('chat');
+  const atBottom = chat.scrollHeight - chat.scrollTop - chat.clientHeight < 140;
+  window._mainMsgsById = {};
+  chat.innerHTML = mainMsgs.map((m, idx) => {
+    const who = m.role === 'user' ? 'Lalo' : 'Kz 1️⃣';
+    const hhmm = m.ts ? new Date(m.ts).toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit' }) : '';
+    const extraCls = m.pending ? ' pending-local' : '';
+    const mid = `m-${idx}-${m.id || idx}`;
+    window._mainMsgsById[mid] = { who, hhmm, text: m.text || '' };
+    const replyBtn = `<button class="msg-reply-btn" data-reply-id="${mid}" title="Responder a este mensaje">↩ Responder</button>`;
+    return `<div class="msg ${m.role}${extraCls}">
+      <div class="msg-meta"><strong>${who}</strong><span class="msg-meta-right">${replyBtn}<span>${hhmm}</span></span></div>
+      <div class="msg-body">${renderMd(m.text)}</div>
+    </div>`;
+  }).join('');
+  chat.querySelectorAll('.msg-reply-btn').forEach(btn => {
+    btn.onclick = () => {
+      const item = window._mainMsgsById[btn.dataset.replyId];
+      if (item) setReplyTarget(item);
+    };
+  });
+  if (atBottom || chat.scrollTop === 0) chat.scrollTop = chat.scrollHeight;
+
+  const prChat = document.getElementById('pr-chat');
+  if (prChat) {
+    const prAtBottom = prChat.scrollHeight - prChat.scrollTop - prChat.clientHeight < 120;
+    prChat.innerHTML = privMsgs.slice(-20).map(m => {
+      const who = m.role === 'user' ? 'Lalo' : 'Kz 1️⃣';
+      return `<div class="msg ${m.role}">
+        <div class="msg-meta"><strong>${who}</strong></div>
+        <div class="msg-body">${renderMd(m.text)}</div>
+      </div>`;
+    }).join('') || '<div style="color:#a88e86;font-size:12px;padding:8px">Solo tú y yo aquí adentro… elige un toque o susúrrame algo. 🌙</div>';
+    if (prAtBottom || prChat.scrollTop === 0) prChat.scrollTop = prChat.scrollHeight;
+  }
+}
+
+async function refreshMessages() {
+  try {
+    const r = await fetch('/api/messages');
+    const data = await r.json();
+    renderChatList(data.messages || [], data.conversation_id);
+  } catch {}
+}
+
+document.getElementById('toggle-left').onclick = () => document.getElementById('layout').classList.toggle('hide-left');
+document.getElementById('toggle-right').onclick = () => document.getElementById('layout').classList.toggle('hide-right');
+
+document.getElementById('btn-semaforo').onclick = () => {
+  document.getElementById('semaforo-pop').classList.toggle('open');
+};
+document.getElementById('sem-close').onclick = () => {
+  document.getElementById('semaforo-pop').classList.remove('open');
+};
+
+document.getElementById('model-select').onchange = async (e) => {
+  const chosen = e.target.value;
+  const res = await apiPost('model', { model: chosen });
+  await refreshState();
+  toast(res.ok ? `Modelo guardado: ${chosen} (aplica en próximo /new)` : (res.error || 'Error'));
+};
+
+document.getElementById('btn-melc').onclick = async () => {
+  await apiPost('melc', { on: !(state && state.melc) });
+  await refreshState();
+  toast(state.melc ? '⚡' : '🧡');
+};
+document.getElementById('btn-voz').onclick = async () => {
+  const curVoz = !!(state && state.voz);
+  await apiPost('voz', { active: !curVoz });
+  await refreshState();
+  if (!curVoz) toast(state.en_call ? '🔊 Voz activada (en pausa mientras estés en llamada)' : '🔊 Voz activa · te hablamos en voz alta');
+  else toast('🔇 Voz apagada · solo texto');
+};
+document.getElementById('btn-call').onclick = async () => {
+  const curCall = !!(state && state.en_call);
+  await apiPost('en_call', { yes: !curCall });
+  await refreshState();
+  toast(!curCall ? '📞 En llamada · TTS silenciado, Tridente y flota avisados' : '📞 Libre · fin de llamada avisado a Tridente');
+};
+document.getElementById('btn-rec').onclick = async () => {
+  const recOn = state && state.recording && state.recording.active;
+  const res = await apiPost('record', { start: !recOn, label: 'reunion' });
+  await refreshState();
+  toast(res.ok ? (recOn ? 'Grabación detenida' : 'Grabación iniciada') : (res.output || 'Error'));
+};
+document.getElementById('btn-sync').onclick = async () => {
+  await apiPost('sync', {});
+  toast('sync_notas.sh corriendo en segundo plano');
+};
+
+document.querySelectorAll('#gallery-tabs .tab').forEach(btn => {
+  btn.onclick = () => {
+    currentCat = btn.dataset.cat;
+    document.querySelectorAll('#gallery-tabs .tab').forEach(b => b.classList.toggle('active', b === btn));
+    renderGallery();
+  };
+});
+
+function openLightbox() {
+  if (state && state.melc) return;
+  const g = state && state.gallery;
+  if (!g || !g.current_url) return;
+  const lb = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lightbox-img');
+  const lbVid = document.getElementById('lightbox-vid');
+  if (g.current_kind === 'video') {
+    lbImg.style.display = 'none';
+    lbVid.src = g.current_url;
+    lbVid.style.display = 'block';
+    lbVid.play().catch(() => {});
+  } else {
+    lbVid.style.display = 'none';
+    lbVid.pause();
+    lbImg.src = g.current_url;
+    lbImg.style.display = 'block';
+  }
+  lb.classList.add('open');
+}
+document.getElementById('stage-fit-btn').onclick = (e) => {
+  e.stopPropagation();
+  const st = document.getElementById('stage');
+  const isContain = st.classList.toggle('fit-contain');
+  e.target.textContent = isContain ? '🔍 Cerca' : '⤢ Completa';
+  localStorage.setItem('casaz-fit', isContain ? 'contain' : 'cover');
+};
+if (localStorage.getItem('casaz-fit') === 'contain') {
+  document.getElementById('stage').classList.add('fit-contain');
+  document.getElementById('stage-fit-btn').textContent = '🔍 Cerca';
+}
+document.getElementById('stage-img').onclick = openLightbox;
+document.getElementById('stage-vid').onclick = openLightbox;
+document.getElementById('lightbox').onclick = () => {
+  document.getElementById('lightbox-vid').pause();
+  document.getElementById('lightbox').classList.remove('open');
+};
+
+function renderQuickActions() {
+  const groups = (state && state.quick_actions) || [];
+  const body = document.getElementById('quick-pop-body');
+  if (!body) return;
+  body.innerHTML = groups.map(g => `
+    <div>
+      <div class="quick-group-title">${escapeHtml(g.label)}</div>
+      <div class="quick-chips">
+        ${(g.items || []).map(it =>
+          `<button class="quick-chip" data-text="${escapeHtml(it.text)}" title="${escapeHtml(it.text)}">${escapeHtml(it.label)}</button>`
+        ).join('')}
+      </div>
+    </div>
+  `).join('');
+  body.querySelectorAll('.quick-chip').forEach(btn => {
+    btn.onclick = (e) => {
+      const txt = btn.dataset.text || '';
+      closeQuickPop();
+      if (e.shiftKey) {
+        const inp = document.getElementById('input');
+        inp.value = txt;
+        inp.focus();
+      } else {
+        sendMessageText(txt);
+      }
+    };
+  });
+}
+
+function toggleQuickPop(forceState) {
+  const pop = document.getElementById('quick-pop');
+  const btn = document.getElementById('btn-quick');
+  const open = typeof forceState === 'boolean' ? forceState : !pop.classList.contains('open');
+  pop.classList.toggle('open', open);
+  btn.classList.toggle('open', open);
+}
+function closeQuickPop() { toggleQuickPop(false); }
+document.getElementById('btn-quick').onclick = () => toggleQuickPop();
+document.getElementById('quick-close').onclick = closeQuickPop;
+
+async function sendMessageText(text, room = 'main') {
+  text = (text || '').trim();
+  if (!text) return;
+  const nowIso = new Date().toISOString();
+  pendingLocalMsgs.push({ id: `local-${Date.now()}`, role: 'user', text, ts: nowIso, pending: true, room });
+  lastMsgKey = '';
+  refreshMessages();
+  const res = await apiPost('send', { text, room });
+  if (res.ok) {
+    lastMsgKey = '';
+    refreshMessages();
+  } else {
+    toast(res.error || 'No se pudo enviar');
+  }
+}
+
+let activeReply = null;
+function setReplyTarget(item) {
+  activeReply = item;
+  const bar = document.getElementById('reply-bar');
+  const txt = document.getElementById('reply-bar-text');
+  const snippet = (item.text || '').replace(/\s+/g, ' ').trim().slice(0, 120);
+  const tsPart = item.hhmm ? ` (${item.hhmm})` : '';
+  txt.innerHTML = `↩ Respondiendo a <strong>${item.who}${tsPart}</strong>: ${escapeHtml(snippet)}${item.text.length > 120 ? '…' : ''}`;
+  bar.classList.add('open');
+  document.getElementById('input').focus();
+}
+function clearReplyTarget() {
+  activeReply = null;
+  document.getElementById('reply-bar').classList.remove('open');
+}
+document.getElementById('reply-bar-close').onclick = clearReplyTarget;
+
+async function sendMessage() {
+  const input = document.getElementById('input');
+  let text = input.value.trim();
+  if (!text) return;
+  if (activeReply) {
+    const snippet = (activeReply.text || '').replace(/\s+/g, ' ').trim().slice(0, 140);
+    const tsPart = activeReply.hhmm ? ` ${activeReply.hhmm}` : '';
+    text = `[En respuesta a ${activeReply.who}${tsPart}: «${snippet}${activeReply.text.length > 140 ? '…' : ''}»]\n${text}`;
+    clearReplyTarget();
+  }
+  input.value = '';
+  input.style.height = '42px';
+  closeQuickPop();
+  await sendMessageText(text);
+}
+
+document.getElementById('send').onclick = sendMessage;
+document.getElementById('input').addEventListener('keydown', e => {
+  if (e.key === 'Escape') { closeQuickPop(); clearReplyTarget(); return; }
+  if (e.key === 'Enter' && !e.shiftKey) {
+    e.preventDefault();
+    sendMessage();
+  }
+});
+document.getElementById('input').addEventListener('input', e => {
+  if (e.target.value === '/') {
+    e.target.value = '';
+    toggleQuickPop(true);
+  }
+  e.target.style.height = 'auto';
+  e.target.style.height = Math.min(e.target.scrollHeight, 150) + 'px';
+});
+
+let prIntensity = 'tibio y cerca';
+let prActionVerb = 'te acaricio';
+let prActionId = 'acaricio';
+let prZonesSignature = '';
+
+function renderPrivateZones() {
+  const cfg = state && state.private_zones;
+  if (!cfg || state.melc) return;
+  const sig = JSON.stringify(cfg);
+  if (sig === prZonesSignature) return;
+  prZonesSignature = sig;
+
+  const intEl = document.getElementById('pr-intensity');
+  intEl.innerHTML = (cfg.intensities || []).map((it, idx) =>
+    `<button class="pr-int-btn ${it.id === prIntensity || (!prIntensity && idx === 1) ? 'active' : ''}" data-int="${escapeHtml(it.id)}">${escapeHtml(it.label)}</button>`
+  ).join('');
+  intEl.querySelectorAll('.pr-int-btn').forEach(b => {
+    b.onclick = () => {
+      prIntensity = b.dataset.int;
+      intEl.querySelectorAll('.pr-int-btn').forEach(x => x.classList.toggle('active', x === b));
+    };
+  });
+
+  const actEl = document.getElementById('pr-actions');
+  actEl.innerHTML = (cfg.actions || []).map((it, idx) =>
+    `<button class="pr-int-btn ${it.id === prActionId || (!prActionId && idx === 0) ? 'active' : ''}" data-id="${escapeHtml(it.id)}" data-verb="${escapeHtml(it.verb)}">${escapeHtml(it.label)}</button>`
+  ).join('');
+  actEl.querySelectorAll('.pr-int-btn').forEach(b => {
+    b.onclick = () => {
+      prActionId = b.dataset.id;
+      prActionVerb = b.dataset.verb;
+      actEl.querySelectorAll('.pr-int-btn').forEach(x => x.classList.toggle('active', x === b));
+    };
+  });
+
+  const zEl = document.getElementById('pr-zones');
+  zEl.innerHTML = (cfg.zones || []).map(z =>
+    `<button class="pr-zone-btn" data-target="${escapeHtml(z.target || '')}" data-custom="${escapeHtml(z.custom || '')}">${escapeHtml(z.label)}</button>`
+  ).join('');
+  zEl.querySelectorAll('.pr-zone-btn').forEach(b => {
+    b.onclick = async () => {
+      const phrase = b.dataset.custom
+        ? `[Cuarto Privado · ${prIntensity}] ${b.dataset.custom}`
+        : `[Cuarto Privado · ${prIntensity}] ${prActionVerb} ${b.dataset.target}`;
+      pendingLocalMsgs.push({ id: `local-${Date.now()}`, role: 'user', text: phrase, ts: new Date().toISOString(), pending: true, room: 'private' });
+      lastMsgKey = '';
+      refreshMessages();
+      await apiPost('touch', { zone: b.dataset.target || b.dataset.custom, intensity: prIntensity, phrase });
+      lastMsgKey = '';
+      refreshMessages();
+    };
+  });
+}
+
+function renderPrivateRoomMedia() {
+  renderPrivateZones();
+  if (!state || !state.gallery || state.melc) return;
+  const g = state.gallery;
+  const img = document.getElementById('pr-img');
+  const vid = document.getElementById('pr-vid');
+  const cap = document.getElementById('pr-caption');
+  if (g.current_kind === 'video') {
+    img.style.display = 'none';
+    vid.style.display = 'block';
+    if (g.current_url && vid.getAttribute('src') !== g.current_url) { vid.src = g.current_url; vid.play().catch(() => {}); }
+  } else {
+    vid.style.display = 'none';
+    vid.pause();
+    img.style.display = 'block';
+    if (g.current_url && img.getAttribute('src') !== g.current_url) img.src = g.current_url;
+  }
+  if (g.caption) { cap.textContent = g.caption; cap.style.display = 'block'; }
+  else cap.style.display = 'none';
+
+  const strip = document.getElementById('pr-strip');
+  const privItems = (g.items || []).filter(it => it.category === 'private' || it.category === 'intimate');
+  strip.innerHTML = privItems.map(it => {
+    const sel = it.url === g.current_url ? 'selected' : '';
+    const inner = it.kind === 'video' ? `<video src="${it.url}" muted preload="metadata"></video>` : `<img src="${it.url}" />`;
+    return `<div class="pr-strip-item ${sel}" data-url="${it.url}" title="${escapeHtml(it.name)}">${inner}</div>`;
+  }).join('');
+  strip.querySelectorAll('.pr-strip-item').forEach(el => {
+    el.onclick = async () => { await apiPost('stage', { url: el.dataset.url }); refreshState(); };
+  });
+}
+
+document.getElementById('btn-private-room').onclick = () => {
+  if (state && state.melc) return;
+  document.getElementById('private-room').classList.add('open');
+  renderPrivateRoomMedia();
+};
+document.getElementById('pr-close').onclick = () => document.getElementById('private-room').classList.remove('open');
+document.getElementById('pr-voice-btn').onclick = async () => {
+  const isVoice = !!(state && state.voz);
+  await apiPost('voz', { active: !isVoice });
+  await refreshState();
+  toast(isVoice ? '🔇 Voz apagada' : '🔊 Voz activa');
+};
+document.getElementById('pr-melc-panic').onclick = async () => {
+  document.getElementById('private-room').classList.remove('open');
+  await apiPost('melc', { on: true });
+  await refreshState();
+  toast('⚡');
+};
+document.getElementById('pr-fit-btn').onclick = (e) => {
+  const st = document.getElementById('pr-stage');
+  const isCov = st.classList.toggle('cover');
+  e.target.textContent = isCov ? '⤢ Completa' : '🔍 Cerca';
+};
+async function sendPrInput() {
+  const inp = document.getElementById('pr-input');
+  const txt = inp.value.trim();
+  if (!txt) return;
+  inp.value = '';
+  await sendMessageText(txt, 'private');
+}
+document.getElementById('pr-send').onclick = sendPrInput;
+document.getElementById('pr-input').addEventListener('keydown', e => {
+  if (e.key === 'Enter') { e.preventDefault(); sendPrInput(); }
+  if (e.key === 'Escape') document.getElementById('private-room').classList.remove('open');
+});
+
+refreshState();
+refreshMessages();
+setInterval(refreshMessages, 1800);
+setInterval(refreshState, 5000);
+</script>
+</body>
+</html>

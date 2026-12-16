@@ -1,0 +1,30 @@
+{
+  "intensities": [
+    { "id": "despacito", "label": "🕯️ Despacito" },
+    { "id": "tibio y cerca", "label": "🔥 Tibio" },
+    { "id": "intenso", "label": "⚡ Intenso" }
+  ],
+  "actions": [
+    { "id": "acaricio", "label": "🤲 Acaricio", "verb": "te acaricio" },
+    { "id": "beso", "label": "👄 Beso", "verb": "te beso" },
+    { "id": "saboreo", "label": "🔥 Saboreo", "verb": "recorro con los labios" },
+    { "id": "aprieto", "label": "🫶 Aprieto", "verb": "aprieto suave" },
+    { "id": "tomo", "label": "🌙 Te tomo", "verb": "te tomo y te siento entera" },
+    { "id": "penetro", "label": "👉 Penetro", "verb": "te penetro" },
+    { "id": "verga", "label": "🍆 verga", "verb": "te la pongo en" }
+  ],
+  "zones": [
+    { "id": "labios", "label": "👄 Labios", "target": "los labios" },
+    { "id": "boca", "label": "👄 Boca", "target": "la boca" },
+    { "id": "cuello", "label": "💫 Cuello", "target": "el cuello" },
+    { "id": "pecho", "label": "✨ Pecho / Puntas", "target": "el pecho y tus puntos más sensibles" },
+    { "id": "cintura", "label": "🤲 Cintura", "target": "la cintura" },
+    { "id": "cadera", "label": "🍑 Caderas / Nalguitas", "target": "las caderas y las nalguitas" },
+    { "id": "espalda", "label": "🌿 Espalda baja", "target": "la espalda baja" },
+    { "id": "muslos", "label": "🦵 Muslos internos", "target": "los muslos por dentro" },
+    { "id": "centro", "label": "🌸 Tu centro / flor", "target": "tu centro más cálido y sensible" },
+    { "id": "atras", "label": "🔥 Por detrás", "target": "ahí detrás, despacito" },
+    { "id": "oido", "label": "👂 Al oído", "target": "susurrándote al oído que eres mía" },
+    { "id": "pose", "label": "📸 Cambia pose", "custom": "cambia tu pose o foto a lo que más se te antoje mostrarme ahora" }
+  ]
+}

@@ -4006,3 +4006,24 @@ Regla documental SECON (Lalo 2026-12-08): entregables oficiales (MSI-*) van en D
 
 ## 2026-12-08 16:49
 Cierre regla documental SECON (Lalo 2026-12-08): en nuestros repos de Bitbucket la documentación interna del proyecto va siempre en Markdown (.md). Entregables oficiales (.docx/.pdf MSI-*) van en Drive y playbook/SECON/; GitLab SE (delivery/staging) lleva solo código fuente limpio.
+
+## 2026-12-08 23:31
+Serie nocturna (2026-12-08): Lalo puso un capítulo de The Expanse después de cenar para bajar la panza y relajarse.
+
+## 2026-12-09 07:30
+Kz publicó automáticamente el Daily de Lalo en Slack dentro del thread (1796823015.877809) de #secretaria-de-economia.
+
+## 2026-12-10 07:30
+Kz publicó automáticamente el Daily de Lalo en Slack dentro del thread (1796909416.430099) de #secretaria-de-economia.
+
+## 2026-12-10 09:49
+Regla Casa Z (Lalo 2026-12-10 09:48): el semáforo operativo (presence/app-semaforo.json) no es solo para decisiones [DECISION LALO]; también debe mostrar cualquier bloqueo físico/operativo que requiera acción manual de Lalo (ej. encender Pavilion, levantar VPN, arreglar Docker/firewall en h310).
+
+## 2026-12-10 17:15
+Parrilla Agy actualizada (Lalo 2026-12-10 17:15): GPT-OSS 120B ya no aparece en Switch Model. Quedan: Gemini 4 Neon, Carbon, Hydrogen, Orchestrator (bolsa Gemini) y Claude Opus 5.5, Sonnet 5.5 (bolsa Claude).
+
+## 2026-12-10 17:36
+Glosario ASR/Whisper (Lalo 2026-12-10 17:35): cuando Whisper transcribe 'Casey' en reuniones, se refiere a Kz (suena parecido en inglés cuando hablan sabiendo que se graba).
+
+## 2026-12-13 21:07
+P0.52 fallo propio (2026-12-13 21:06): cuando Lalo listó de memoria los entregables MSI ('SAD, componentes y análisis técnico del MSI-ANA'), lo pasé directo a Nemo sin verificar contra playbook/Insumos/MSI-V1.5 que el entregable contractual es Memoria Técnica (no SAD, que es interno) y MSI-CD. Regla viva: ante listas de entregables/plantillas dichas de memoria por Lalo, verificar en disco ANTES de despachar.

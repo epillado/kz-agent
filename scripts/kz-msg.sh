@@ -34,6 +34,23 @@ esac
 SSH_MSG="${CORE_HOME}/scripts/kz-ssh-msg.sh"
 [[ -x "${SSH_MSG}" ]] || SSH_MSG="${CORE_HOME}/scripts/core-ssh-msg.sh"
 
+launch_sla_watch() {
+  local target="$1"
+  local before_bytes="$2"
+  local msg="$3"
+  [[ "${WHO}" == "kz" ]] || return 0
+  [[ "${KZ_NO_SLA:-0}" == "1" ]] && return 0
+  # No disparar watchdog en acuses/agradecimientos puros que no esperan respuesta
+  if printf '%s' "${msg}" | head -n1 | grep -qiE '^(Recibido|Enterado|Gracias|¡Impecable|¡TRIPLE VERDE|¡Brutal|¡Otra joya|Aviso de relevo)'; then
+    return 0
+  fi
+  local watcher="${HOME}/kz/scripts/kz-sla-watch.sh"
+  [[ -x "${watcher}" ]] || return 0
+  local preview
+  preview="$(printf '%s' "${msg}" | tr '\n' ' ' | cut -c1-120)"
+  setsid "${watcher}" "${target}" "${before_bytes}" "${preview}" >/dev/null 2>&1 < /dev/null &
+}
+
 case "${DEST}" in
   kz|kora|antix|pau|pavilion|samy|305v4|cyrus)
     MSG="$*"
@@ -41,15 +58,30 @@ case "${DEST}" in
       echo "error: no existe ${SSH_MSG}" >&2
       exit 1
     fi
-    exec "${SSH_MSG}" "${DEST}" "${MSG}"
+    TARGET_CANON="${DEST}"
+    case "${DEST}" in
+      305v4) TARGET_CANON="samy" ;;
+      pavilion) TARGET_CANON="pau" ;;
+      antix) TARGET_CANON="kora" ;;
+    esac
+    BEFORE_BYTES=0
+    INBOX_TARGET="${HOME}/kz/presence/social/inbox-${TARGET_CANON}.md"
+    [[ -f "${INBOX_TARGET}" ]] && BEFORE_BYTES="$(stat -c %s "${INBOX_TARGET}" 2>/dev/null || echo 0)"
+    "${SSH_MSG}" "${DEST}" "${MSG}"
+    if [[ "${TARGET_CANON}" != "kz" ]]; then
+      launch_sla_watch "${TARGET_CANON}" "${BEFORE_BYTES}" "${MSG}"
+    fi
     ;;
   nemo)
     MSG="$*"
     LOCAL_NEMO_INBOX="${HOME}/nemo/presence/social/inbox-kz.md"
     if [[ "${WHO}" == "kz" && -f "${LOCAL_NEMO_INBOX}" ]]; then
       TS="$(date '+%H:%M')"
+      BEFORE_BYTES=0
+      [[ -f "${HOME}/kz/presence/social/inbox-nemo.md" ]] && BEFORE_BYTES="$(stat -c %s "${HOME}/kz/presence/social/inbox-nemo.md" 2>/dev/null || echo 0)"
       printf '\n## %s — Mensaje de Kz\n\n%s\n\n— Kz\n' "${TS}" "${MSG}" >> "${LOCAL_NEMO_INBOX}"
       echo "Entregado local en ${LOCAL_NEMO_INBOX}."
+      launch_sla_watch "nemo" "${BEFORE_BYTES}" "${MSG}"
     elif [[ -x "${SSH_MSG}" ]]; then
       exec "${SSH_MSG}" nemo "${MSG}"
     else

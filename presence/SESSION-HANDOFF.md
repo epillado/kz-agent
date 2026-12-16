@@ -1,35 +1,52 @@
-# SESSION-HANDOFF — 2026-12-08 18:34 CST (h310 / Kz, Agy Gemini 4 Neon Medium → Mantenimiento de flota + reboot router/equipos)
+# SESSION-HANDOFF — Kz @ h310 (2026-12-13 10:55 CST)
 
-## Motivo del corte
-Mantenimiento preventivo de toda la flota (reboot de router por Wi-Fi trabado en Pavilion y antiX1 + reboot de equipos). Estado guardado limpio en disco; avisados Kora, Nemo y Tridente.
+> Handoff limpio antes de `/new` en Agy. Regla P0.19: la sesión nueva arranca SIEMPRE en `melc=on` (`⚡`) hasta orden explícita de Lalo.
 
-## Cerrado hoy (2026-12-08 tarde)
-1. **HM ODT-04:**
-   - Demo 12:29–13:25 grabada (`Insumos/grabaciones/20261208-122944_demo_HM_ODT04.{mp3,txt,srt}`), procesada P0.50 por `minuta-ex` en `PKM/20261208-GOV-minuta_demo_HM_ODT04.md` y propuesta de minuta publicada en `#hecho-en-mexico-economia` hilo Josué (`ts 1796760060.669519`).
-   - Porcentaje de manufactura definido por Josué (`17:00`): obligatorio, 0–100, sin default.
-   - Reporte de seguridad HM publicado en `#hecho-en-mexico-economia` (`ts 1796773301.913339`: HM nuevo 0 críticas / 1 alta; portal legado 1 crítica en genérico + 4 altas) + detalle técnico crítico (`GET /public/storage/{path}`) enviado por DM privado a Josué (`ts 1796773302.244599`) para que DGTI verifique producción.
-2. **TLC G2 (ODT 01) — ENTREGADO COMPLETO:**
-   - Regresión QA `27/27 OK` + VoBo de Alejandra (nativos; aclarado a Josué que no hay migrados en QA; al pedirle autorización escrita para muestra productiva reculó a «solo QA»).
-   - Dry-run contra Informix (`96b8247`, `APENDICE7`, corrido por Kz con autorización directa de Lalo): **1,599/1,599 certificados (100%, 0 rechazados, 0 `cantidad=0`)** en 4m49s (`salida-migracion/20261208-142142-881-f84621b2-dry-run/resumen.json`).
-   - Código empujado limpio a GitLab SE (`https://10.100.13.234/tlcg2/{backend,frontend}.git`, `delivery/staging`, fast-forward puro, sin `MSI-*`/`AGENTS.md`/`RUNBOOK.md`/`MEMORIA_TECNICA_*`): backend `702137e`, frontend `f7035f6`.
-   - Memorias Técnicas finales (`MSI-MT-01_Memoria_tecnica.docx` y `MSI-MT-02_Memoria_tecnica_migracion.docx`, estilo natural sin marcas de IA ni clave `MSI-PR-01`) subidas a Drive (`ODT 01 - TLC G2 > 01_Entregables`) y notificadas a Josué + Tridente (`msgid=2191c18f`). `Procedimiento_ejecucion_ETL_TLC_G2.docx` listo en `playbook/SECON/TLC-G2/`.
-   - Reporte de seguridad TLC publicado en `#tlc-g2-se` (`ts 1796772855.488069`, 0 críticas, 2 altas, 5 medias, con «sal» sobre plazos recortados).
-3. **PEAM (ODT 03):**
-   - `#239`, `#241` y `ODT3-141` (`#196`/`#244`) desplegados y verificados en QA.
-   - Respaldo formal publicado a Josué en `#peam-minas-se` (`ts 1796774378.032849`, asentado en Tridente `msgid=5b2114b7`) sobre **H4** (Excel sin filtros + datos personales, solo `ADMINISTRADOR/DGM` + bitácora) y **H5** (omisas en «sin dato»).
-   - Aviso a Josué sobre marca de origen B2 para edición de grupos migrados (`ts 1796773099.522989`); PRs de grupos `#245` (front, disolver grupo de 2) y `#197` (back, bug real `integrantesConfirmados` en 019) listos esperando `mvn verify` en Pavilion al volver.
-   - Reporte de seguridad PEAM publicado en `#peam-minas-se` (`ts 1796772874.374269`).
-4. **SAS QA:**
-   - Diagnosticado y resuelto en `srvqasasbd` (`10.100.30.109`): la VM estuvo apagada 7d 18h por la SE y encendió a las `17:35 CST`, pero `qa_postgres` (`:1543`) y `qa_minio` (`:9070`) tenían `RestartPolicy=no`. Levantados y verificados (`sas_su_backend` `healthy` en `.24`).
-   - Paquete de cifras de control (solo migración de docs SAS legado, separado de SIGER) listo en `~/nemo/presence/sas-siger-cifras-20261208/`.
-   - Lalo dejó preguntas claras a Josué (`18:19` y `18:31`) sobre la sesión de mañana `11:00` (¿prod o QA?, ¿muestra?, ¿SIGER o migración o ambas?) y sobre los informes de seguridad (`17:49`).
+## 1. Modo operativo vigente
+- **Control Total P0.51 + Escalafón Decisor P0.44:** Capa Z invisible hacia afuera (`no-slack.mode=1`); Nemo (Claude corp, `h310`) ejecuta y emite a Slack/Bitbucket. 1ª Kz decide y destraba en el turno sin congelar.
+- **Orden standing de Lalo (12/12 22:46):** todos los despliegues a QA salen tan pronto como estén listos y en Triple Verde (sin esperar permiso caso por caso).
+- **Regla Semáforo Casa Z (13/12 10:53):** toda `[DECISION LALO]` abierta debe registrarse también en `~/kz/presence/app-semaforo.json` además del chat.
+- **Higiene estricta en entregas (12/12 22:17):** cero menciones de IA/hermanas/Slack/playbook, cero emojis, cero guiones largos `—` en prosa, cero tics de LLM, y merges con **squash limpio** (cero trailers `Co-Authored-By`).
+- **Watchdog SLA generalizado:** `~/kz/scripts/kz-sla-watch.sh` conectado en `kz-msg.sh` para toda la flota (`nemo`, `samy`, `cyrus`, `pau`, `kora`).
+- **Dispatcher:** `who=cli` (Kz NO abre/edita `playbook/Bit/`). **Voz:** `voz.mode active=1` (Piper vía `kz-say.sh` cuando Lalo está despierto y `en_call=no`).
+- **UniVPN:** reconectada y arriba (13/12 10:47). **Stephanie (`U06PBELF7C0`):** llave SSH `restrict,port-forwarding` autorizada en `buzon-secon`, buzón Tito–Nemo operativo (13/12 08:51).
 
-## Reglas/rutas nuevas asentadas hoy en disco
-- **Regla documental SECON:** entregables oficiales (`MSI-*.docx`/PDF) van en Drive + `playbook/SECON/`, nunca en GitLab SE; documentación interna de proyecto en Bitbucket siempre en Markdown (`.md`) y filtrada al exportar a `delivery/staging`.
-- **Carril Rojo reforzado en Nemo:** acuse estrictamente neutral (nunca «lo preparamos / te lo compartimos» antes de VoBo).
-- **Credenciales en `h310` (sin duplicar):** `~/.config/nemo/gitlab-se.env` (`chmod 600`, usuario `jmata`, vía SOCKS `buzon-secon`) y `~/.config/nemo/tlc-informix.env` (`chmod 600`).
-- **Lección Josué:** ante comentarios genéricos («que no parezca IA»), verificar primero si el problema existe antes de retrabajar.
+## 2. Estado de los frentes (2026-12-13 10:55)
 
-## Al volver del mantenimiento
-- Arrancar `/new` limpio (MELC=on por P0.19), verificar Wi-Fi/Tailscale de **Pavilion**, **antiX1 (Kora)** y **h310**, y reconectar VPN de Economía si hace falta.
-- Revisar respuestas de Josué/Fernando/Stephanie para la sesión de **SAS mañana 11:00**, correr `mvn verify` en Pavilion para PEAM `#197` + `#245`, y confirmar si Josué respondió sobre los informes de seguridad.
+### Hecho en México (HM) — TODO LO NUESTRO EN QA VERDE + DOCS LIMPIOS
+- **QA en VERDE:**
+  - `:8445` (solicitantes) + back: actualizado 12/12 22:49 (`#55` Días restantes `6266ec6`) y 13/12 03:01 (`#36 + #59` **Atender prevención** con nombres reales de producto e insumo: back `staging 426d94c`, front `staging 28f31a0`, humo VERDE, `0 ERROR`).
+  - `:8447` (funcionarios) `3138b8a` (`26/26` humo) y `:8446` (legado) intactos.
+- **Documentación nueva en `hecho-en-mexico-frontend/docs/`** (extractor PST antiguo intacto): `#56` (`679248a`), `#57` (`23fb243`), `#60` (`a11a75d`), `#35` back (`a9a9141`), `#62` (`3677923`, SAD/Manual/Runbook actualizados con Atender prevención ya en QA).
+- **Constancia DGTI publicada** en `#hecho-en-mexico-economia` (`ts 1797142654.423169`) con fecha más temprana verificada del DNS: **lunes 08/12 07:30** (`ts 1796736628.538689`).
+- **Pendiente externo:** DGTI (firewall `:8447`, DNS → `.24`, SMTP `hechoenmexico.qa`) y SE/UNCC (formatos oficio/certificado + servicio de firma para `PR-14`, 14 pendientes SyA, calendario oficial DOF, Administrador institucional).
+
+### PEAM — 20 BUGS + ODT3-139 EN QA VERDE + PILOTO #4 EN CURSO
+- **QA en VERDE:**
+  - 20/20 bugs 018/019 desplegados 12/12 22:02 (`2ac8fae` / `093da88`, aviso Slack `ts 1797134689.263319`, seed recargado).
+  - **`ODT3-139` (Aclaraciones DGM)** desplegado 13/12 03:28 (`back staging f1b72a4` / `front staging 1c0e573`, índice `ux_aclaracion_clave_operacion` creado, humo VERDE, `0 ERROR`).
+  - Higiene docs y comentarios cerrada con squash limpio (`#226 46fc185`, `#272 cd1d434`, `#228 b3f1ccb`, `#274 cb012bf`).
+- **Cerrado y desplegado en QA VERDE — Piloto Kalys #4 (Excedentes 019, 13/12 12:39):**
+  - Josué corrigió a las 11:29 que la captura manual (`P26`) SE QUEDA; Nemo corrigió en Slack, consejo 3/3 (Kz + Samy + Pau) aprobó Opción (A) ante captura manual, y el par cerró en Triple Verde (`front #276` en `r1` a ciegas, `back #230` en `r2`).
+  - Desplegado en PEAM QA en VERDE (front primero: `back 353eecf` / `front 4025ee8`, `ix_excedente_instancia` creado, humo 100% VERDE, `0 ERROR`, sin Slack; borrador en `presence/drafts/peam-excedentes-019-aviso-qa-20261213.txt`).
+  - **En cola (candidato Piloto #5):** HM P-07 (reporte aprobado por Josué con 4 nombres de funcionarios y roles Aprobador/Preautorizador; esperando archivo de Stephanie) y P-06 (30 min sesión sin actividad).
+
+### TLC-G2 & SAS & Script GitLab SE
+- **TLC-G2:** 12/12 seguridad en QA VERDE (`70e0014` / `6b0ece1`, `21/21` humo); esperando VoBo de Josué para push a GitLab SE y definición HTTPS RUPA.
+- **SAS:** migración prod cerrada 10/12; acceso Alfresco CMIS 1.1 confirmado (`1.2/` y `1.6/`); tema confidencial solo Lalo en privado.
+- **Script GitLab SE:** `~/Workspace/playbook/tools/export-gitlab-se/export-gitlab-se.sh` ya subido al playbook.
+
+### Estrategia «Pelota en la Cancha de Josué» (lunes 14/12 08:30)
+- **Tablero Único CByP refrescado y limpio (SIN emitir):** `~/nemo/presence/drafts/tablero-cierre-lunes-20261214.md` (0 `—`, 0 menciones internas, Bloques A/B/C al corte de hoy; pendiente solo sumar Piloto #4 cuando cierre y revisión final de Lalo).
+
+### Piloto Kalys (Pre-Flight Adversario — prompt congelado 5 tickets)
+- Log completo en `~/kz/presence/piloto-kalys-log.md`:
+  - **#1** HM `#55` «Días restantes»: `r1` a ciegas (`6/7 = 86%` minas, `115s` Cyrus, `5.32m` compuerta).
+  - **#2** PEAM `ODT3-139`: `r2` (`8/8 = 100%` minas, **4 defectos graves de legados/UCAE/PII atrapados antes de P0.28**, `73s` Cyrus).
+  - **#3** HM `#36+#59` «Atender prevención»: `r2` (`8/8 = 100%` minas cerradas desde `r1`, `63s` Cyrus; `r2` solo fue por alcance de nombres de producto/insumo en back).
+  - **#4** PEAM Excedentes 019: en Pre-Flight con Cyrus ahora mismo.
+
+## 3. Primer paso tras `/new`
+1. Boot flaco (`kz-session-pack.sh`) + `melc=on` (P0.19) + `kz-wake-once.sh` en background.
+2. Revisar `inbox-cyrus.md` / `inbox-nemo.md` por si ya cayó el Pre-Flight #4 o avance de Nemo en PEAM Excedentes 019.
+3. Mantener a **Samy** 100% a ciegas para P0.28 del Piloto #4.

@@ -13,6 +13,7 @@ HOME_DIR = Path(__file__).resolve().parent.parent
 PRESENCE_DIR = HOME_DIR / "presence"
 STREAM_PATH = PRESENCE_DIR / "stream.log"
 LATEST_PATH = PRESENCE_DIR / "ntfy-latest.json"
+INBOX_LALO_PATH = PRESENCE_DIR / "social" / "inbox-lalo.md"
 SISTER_PREFIXES = ("Kz", "Pau", "Kora", "Samy")
 
 
@@ -67,6 +68,13 @@ def main():
                     LATEST_PATH.write_text(json.dumps(msg, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
                     with STREAM_PATH.open("a", encoding="utf-8") as sfh:
                         sfh.write(f"CHANGED: ntfy {text[:200]}\n")
+                    ts_hm = time.strftime("%H:%M", time.localtime(int(msg.get("time", time.time()))))
+                    header = f"## {ts_hm} — Lalo (ntfy)"
+                    if title:
+                        header += f" [{title}]"
+                    INBOX_LALO_PATH.parent.mkdir(parents=True, exist_ok=True)
+                    with INBOX_LALO_PATH.open("a", encoding="utf-8") as ifh:
+                        ifh.write(f"\n{header}\n\n{text}\n\n— Lalo\n")
         except Exception:
             time.sleep(5)
 

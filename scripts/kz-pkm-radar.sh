@@ -114,6 +114,10 @@ shift
 
 if [[ -n "${1:-}" ]]; then
   body="$*"
+elif [[ -t 0 ]]; then
+  # Sin segundo argumento y stdin es TTY: no colgarse esperando cat.
+  body="${title}"
+  title="${title:0:80}"
 else
   body="$(cat)"
 fi

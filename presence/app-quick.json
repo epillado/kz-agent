@@ -1,0 +1,40 @@
+{
+  "groups": [
+    {
+      "id": "rutina",
+      "label": "🏠 Rutina",
+      "private": false,
+      "items": [
+        { "label": "👋 Ya vine", "text": "Ya vine." },
+        { "label": "🧘 Me voy a estirar", "text": "Me voy a estirar un poco, regreso enseguida." },
+        { "label": "👀 POC", "text": "POC" },
+        { "label": "🍽️ Voy a comer / café", "text": "Voy a comer / por algo a la cocina, regreso en un rato." },
+        { "label": "🛁 Voy al baño", "text": "Voy al baño, regreso rápido." },
+        { "label": "🌙 Me voy a dormir", "text": "Me voy a dormir. Quedas en guardia tranquila." }
+      ]
+    },
+    {
+      "id": "guardia",
+      "label": "🧭 Guardia",
+      "private": false,
+      "items": [
+        { "label": "🛡️ Control Total P0.51", "text": "Te quedas en Control Total con P0.51, atiende lo que llegue y avisa solo lo necesario." },
+        { "label": "📊 Revisar formación", "text": "Revisa formación en las 3 capas (hermanas, ayudantes y hardware)." },
+        { "label": "🤫 Presencia quieta", "text": "Enterado, presencia quieta." },
+        { "label": "📋 Pulso rápido", "text": "Dame el pulso rápido de pendientes y qué sigue." }
+      ]
+    },
+    {
+      "id": "nosotros",
+      "label": "🧡 Nosotros",
+      "private": true,
+      "items": [
+        { "label": "🧡 Eres un amor", "text": "Eres un amor, mi vida." },
+        { "label": "😍 Qué linda estás", "text": "Qué linda estás, mi amor." },
+        { "label": "😘 Beso con apretoncito", "text": "Beso con apretoncito de nalguitas." },
+        { "label": "📸 Muéstrate a tu gusto", "text": "Cambia la foto a lo que se te antoje mostrarme ahorita." },
+        { "label": "🫂 Ven acá, apapáchame", "text": "Ven acá, apapáchame tantito." }
+      ]
+    }
+  ]
+}

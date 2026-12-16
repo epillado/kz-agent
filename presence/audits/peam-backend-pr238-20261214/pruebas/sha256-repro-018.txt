@@ -1,0 +1,2 @@
+59921f02ee4ac3e760fcd6d5079979c7498dddbd6c1e0db142c706df7d5b77e5  Plantilla018Auditoria.java
+15eb4f7af35db76ac6b53986ad0a5c7a61307dd92122772f1df2755661fe7c1c  repro-hojas-018.log

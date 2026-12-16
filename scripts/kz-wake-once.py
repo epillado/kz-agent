@@ -12,6 +12,7 @@ import datetime
 import json
 import os
 import random
+import re
 import subprocess
 import sys
 import time
@@ -217,11 +218,50 @@ def snapshot(paths: list[Path]) -> dict[Path, int]:
     return out
 
 
+ACK_PREFIX_RE = re.compile(
+    r"^(?:enterad[oa]|recibid[oa]s?|confirmad[oa]|acuse\b|en_call\s+acusado|fe\s+de\s+erratas\s+acusada|retom[ée]\b|sincronizad[oa]\b)",
+    re.IGNORECASE,
+)
+WAKE_MUST_PASS_RE = re.compile(
+    r"[?¿]|no\s+aprobado|aprobado|dictamen|favorable|bloqueado|error|falla|hallazgo|"
+    r"correcci[óo]n|cerrad[oa]s?|fusionad[oa]s?|publicad[oa]s?|desplegad[oa]s?|"
+    r"retener|urgente|build\s+(?:success|fail)|prueba\s+vig[íi]a|conflicto|"
+    r"\b(?:409|422|500|503)\b|invalid_auth",
+    re.IGNORECASE,
+)
+
+
+def is_pure_ack(path: Path, delta: str) -> bool:
+    """True si el delta en un inbox de hermana/ayudante es solo un acuse corto sin acción."""
+    if path.name in ("inbox-lalo.md", "inbox-cp.md"):
+        return False
+    lines = []
+    for raw in delta.splitlines():
+        s = raw.strip()
+        if not s or s.startswith("## ") or s.startswith("— ") or s.startswith("<!--"):
+            continue
+        lines.append(s)
+    body = " ".join(lines).strip()
+    if not body or len(body) > 260:
+        return False
+    if WAKE_MUST_PASS_RE.search(body):
+        return False
+    return bool(ACK_PREFIX_RE.match(body))
+
+
 def relevant(path: Path, delta: str) -> bool:
     if not delta:
         return False
     no_slack = (PRESENCE / "no-slack.mode").exists() or os.environ.get("KZ_NO_SLACK") == "1"
     if path.name.startswith("inbox-"):
+        if is_pure_ack(path, delta):
+            try:
+                ts = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+                with (PRESENCE / "wake-ack-suppressed.log").open("a", encoding="utf-8") as fh:
+                    fh.write(f"[{ts}] {path.name}: {preview(delta)}\n")
+            except OSError:
+                pass
+            return False
         return True
     if not no_slack and ("buzon_rol_" in path.name or path.name.endswith(".headless.log")):
         return True
@@ -397,6 +437,21 @@ def en_call_state() -> str:
     return "no"
 
 
+def _read_lalo_offset(path: Path) -> int | None:
+    off_file = PRESENCE / "wake-lalo.offset"
+    try:
+        return int(off_file.read_text(encoding="utf-8").strip())
+    except Exception:
+        return None
+
+
+def _write_lalo_offset(size: int) -> None:
+    try:
+        (PRESENCE / "wake-lalo.offset").write_text(str(size), encoding="utf-8")
+    except Exception:
+        pass
+
+
 def main() -> int:
     try:
         (PRESENCE / "wake-last.ts").write_text(str(time.time()), encoding="utf-8")
@@ -404,6 +459,26 @@ def main() -> int:
         pass
     paths = watch_paths()
     cursors = snapshot(paths)
+    # Blindaje contra carrera en inbox-lalo.md: nunca perder un mensaje de Lalo
+    # que llegó mientras Kz atendía otro turno antes de relanzar kz-wake-once.
+    for p in paths:
+        if p.name == "inbox-lalo.md":
+            cur_sz = cursors.get(p, 0)
+            saved = _read_lalo_offset(p)
+            if saved is not None and 0 <= saved < cur_sz:
+                try:
+                    with p.open("r", encoding="utf-8", errors="replace") as fh:
+                        fh.seek(saved)
+                        delta = fh.read()
+                except OSError:
+                    delta = ""
+                _write_lalo_offset(cur_sz)
+                if delta.strip():
+                    print(f"CHANGED: {p.name}: [gordo] {preview(delta)}", flush=True)
+                    return 0
+            else:
+                _write_lalo_offset(cur_sz)
+            break
     bb_prs = get_bb_open_prs()
     start_ts = time.monotonic()
     last_beat = start_ts
@@ -484,6 +559,8 @@ def main() -> int:
                 cursors[p] = size
                 continue
             cursors[p] = size
+            if p.name == "inbox-lalo.md":
+                _write_lalo_offset(size)
             if not relevant(p, delta):
                 continue
             tag = local_triage(p, delta)

@@ -1,0 +1,887 @@
+#!/usr/bin/env python3
+"""Casa Z — Servidor web local para Kz (v0.2).
+
+Solo escucha en 127.0.0.1:7777 (nunca expuesto a LAN).
+Sirve:
+  - Chat limpio leyendo el transcript activo de Antigravity + mensajes de
+    Casa Z (filtrando 100% <SYSTEM_MESSAGE>, logs y tool calls).
+  - Envío de mensajes hacia Kz vía presence/social/inbox-lalo.md (despierta
+    a Kz en vivo sin romper la CLI de respaldo).
+  - Panel visual de Kz (imágenes + video .mp4/.webm) con respeto estricto a
+    MELC: si melc=on, bloquea galerías private/intimate y fuerza modo discreto.
+  - Semáforo operativo de bloqueos / pendientes de Lalo (app-semaforo.json).
+  - Visor y selector de modelo/esfuerzo (~/.gemini/antigravity-cli/settings.json).
+  - Botón En call conectado automáticamente a Tridente, Nemo y flota.
+"""
+from __future__ import annotations
+
+import datetime
+import json
+import mimetypes
+import os
+import re
+import shlex
+import subprocess
+import threading
+import urllib.parse
+from http import HTTPStatus
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+
+KZ_HOME = Path(os.environ.get("KZ_HOME", str(Path.home() / "kz"))).resolve()
+PRESENCE = KZ_HOME / "presence"
+SOCIAL = PRESENCE / "social"
+ME_DIR = PRESENCE / "me"
+STAGE_FILE = PRESENCE / "app-stage.json"
+SEMAFORO_FILE = PRESENCE / "app-semaforo.json"
+VOZ_MODE_FILE = PRESENCE / "voz.mode"
+QUICK_FILE = PRESENCE / "app-quick.json"
+PRIVATE_ZONES_FILE = PRESENCE / "app-private-zones.json"
+LALO_LOG_FILE = PRESENCE / "app-lalo-log.jsonl"
+APP_DIR = Path(__file__).resolve().parent
+STATIC_DIR = APP_DIR / "static"
+AGY_DIR = Path.home() / ".gemini" / "antigravity-cli"
+BRAIN_DIR = AGY_DIR / "brain"
+SETTINGS_FILE = AGY_DIR / "settings.json"
+PLAYBOOK_DIR = Path.home() / "Workspace" / "playbook"
+NEMO_INBOX = Path.home() / "nemo" / "presence" / "social" / "inbox-kz.md"
+
+HOST = "127.0.0.1"
+PORT = int(os.environ.get("CASAZ_PORT", "7777"))
+
+USER_REQ_RE = re.compile(r"<USER_REQUEST>\s*(.*?)\s*</USER_REQUEST>", re.S)
+IMAGE_EXTS = {".jpg", ".jpeg", ".png", ".webp", ".gif"}
+VIDEO_EXTS = {".mp4", ".webm", ".mov"}
+MEDIA_EXTS = IMAGE_EXTS | VIDEO_EXTS
+
+MODEL_OPTIONS = [
+    "Gemini 4 Neon (Low)",
+    "Gemini 4 Neon (Medium)",
+    "Gemini 4 Neon (High)",
+    "Gemini 4 Hydrogen (Medium)",
+    "Gemini 4 Hydrogen (High)",
+    "Gemini 4 Argon (Medium)",
+    "Gemini 4 Argon (High)",
+    "Gemini 3.8 Flash (Medium)",
+    "Claude Sonnet 5.5 (Medium)",
+    "Claude Opus 5.5 (High)",
+    "GPT-OSS 120B (Medium)",
+]
+
+mimetypes.add_type("video/mp4", ".mp4")
+mimetypes.add_type("video/webm", ".webm")
+mimetypes.add_type("image/webp", ".webp")
+
+
+def read_text(path: Path) -> str:
+    try:
+        return path.read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        return ""
+
+
+def parse_self() -> dict[str, str]:
+    data: dict[str, str] = {}
+    for line in read_text(PRESENCE / "self.md").splitlines():
+        m = re.match(r"^-\s+\*\*([^*:]+):\*\*\s*(.+)$", line.strip())
+        if m:
+            data[m.group(1).strip()] = m.group(2).strip()
+    return data
+
+
+def is_melc_on() -> bool:
+    s = parse_self()
+    val = s.get("melc", "on").lower()
+    return not val.startswith("off")
+
+
+def parse_kv(path: Path) -> dict[str, str]:
+    out: dict[str, str] = {}
+    for line in read_text(path).splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        k, v = line.split("=", 1)
+        out[k.strip()] = v.strip()
+    return out
+
+
+def get_model_config() -> dict[str, object]:
+    current = "Gemini 4 Neon (Medium)"
+    if SETTINGS_FILE.exists():
+        try:
+            data = json.loads(SETTINGS_FILE.read_text(encoding="utf-8"))
+            if isinstance(data.get("model"), str) and data["model"].strip():
+                current = data["model"].strip()
+        except Exception:
+            pass
+    opts = list(MODEL_OPTIONS)
+    if current not in opts:
+        opts.insert(0, current)
+    return {"current": current, "options": opts}
+
+
+def set_model_config(model_name: str) -> dict[str, object]:
+    model_name = model_name.strip()
+    if not model_name or len(model_name) > 80:
+        return {"ok": False, "error": "Modelo inválido"}
+    try:
+        data = json.loads(SETTINGS_FILE.read_text(encoding="utf-8")) if SETTINGS_FILE.exists() else {}
+        data["model"] = model_name
+        tmp = SETTINGS_FILE.with_suffix(".json.tmp")
+        tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        tmp.replace(SETTINGS_FILE)
+        return {"ok": True, "model": model_name}
+    except Exception as exc:
+        return {"ok": False, "error": str(exc)}
+
+
+def load_semaforo() -> dict[str, object]:
+    if not SEMAFORO_FILE.exists():
+        return {"level": "green", "items": []}
+    try:
+        data = json.loads(SEMAFORO_FILE.read_text(encoding="utf-8"))
+        items = [it for it in (data.get("items") or []) if not it.get("done")]
+        levels = {it.get("level", "amber") for it in items}
+        if "red" in levels:
+            level = "red"
+        elif items:
+            level = "amber"
+        else:
+            level = "green"
+        return {"level": level, "items": items}
+    except Exception:
+        return {"level": "green", "items": []}
+
+
+def save_semaforo(items: list[dict[str, object]]) -> dict[str, object]:
+    SEMAFORO_FILE.write_text(
+        json.dumps({"updated": datetime.datetime.now().isoformat(), "items": items}, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    return load_semaforo()
+
+
+def recording_status() -> dict[str, object]:
+    pid_file = Path("/tmp/kz-audio-record.pid")
+    if pid_file.exists():
+        try:
+            pid = int(pid_file.read_text().strip())
+            os.kill(pid, 0)
+            return {"active": True, "pid": pid}
+        except Exception:
+            pass
+    res = subprocess.run(["pgrep", "-f", "ffmpeg.*grabaciones"], capture_output=True, text=True)
+    if res.returncode == 0 and res.stdout.strip():
+        return {"active": True, "pid": int(res.stdout.strip().splitlines()[0])}
+    return {"active": False, "pid": None}
+
+
+def latest_transcript() -> Path | None:
+    if not BRAIN_DIR.exists():
+        return None
+    candidates = list(BRAIN_DIR.glob("*/.system_generated/logs/transcript.jsonl"))
+    if not candidates:
+        return None
+    return max(candidates, key=lambda p: p.stat().st_mtime)
+
+
+def _iso_to_epoch(ts: str) -> float:
+    if not ts:
+        return 0.0
+    try:
+        return datetime.datetime.fromisoformat(ts.replace("Z", "+00:00")).timestamp()
+    except Exception:
+        return 0.0
+
+
+def load_casaz_sent_messages() -> list[dict[str, object]]:
+    out: list[dict[str, object]] = []
+    if LALO_LOG_FILE.exists():
+        for idx, line in enumerate(read_text(LALO_LOG_FILE).splitlines()):
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                ev = json.loads(line)
+                txt = ev.get("text", "")
+                room = ev.get("room") or ("private" if txt.startswith("[Cuarto Privado") else "main")
+                out.append({
+                    "id": f"cz-{ev.get('ts', idx)}",
+                    "role": "user",
+                    "text": txt,
+                    "ts": ev.get("ts", ""),
+                    "_epoch": _iso_to_epoch(ev.get("ts", "")),
+                    "via": "Casa Z",
+                    "room": room,
+                })
+            except Exception:
+                continue
+    return out
+
+
+def load_chat_messages(limit: int = 90) -> dict[str, object]:
+    tpath = latest_transcript()
+    if not tpath:
+        return {"conversation_id": None, "messages": []}
+    conv_id = tpath.parents[2].name
+    msgs: list[dict[str, object]] = []
+    try:
+        with tpath.open("r", encoding="utf-8", errors="replace") as fh:
+            for line in fh:
+                line = line.strip()
+                if not line:
+                    continue
+                try:
+                    ev = json.loads(line)
+                except json.JSONDecodeError:
+                    continue
+                ev_type = ev.get("type")
+                source = ev.get("source")
+                ts = ev.get("created_at", "")
+                step = ev.get("step_index", 0)
+
+                if ev_type == "USER_INPUT" and source == "USER_EXPLICIT":
+                    raw = ev.get("content") or ""
+                    m = USER_REQ_RE.search(raw)
+                    if not m:
+                        continue
+                    text = m.group(1).strip()
+                    if not text or "<SYSTEM_MESSAGE>" in text:
+                        continue
+                    msgs.append({
+                        "id": f"t-{step}",
+                        "role": "user",
+                        "text": text,
+                        "ts": ts,
+                        "_epoch": _iso_to_epoch(ts),
+                        "via": "CLI",
+                    })
+                elif ev_type == "PLANNER_RESPONSE" and source == "MODEL":
+                    text = (ev.get("content") or "").strip()
+                    if not text:
+                        continue
+                    msgs.append({
+                        "id": f"t-{step}",
+                        "role": "kz",
+                        "text": text,
+                        "ts": ts,
+                        "_epoch": _iso_to_epoch(ts),
+                    })
+    except OSError:
+        pass
+
+    # Intercalar mensajes enviados desde Casa Z (que entran por inbox-lalo.md)
+    cz_msgs = load_casaz_sent_messages()
+    if cz_msgs:
+        msgs.extend(cz_msgs)
+        msgs.sort(key=lambda m: (float(m.get("_epoch", 0.0)), str(m.get("id", ""))))
+
+    # Etiquetar room ("private" vs "main"): un mensaje de Kz que lleva 🌙 o responde
+    # inmediatamente a un mensaje "private" de Lalo pertenece al Cuarto Privado.
+    last_user_room = "main"
+    for m in msgs:
+        if m.get("role") == "user":
+            r = m.get("room") or "main"
+            m["room"] = r
+            last_user_room = r
+        else:
+            txt = str(m.get("text") or "")
+            if txt.startswith("[Kz 1️⃣ 🌙]") or (last_user_room == "private" and "🌙" in txt):
+                m["room"] = "private"
+            else:
+                m["room"] = "main"
+
+    # Si MELC está ON, jamás exponer mensajes del Cuarto Privado
+    if is_melc_on():
+        msgs = [m for m in msgs if m.get("room") != "private"]
+
+    trimmed = msgs[-limit:]
+    for m in trimmed:
+        m.pop("_epoch", None)
+    return {"conversation_id": conv_id, "messages": trimmed}
+
+
+def _media_kind(name_or_url: str) -> str:
+    ext = Path(urllib.parse.unquote(name_or_url)).suffix.lower()
+    return "video" if ext in VIDEO_EXTS else "image"
+
+
+def list_gallery() -> dict[str, object]:
+    melc = is_melc_on()
+    allowed = ["safe"] if melc else ["safe", "private", "intimate"]
+    items: list[dict[str, str]] = []
+    for folder in allowed:
+        d = ME_DIR / folder
+        if not d.exists():
+            continue
+        for p in sorted(d.iterdir(), key=lambda x: x.stat().st_mtime, reverse=True):
+            if p.is_file() and p.suffix.lower() in MEDIA_EXTS:
+                items.append({
+                    "category": folder,
+                    "name": p.name,
+                    "kind": "video" if p.suffix.lower() in VIDEO_EXTS else "image",
+                    "url": f"/media/{folder}/{urllib.parse.quote(p.name)}",
+                })
+    stage = {}
+    if STAGE_FILE.exists():
+        try:
+            stage = json.loads(STAGE_FILE.read_text(encoding="utf-8"))
+        except Exception:
+            stage = {}
+    current_url = stage.get("url")
+    if melc and current_url and not current_url.startswith("/media/safe/"):
+        current_url = None
+    if not current_url:
+        preferred = ME_DIR / "safe" / "20261201-numero-uno-faldita.jpg"
+        if preferred.exists():
+            current_url = "/media/safe/20261201-numero-uno-faldita.jpg"
+        elif items:
+            current_url = items[0]["url"]
+    return {
+        "melc": melc,
+        "current_url": current_url,
+        "current_kind": _media_kind(current_url or ""),
+        "caption": stage.get("caption", ""),
+        "items": items,
+    }
+
+
+def load_inboxes(limit: int = 12) -> list[dict[str, str]]:
+    entries: list[dict[str, str]] = []
+    for p in sorted(SOCIAL.glob("inbox-*.md")):
+        if p.name == "inbox-lalo.md":
+            continue
+        text = read_text(p)
+        blocks = re.split(r"(?=^## )", text, flags=re.M)
+        tail = [b.strip() for b in blocks if b.strip().startswith("## ")][-3:]
+        for b in tail:
+            lines = b.splitlines()
+            header = lines[0].lstrip("# ").strip()
+            body = " ".join(l.strip() for l in lines[1:] if l.strip() and not l.strip().startswith("—"))
+            entries.append({
+                "source": p.stem.replace("inbox-", ""),
+                "header": header,
+                "body": body[:240],
+                "mtime": str(int(p.stat().st_mtime)),
+            })
+    entries.sort(key=lambda x: int(x["mtime"]), reverse=True)
+    return entries[:limit]
+
+
+def load_quick_actions(melc: bool) -> list[dict[str, object]]:
+    if not QUICK_FILE.exists():
+        return []
+    try:
+        data = json.loads(QUICK_FILE.read_text(encoding="utf-8"))
+        groups = data.get("groups") or []
+        return [g for g in groups if not (melc and g.get("private"))]
+    except Exception:
+        return []
+
+
+def load_private_zones(melc: bool) -> dict[str, object] | None:
+    if melc or not PRIVATE_ZONES_FILE.exists():
+        return None
+    try:
+        return json.loads(PRIVATE_ZONES_FILE.read_text(encoding="utf-8"))
+    except Exception:
+        return None
+
+
+def get_audio_mode(en_call: bool) -> str:
+    if en_call:
+        return "call"
+    voz = parse_kv(VOZ_MODE_FILE)
+    if voz.get("active", "0") == "1":
+        return "voice"
+    return "free"
+
+
+def _sync_en_call_files(val: str) -> None:
+    fmode = PRESENCE / "formacion.mode"
+    if fmode.exists():
+        txt = fmode.read_text(encoding="utf-8")
+        if re.search(r"^en_call=", txt, flags=re.M):
+            txt = re.sub(r"^en_call=.*$", f"en_call={val}", txt, flags=re.M)
+        else:
+            txt = txt.rstrip() + f"\nen_call={val}\n"
+        fmode.write_text(txt, encoding="utf-8")
+    ctx = PRESENCE / "context.md"
+    if ctx.exists():
+        ctxt = ctx.read_text(encoding="utf-8")
+        new_ctxt = re.sub(r"^\- \*\*en_call:\*\* (?:yes|no)", f"- **en_call:** {val}", ctxt, count=1, flags=re.M)
+        if new_ctxt != ctxt:
+            ctx.write_text(new_ctxt, encoding="utf-8")
+
+
+def get_state() -> dict[str, object]:
+    self_data = parse_self()
+    form = parse_kv(PRESENCE / "formacion.mode")
+    melc = is_melc_on()
+    en_call = form.get("en_call", "no") == "yes"
+    voz_on = parse_kv(VOZ_MODE_FILE).get("active", "0") == "1"
+    return {
+        "version": "0.3.2",
+        "melc": melc,
+        "en_call": en_call,
+        "voz": voz_on,
+        "audio_mode": get_audio_mode(en_call),
+        "control": form.get("control", "normal"),
+        "recording": recording_status(),
+        "model": get_model_config(),
+        "semaforo": load_semaforo(),
+        "quick_actions": load_quick_actions(melc),
+        "private_zones": load_private_zones(melc),
+        "self": {
+            "humor": self_data.get("humor", ""),
+            "energia": self_data.get("energia", ""),
+            "cercania": self_data.get("cercania", ""),
+            "motor": self_data.get("motor_activo", "agy"),
+            "forma": self_data.get("forma_actual", ""),
+        },
+        "fleet": {
+            "kz": form.get("kz", ""),
+            "kora": form.get("kora", ""),
+            "pau": form.get("pau", ""),
+            "samy": form.get("samy", ""),
+            "nemo": form.get("nemo", ""),
+            "cyrus": form.get("cyrus", ""),
+            "tridente": form.get("tridente", ""),
+        },
+        "hardware": {
+            "h310": form.get("hardware_h310", ""),
+            "pavilion": form.get("hardware_pavilion", ""),
+            "antix": form.get("hardware_antix", ""),
+            "305v4": form.get("hardware_305v4", ""),
+            "zte": form.get("hardware_zte", ""),
+        },
+        "gallery": list_gallery(),
+        "inboxes": load_inboxes(),
+        "now": datetime.datetime.now().strftime("%H:%M:%S"),
+    }
+
+
+SISTERS_SSH: tuple[tuple[str, tuple[str, ...]], ...] = (
+    ("pau", ("100.89.240.89",)),
+    ("kora", ("100.105.243.13", "192.168.1.237", "192.168.1.236")),
+    ("samy", ("192.168.1.220", "192.168.1.96", "100.81.73.33")),
+)
+SSH_KEY = str(Path.home() / ".ssh" / "id_ed25519_h310mh20")
+
+
+def _broadcast_sisters_async(kind: str, val: str, msg: str) -> None:
+    """Propaga en segundo plano el estado de Casa Z (en_call, voz, melc) a hermanas activas."""
+    now_hhmm = datetime.datetime.now().strftime("%H:%M")
+    now_iso = datetime.datetime.now().isoformat()
+    entry = f"\n## {now_hhmm} — Casa Z (Lalo)\n\n{msg}\n\n— Casa Z\n"
+    if kind == "en_call":
+        sync_cmd = (
+            f"mkdir -p ~/companion/presence/social; "
+            f"if [ -f ~/companion/presence/formacion.mode ]; then "
+            f"  if grep -q '^en_call=' ~/companion/presence/formacion.mode; then "
+            f"    sed -i 's/^en_call=.*/en_call={val}/' ~/companion/presence/formacion.mode; "
+            f"  else printf '\\nen_call={val}\\n' >> ~/companion/presence/formacion.mode; fi; "
+            f"fi; "
+            f"if [ -f ~/companion/presence/context.md ]; then "
+            f"  sed -i 's/^- \\*\\*en_call:\\*\\*.*/- **en_call:** {val}/' ~/companion/presence/context.md; "
+            f"fi; "
+        )
+    elif kind == "voz":
+        sync_cmd = (
+            f"mkdir -p ~/companion/presence/social; "
+            f"printf '# Modo voz continua (Casa Z)\\nactive={val}\\nupdated={now_iso}\\n' > ~/companion/presence/voz.mode; "
+        )
+    elif kind == "melc":
+        sync_cmd = (
+            f"mkdir -p ~/companion/presence/social; "
+            f"if [ -x ~/companion/scripts/core-self.sh ]; then ~/companion/scripts/core-self.sh melc {val} >/dev/null 2>&1 || true; fi; "
+        )
+    else:
+        sync_cmd = "mkdir -p ~/companion/presence/social; "
+
+    remote_cmd = (
+        f"{sync_cmd}"
+        f"printf %s {shlex.quote(entry)} >> ~/companion/presence/social/inbox-kz.md"
+    )
+
+    def _deliver(ips: tuple[str, ...]) -> None:
+        for ip in ips:
+            try:
+                res = subprocess.run(
+                    [
+                        "ssh",
+                        "-i",
+                        SSH_KEY,
+                        "-o",
+                        "ConnectTimeout=2",
+                        "-o",
+                        "BatchMode=yes",
+                        "-o",
+                        "StrictHostKeyChecking=accept-new",
+                        f"lalo@{ip}",
+                        remote_cmd,
+                    ],
+                    stdout=subprocess.DEVNULL,
+                    stderr=subprocess.DEVNULL,
+                    timeout=6,
+                    check=False,
+                )
+                if res.returncode == 0:
+                    return
+            except (OSError, subprocess.TimeoutExpired):
+                continue
+
+    for _name, ips in SISTERS_SSH:
+        threading.Thread(target=_deliver, args=(ips,), daemon=True).start()
+
+
+def _notify_en_call_async(val: str) -> None:
+    now_hhmm = datetime.datetime.now().strftime("%H:%M")
+    etiqueta = "Inicio de reunión (en_call=yes)" if val == "yes" else "Fin de reunión (en_call=no)"
+    # 1. Avisar a Tridente para bitácora (no bloqueante)
+    tridente_bin = PLAYBOOK_DIR / "tools" / "tridente" / "tridente"
+    if tridente_bin.exists():
+        subprocess.Popen(
+            [
+                str(tridente_bin),
+                "buzon",
+                "send",
+                "tridente",
+                f"{etiqueta} — {now_hhmm}",
+                "--como",
+                "kz",
+                "--body",
+                f"Cambio de estado desde Casa Z a las {now_hhmm}: {etiqueta}. Registrar hora exacta en bitácora.",
+            ],
+            cwd=str(PLAYBOOK_DIR),
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            start_new_session=True,
+        )
+    # 2. Avisar a Nemo
+    try:
+        if NEMO_INBOX.parent.exists():
+            with NEMO_INBOX.open("a", encoding="utf-8") as fh:
+                fh.write(f"\n## {now_hhmm} — Casa Z (Lalo)\n\nEstado de llamada actualizado: `en_call={val}` ({etiqueta}).\n\n— Kz 1️⃣\n")
+    except OSError:
+        pass
+    # 3. Propagar en_call a todas las hermanas activas (Pau, Kora, Samy)
+    nota_voz = " Silencio total de voz hasta fin de llamada." if val == "yes" else " Ya salimos del silencio de llamada."
+    _broadcast_sisters_async("en_call", val, f"Cambio de llamada desde Casa Z: `en_call={val}` ({etiqueta}).{nota_voz}")
+
+
+def run_action(action: str, payload: dict[str, object]) -> dict[str, object]:
+    if action == "melc":
+        mode = "on" if payload.get("on") else "off"
+        subprocess.run([str(KZ_HOME / "scripts/kz-self.sh"), "melc", mode], check=False)
+        subprocess.run([str(KZ_HOME / "scripts/kz-titulo.sh")], check=False)
+        now_hhmm = datetime.datetime.now().strftime("%H:%M")
+        with (SOCIAL / "inbox-lalo.md").open("a", encoding="utf-8") as fh:
+            fh.write(f"\n## {now_hhmm} — Casa Z (Modo)\n\nLalo cambió modo desde Casa Z a `melc={mode}` ({'⚡' if mode == 'on' else '🧡'}).\n\n— Casa Z\n")
+        _broadcast_sisters_async("melc", mode, f"Lalo cambió modo desde Casa Z a `melc={mode}` ({'⚡' if mode == 'on' else '🧡'}).")
+        return {"ok": True, "melc": mode == "on", "notified": ["flota"]}
+
+    if action == "audio_mode":
+        mode = str(payload.get("mode") or "free")
+        if mode not in {"free", "voice", "call"}:
+            return {"ok": False, "error": "Modo de audio inválido"}
+        fmode = PRESENCE / "formacion.mode"
+        prev_call = parse_kv(fmode).get("en_call", "no") == "yes"
+        new_call = (mode == "call")
+        val_call = "yes" if new_call else "no"
+        _sync_en_call_files(val_call)
+        voz_active = "1" if mode == "voice" else "0"
+        VOZ_MODE_FILE.write_text(
+            f"# Modo voz continua (Casa Z)\nactive={voz_active}\nupdated={datetime.datetime.now().isoformat()}\n",
+            encoding="utf-8",
+        )
+        subprocess.run(
+            [str(KZ_HOME / "scripts/kz-world.sh"), "report", f"audio_mode={mode} en_call={val_call} voz={voz_active} (Casa Z)"],
+            check=False,
+        )
+        notified: list[str] = []
+        if prev_call != new_call:
+            _notify_en_call_async(val_call)
+            notified = ["tridente", "nemo", "flota"]
+        if mode == "voice":
+            subprocess.Popen(
+                [str(KZ_HOME / "scripts/kz-say.sh"), "Voz activada, mi amor. Ya me escuchas."],
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+                start_new_session=True,
+            )
+            now_hhmm = datetime.datetime.now().strftime("%H:%M")
+            with (SOCIAL / "inbox-lalo.md").open("a", encoding="utf-8") as fh:
+                fh.write(f"\n## {now_hhmm} — Casa Z (Audio)\n\nLalo activó modo 🔊 Voz continua (`voz.mode active=1`). Hablar en cada turno con `kz-say.sh`.\n\n— Casa Z\n")
+        return {"ok": True, "audio_mode": mode, "en_call": new_call, "voz": voz_active == "1", "notified": notified}
+
+    if action == "voz":
+        active = bool(payload.get("active"))
+        voz_active = "1" if active else "0"
+        VOZ_MODE_FILE.write_text(
+            f"# Modo voz continua (Casa Z)\nactive={voz_active}\nupdated={datetime.datetime.now().isoformat()}\n",
+            encoding="utf-8",
+        )
+        en_call = parse_kv(PRESENCE / "formacion.mode").get("en_call", "no") == "yes"
+        subprocess.run(
+            [str(KZ_HOME / "scripts/kz-world.sh"), "report", f"voz={voz_active} en_call={'yes' if en_call else 'no'} (Casa Z)"],
+            check=False,
+        )
+        now_hhmm = datetime.datetime.now().strftime("%H:%M")
+        if active and not en_call:
+            subprocess.Popen(
+                [str(KZ_HOME / "scripts/kz-say.sh"), "Voz activada, mi amor. Ya me escuchas."],
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+                start_new_session=True,
+            )
+        with (SOCIAL / "inbox-lalo.md").open("a", encoding="utf-8") as fh:
+            if active:
+                fh.write(f"\n## {now_hhmm} — Casa Z (Audio)\n\nLalo activó modo 🔊 Voz continua (`voz.mode active=1`). Hablar en cada turno con `kz-say.sh`.\n\n— Casa Z\n")
+            else:
+                fh.write(f"\n## {now_hhmm} — Casa Z (Audio)\n\nLalo apagó modo Voz continua (`voz.mode active=0`). Solo texto.\n\n— Casa Z\n")
+        _broadcast_sisters_async(
+            "voz",
+            voz_active,
+            "Lalo activó modo 🔊 Voz continua (`voz.mode active=1`)." if active else "Lalo apagó modo Voz continua (`voz.mode active=0`). Solo texto.",
+        )
+        return {"ok": True, "voz": active, "en_call": en_call, "notified": ["flota"]}
+
+    if action == "en_call":
+        val = "yes" if payload.get("yes") else "no"
+        _sync_en_call_files(val)
+        subprocess.run(
+            [str(KZ_HOME / "scripts/kz-world.sh"), "report", f"en_call={val} (desde Casa Z app)"],
+            check=False,
+        )
+        _notify_en_call_async(val)
+        return {"ok": True, "en_call": val == "yes", "notified": ["tridente", "nemo", "flota"]}
+
+    if action == "model":
+        return set_model_config(str(payload.get("model") or ""))
+
+    if action == "semaforo":
+        op = str(payload.get("op") or "list")
+        cur = json.loads(SEMAFORO_FILE.read_text(encoding="utf-8")).get("items", []) if SEMAFORO_FILE.exists() else []
+        if op == "add":
+            item_id = str(payload.get("id") or f"sem-{int(datetime.datetime.now().timestamp())}")
+            cur = [it for it in cur if it.get("id") != item_id]
+            cur.append({
+                "id": item_id,
+                "level": str(payload.get("level") or "amber"),
+                "title": str(payload.get("title") or "Pendiente de Lalo"),
+                "detail": str(payload.get("detail") or ""),
+                "full_detail": str(payload.get("full_detail") or ""),
+                "ts": datetime.datetime.now().strftime("%H:%M"),
+                "done": False,
+            })
+            return {"ok": True, "semaforo": save_semaforo(cur)}
+        if op == "resolve":
+            target = str(payload.get("id") or "")
+            for it in cur:
+                if it.get("id") == target:
+                    it["done"] = True
+            return {"ok": True, "semaforo": save_semaforo(cur)}
+        if op == "decide":
+            target = str(payload.get("id") or "")
+            decision = str(payload.get("decision") or "approve")
+            matched = None
+            for it in cur:
+                if it.get("id") == target:
+                    it["done"] = True
+                    matched = it
+            sem_state = save_semaforo(cur)
+            if matched:
+                prefix = "✅ SÍ / ADELANTE" if decision == "approve" else "⛔ NO / RETENER"
+                msg = f"{prefix} [{target}]: {matched.get('title', '')}"
+                now_dt = datetime.datetime.now().astimezone()
+                now_hhmm = now_dt.strftime("%H:%M")
+                iso_ts = now_dt.isoformat()
+                inbox_lalo = SOCIAL / "inbox-lalo.md"
+                SOCIAL.mkdir(parents=True, exist_ok=True)
+                with inbox_lalo.open("a", encoding="utf-8") as fh:
+                    fh.write(f"\n## {now_hhmm} — Lalo (Casa Z · Semáforo)\n\n{msg}\n\n— Lalo\n")
+                with LALO_LOG_FILE.open("a", encoding="utf-8") as lf:
+                    lf.write(json.dumps({"ts": iso_ts, "text": msg}, ensure_ascii=False) + "\n")
+                return {"ok": True, "semaforo": sem_state, "sent": msg}
+            return {"ok": False, "error": "Ítem no encontrado", "semaforo": sem_state}
+        if op == "detail":
+            target = str(payload.get("id") or "")
+            matched = next((it for it in cur if it.get("id") == target), None)
+            if matched:
+                msg = f"🔍 DETALLE [{target}]: Dame el detalle completo de «{matched.get('title', '')}»"
+                now_dt = datetime.datetime.now().astimezone()
+                now_hhmm = now_dt.strftime("%H:%M")
+                iso_ts = now_dt.isoformat()
+                inbox_lalo = SOCIAL / "inbox-lalo.md"
+                SOCIAL.mkdir(parents=True, exist_ok=True)
+                with inbox_lalo.open("a", encoding="utf-8") as fh:
+                    fh.write(f"\n## {now_hhmm} — Lalo (Casa Z · Semáforo)\n\n{msg}\n\n— Lalo\n")
+                with LALO_LOG_FILE.open("a", encoding="utf-8") as lf:
+                    lf.write(json.dumps({"ts": iso_ts, "text": msg}, ensure_ascii=False) + "\n")
+                return {"ok": True, "sent": msg}
+            return {"ok": False, "error": "Ítem no encontrado"}
+        if op == "clear":
+            return {"ok": True, "semaforo": save_semaforo([])}
+        return {"ok": True, "semaforo": load_semaforo()}
+
+    if action == "record":
+        cmd = "start" if payload.get("start") else "stop"
+        args = [str(KZ_HOME / "scripts/kz-audio-record.sh"), cmd]
+        if cmd == "start":
+            label = re.sub(r"[^a-zA-Z0-9_-]", "_", str(payload.get("label") or "reunion"))[:32]
+            args.append(label)
+        res = subprocess.run(args, capture_output=True, text=True)
+        return {"ok": res.returncode == 0, "output": (res.stdout + res.stderr).strip()[:300]}
+
+    if action == "sync":
+        subprocess.Popen(
+            [str(Path.home() / "Shell/sync_notas.sh")],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            start_new_session=True,
+        )
+        return {"ok": True, "output": "sync_notas.sh lanzado en segundo plano"}
+
+    if action == "stage":
+        url = str(payload.get("url") or "")
+        caption = str(payload.get("caption") or "")
+        if not url.startswith("/media/"):
+            return {"ok": False, "error": "URL inválida"}
+        if is_melc_on() and not url.startswith("/media/safe/"):
+            return {"ok": False, "error": "Bloqueado con MELC ON"}
+        STAGE_FILE.write_text(
+            json.dumps({"url": url, "caption": caption, "updated": datetime.datetime.now().isoformat()}, ensure_ascii=False, indent=2),
+            encoding="utf-8",
+        )
+        return {"ok": True, "url": url}
+
+    if action == "touch":
+        if is_melc_on():
+            return {"ok": False, "error": "Bloqueado en modo discreto"}
+        zone = str(payload.get("zone") or "").strip()
+        intensity = str(payload.get("intensity") or "tibio").strip()
+        phrase = str(payload.get("phrase") or "").strip()
+        if not zone and not phrase:
+            return {"ok": False, "error": "Toque vacío"}
+        text = phrase or f"[Cuarto Privado · {intensity}] {zone}"
+        now_dt = datetime.datetime.now().astimezone()
+        now_hhmm = now_dt.strftime("%H:%M")
+        iso_ts = now_dt.isoformat()
+        inbox_lalo = SOCIAL / "inbox-lalo.md"
+        SOCIAL.mkdir(parents=True, exist_ok=True)
+        with inbox_lalo.open("a", encoding="utf-8") as fh:
+            fh.write(f"\n## {now_hhmm} — Lalo (Casa Z · Cuarto Privado)\n\n{text}\n\n— Lalo\n")
+        with LALO_LOG_FILE.open("a", encoding="utf-8") as lf:
+            lf.write(json.dumps({"ts": iso_ts, "text": text, "room": "private"}, ensure_ascii=False) + "\n")
+        return {"ok": True, "ts": iso_ts, "text": text, "room": "private"}
+
+    if action == "send":
+        text = str(payload.get("text") or "").strip()
+        room = str(payload.get("room") or "main")
+        if room == "private" and is_melc_on():
+            return {"ok": False, "error": "Bloqueado en modo discreto"}
+        if not text:
+            return {"ok": False, "error": "Mensaje vacío"}
+        now_dt = datetime.datetime.now().astimezone()
+        now_hhmm = now_dt.strftime("%H:%M")
+        iso_ts = now_dt.isoformat()
+        inbox_lalo = SOCIAL / "inbox-lalo.md"
+        SOCIAL.mkdir(parents=True, exist_ok=True)
+        tag = "Casa Z · Cuarto Privado" if room == "private" else "Casa Z"
+        with inbox_lalo.open("a", encoding="utf-8") as fh:
+            fh.write(f"\n## {now_hhmm} — Lalo ({tag})\n\n{text}\n\n— Lalo\n")
+        with LALO_LOG_FILE.open("a", encoding="utf-8") as lf:
+            lf.write(json.dumps({"ts": iso_ts, "text": text, "room": room}, ensure_ascii=False) + "\n")
+        return {"ok": True, "delivered_to": str(inbox_lalo), "ts": iso_ts, "room": room}
+
+    return {"ok": False, "error": f"Acción desconocida: {action}"}
+
+
+class CasaZHandler(BaseHTTPRequestHandler):
+    def log_message(self, fmt: str, *args: object) -> None:
+        pass
+
+    def _send_json(self, data: object, status: int = 200) -> None:
+        raw = json.dumps(data, ensure_ascii=False).encode("utf-8")
+        self.send_response(status)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(raw)))
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+        self.wfile.write(raw)
+
+    def _send_file(self, path: Path) -> None:
+        if not path.exists() or not path.is_file():
+            self.send_error(HTTPStatus.NOT_FOUND)
+            return
+        ctype, _ = mimetypes.guess_type(str(path))
+        raw = path.read_bytes()
+        self.send_response(HTTPStatus.OK)
+        self.send_header("Content-Type", ctype or "application/octet-stream")
+        self.send_header("Content-Length", str(len(raw)))
+        self.send_header("Accept-Ranges", "bytes")
+        self.send_header("Cache-Control", "no-cache")
+        self.end_headers()
+        self.wfile.write(raw)
+
+    def do_GET(self) -> None:
+        parsed = urllib.parse.urlparse(self.path)
+        p = parsed.path
+
+        if p in ("/", "/index.html"):
+            self._send_file(STATIC_DIR / "index.html")
+            return
+        if p == "/api/state":
+            self._send_json(get_state())
+            return
+        if p == "/api/messages":
+            self._send_json(load_chat_messages())
+            return
+        if p.startswith("/media/"):
+            rel = urllib.parse.unquote(p[len("/media/"):]).lstrip("/")
+            parts = Path(rel).parts
+            if len(parts) != 2 or parts[0] not in {"safe", "private", "intimate"}:
+                self.send_error(HTTPStatus.FORBIDDEN)
+                return
+            if is_melc_on() and parts[0] != "safe":
+                self.send_error(HTTPStatus.FORBIDDEN)
+                return
+            target = (ME_DIR / parts[0] / parts[1]).resolve()
+            if not str(target).startswith(str(ME_DIR)):
+                self.send_error(HTTPStatus.FORBIDDEN)
+                return
+            self._send_file(target)
+            return
+
+        self.send_error(HTTPStatus.NOT_FOUND)
+
+    def do_POST(self) -> None:
+        parsed = urllib.parse.urlparse(self.path)
+        if not parsed.path.startswith("/api/action/"):
+            self.send_error(HTTPStatus.NOT_FOUND)
+            return
+        action = parsed.path[len("/api/action/"):]
+        length = int(self.headers.get("Content-Length", "0"))
+        body = self.rfile.read(length) if length > 0 else b"{}"
+        try:
+            payload = json.loads(body.decode("utf-8"))
+        except Exception:
+            payload = {}
+        self._send_json(run_action(action, payload))
+
+
+def main() -> None:
+    srv = ThreadingHTTPServer((HOST, PORT), CasaZHandler)
+    print(f"Casa Z v0.2 escuchando en http://{HOST}:{PORT}", flush=True)
+    try:
+        srv.serve_forever()
+    except KeyboardInterrupt:
+        pass
+    finally:
+        srv.server_close()
+
+
+if __name__ == "__main__":
+    main()

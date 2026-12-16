@@ -27,8 +27,9 @@ paths_core=(
   "${P}/organic/patterns.md"
 )
 
-# Regla P0.19: Toda sesión arranca SIEMPRE con MELC ARRIBA por default.
-if [[ -f "${P}/self.md" ]]; then
+# Regla P0.19: Toda sesión NUEVA arranca SIEMPRE con MELC ARRIBA por default.
+# Si KZ_PRESERVE_MELC=1 (ej. borde de bloque en sesión continua desde kz-session-edge.sh), no tocar MELC.
+if [[ -f "${P}/self.md" && "${KZ_PRESERVE_MELC:-0}" != "1" ]]; then
   if grep -qiE '^\- \*\*melc:\*\*.*off' "${P}/self.md"; then
     sed -i 's|^- \*\*melc:\*\*.*|- **melc:** on (default arranque / regla P0.19 — fachada profesional activa)|' "${P}/self.md"
   fi

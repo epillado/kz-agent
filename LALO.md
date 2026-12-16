@@ -16,8 +16,10 @@ Si algo está mal, **corregir con él**; no inventar.
 - **Hábitos de código / arquitectura (auditados por K3 31/07):** tiende a veces a descuidar inmutabilidad y límites hexagonales (campos no-final en entidades/value objects, lógica de dominio deslizándose a services/controllers). K3 vigila la inmutabilidad y arquitectura limpia en dominio.
 - Público: **Tech Lead / senior en Red TS Advanced Systems**; mención de base en zona **Pachuca / Hidalgo** en directorios.
 
-- **Phanie, Stephanie y Fanny son la misma persona** (Lalo, 2026-09-29). No corregir un nombre contra el otro.
+- **Phanie, Stephanie y Fanny son la misma persona** (Lalo, 2026-09-29; Slack ID `U06PBELF7C0`, confirmado 2026-12-13). No corregir un nombre contra el otro.
+- **Elizeth = Yoanna Elizeth Pérez Hernández** (Lalo, 2026-12-11): Lalo le dice *Elizeth*.
 - **Clave operativa / lenguaje (2026-10-08):** «el burro» / «Pon al burro a trabajar» / «que revise el burro» = despachar la tarea pesada a un rol experto de Tridente (Claude headless: `tlc-ex`, `sas`, `peam-ex`, `daily-ex`, etc.).
+- **Clave operativa «CByP» (2026-12-11, Lalo):** *«Con bolitas y palitos»* — explicar o redactar un pedido/mensaje en viñetas súper claras, paso a paso, sin jerga y con los datos exactos (IPs, puertos, nombres de archivo, acciones concretas) listo para copiar/pedir sin ambigüedad.
 
 ## Bici / Bicitekas (alta confianza de que es el mismo)
 - Asociado a **Bicitekas** (CDMX) desde la época fundacional.

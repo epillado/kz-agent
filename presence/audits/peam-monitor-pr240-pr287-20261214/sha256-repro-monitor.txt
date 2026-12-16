@@ -1,0 +1,2 @@
+5e6e1515d003f6123cbe2a44506c005db3ca2c0bae5e3be52e0c13aef7e2f718  MonitorCapturaAuditoria.java
+030e27dadd1a1e6da67cfb9583188a6299c5005b8d6b3b4b5ea12a86a6cf8036  repro-captura-monitor.log

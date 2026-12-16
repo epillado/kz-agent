@@ -1,0 +1,750 @@
+{
+  "updated": "2026-12-14T14:04:32.735925",
+  "items": [
+    {
+      "id": "tlc-g2-push-gitlab-se-20261214",
+      "level": "green",
+      "title": "TLC-G2 entregado y cotejado en GitLab SE (delivery/staging) + aviso a Josué",
+      "detail": "Preflight Cyrus listo (BE 70e0014 / FE 6b0ece1, 21/21 humo). Ojo 2 puntos: (1) ls-remote a GitLab SE desde buzon-secon paró por cert autofirmado (necesitamos consultar puntas actuales de delivery/staging por tu vía autorizada); (2) RupaProperties exige HTTPS por defecto (el compose trae excepción HTTP explícita; avisar a SE o bajar default a false). Requiere filtro exportación (sin AGENTS/review) antes de push.",
+      "ts": "13:41",
+      "done": true
+    },
+    {
+      "id": "tablero-unico-destino-20261214",
+      "level": "green",
+      "title": "Tablero Único lunes 14/12: confirmado canal #secretaria-de-economia (C097C62BG4V)",
+      "detail": "Cyrus ya fusionó Excedentes 019 + ODT3-178 a develop (541a497 / 282c774) y los sube juntos a PEAM QA. Confirma por dónde emitir el Tablero Único (con dependencias abiertas de Josué/SE/DGTI): ¿DM a Josué (D0AU0LZ6G7P) o canal #secretaria-de-economia (C097C62BG4V)?",
+      "ts": "13:26",
+      "done": true
+    },
+    {
+      "id": "sas-prod-liberacion-correo-josue-20261214",
+      "level": "amber",
+      "title": "SAS Prod: correo de Josué (12:49) para seguimiento y confirmación de liberación",
+      "detail": "Josué avisó en Slack (12:49, etiquetando a Lalo, Fer y Giovanni) que envió correo para seguimiento a la liberación de SAS en Producción (y 12:48 «Re: Estadística de la migración de documentos SAS 2026»). Revisar correo y confirmar.",
+      "ts": "12:49",
+      "done": false
+    },
+    {
+      "id": "casa-z-mantenimiento-20261214",
+      "level": "green",
+      "title": "Casa Z (sin prisa): congelar Pre-Flight v1.1 + limpiar sesión vieja de Agy",
+      "detail": "(a) Congelar /home/lalo/kz/presence/preflight-spec2.md a v1.1 permanente tras piloto 5/5 (97.3%). (b) Cerrar sesión zombi vieja de Agy (pts/3) y poner candado de dueño único en kz-wake-once.sh.",
+      "ts": "12:28",
+      "done": true
+    },
+    {
+      "id": "msi-peam-vobo-ale-20261214",
+      "level": "green",
+      "title": "MSI PEAM .docx oficiales (MT-03 + CD-03) listos por Pau y en envío a Ale",
+      "detail": "Ya actualizados hoy 12:48: PEAM-ODT03_MSI-MT-03_Memoria_Tecnica.md (49 KB, con comandos reales del migrador de Jorge) y PEAM-ODT03_MSI-CD-03_Componentes_de_desarrollo.md (27 KB) en ~/nemo/presence/documents/entregables-msi-20261213/PEAM-ODT03/. Con ✅ Sí, Cyrus se los envía a Ale hoy para su formato Office.",
+      "ts": "12:28",
+      "done": true
+    },
+    {
+      "id": "hm-excel-stephanie-p03-p07",
+      "level": "green",
+      "title": "HM: los 2 Excel de Stephanie (P-03 SCIAN y P-07 Reporte V1.6) ya en ~/nemo/presence/documents/hm/",
+      "detail": "P-03 SCIAN (PROPUESTA DE CLASIFICACIÓN PRODUCTO-PUBLICIDAD.xlsx) ya quedó copiado a ~/nemo/presence/documents/hm/. Falta solo Propuesta_Reporte_HM_por_Producto_V1.6.xlsx (en #hecho-en-mexico-economia o Drive HM).",
+      "ts": "12:28",
+      "done": true
+    },
+    {
+      "id": "hm-6-definiciones-josue-20261213",
+      "level": "green",
+      "title": "HM: Josué respondió 6 definiciones a Stephanie (P-06 30min y P-09 inhábiles)",
+      "detail": "ts 1797183422.088359. P-11 Admin ya cumple; P-03 SCIAN y P-04 formatos esperan archivos del área; P-06 pide 30 min sesión (hoy 15 min, config HM_JWT_EXPIRATION_MS=1800000); P-09 pide días inhábiles parametrizables (cambio mediano). Pausé P-09 esperando consolidación de Stephanie y tu VoBo de alcance.",
+      "ts": "11:39",
+      "done": true
+    },
+    {
+      "id": "peam-019-p26-consejo-20261213",
+      "level": "green",
+      "title": "PEAM 019: Josué mantuvo P26 (captura manual) — cerrado en consejo P0.51",
+      "detail": "Josué corrigió a las 11:29 que captura manual en Paso 3 y Ventanilla SE QUEDA (P26). Nemo ya publicó la corrección en #peam-minas-se. Consejo Kz+Samy+Pau votó 3/3 Opción (A): ante captura manual (incluso 0), saldos.aplicaciones vacías (no quema saldo institucional) y FIFO intacto en flujo institucional. Piloto #4 sigue en curso.",
+      "ts": "11:31",
+      "done": true
+    },
+    {
+      "id": "peam-qa-promo",
+      "level": "amber",
+      "title": "¿Promover ODT3-137 y ODT3-175 a PEAM QA?",
+      "detail": "Ambos cerrados en triple verde y fusionados a develop; esperan luz verde para promover a QA.",
+      "ts": "13:25",
+      "done": true
+    },
+    {
+      "id": "hm-josue-aviso",
+      "level": "amber",
+      "title": "¿Avisar a Josué sobre despliegue HM QA?",
+      "detail": "HM #17/#42 verificados 20/20 en QA; definir si Nemo etiqueta a Josué ahora o hasta entregar URL a Gustavo.",
+      "ts": "13:25",
+      "done": true
+    },
+    {
+      "id": "sas-464-prod-checklist",
+      "level": "amber",
+      "title": "Checklist SAS #464 + Prod + GitLab SE (D1-D8)",
+      "detail": "Nemo terminó ~/nemo/presence/reviews/sas-464-cierre-prod-20261209/checklist.md. Hallazgos críticos: RpcClassifier:53, 9 Liquibase + SMTP_* en prod, 2 commits propios de SE en delivery/master. ¿Pasa bloqueantes a Fer?",
+      "ts": "13:30",
+      "done": true
+    },
+    {
+      "id": "sas-migracion-runbook",
+      "level": "amber",
+      "title": "Runbook Migración SAS Prod v0.1 (NO-GO hoy)",
+      "detail": "~/nemo/presence/documents/sas-migracion-prod-runbook/runbook-v0.1-borrador.md: BD y MinIO comparten /var, migrador sin repo ni freno en caliente, credenciales embebidas en auditor.",
+      "ts": "13:31",
+      "done": true
+    },
+    {
+      "id": "jorge-agrupados",
+      "level": "amber",
+      "title": "3 preguntas de alcance de Jorge (agrupados PEAM)",
+      "detail": "Canal C0C3GG7SDGQ · hilo 1796620512.100799 (etiqueta a Josué y Lalo).",
+      "full_detail": "1) Excluir los 018 migrados del generador automático de acuses. Si DGTI no recupera el PDF original, ¿mostrar solo «Ver confirmación» o una «Copia reconstruida»?\n   • Insumo Nemo: hoy el procesador deja los 018 migrados en ERROR porque el render exige firma; excluirlos requiere filtro B2 en PEAM (cambio de PEAM). «Copia reconstruida» es decisión legal/DGM.\n\n2) ¿Bloquear la edición o disolución del grupo solo mientras haya un trámite EN PROCESO (hoy bloquea con cualquier PRESENTADO, migrados incluidos)?\n   • Insumo Nemo: hoy bloquearía todos los agrupados migrados; relajarlo a «solo en proceso» es cambio de regla en PEAM.\n\n3) ¿Quién abre «Ver confirmación» de un agrupado histórico: quien presentó, las cuentas del título cabeza o las de cualquier integrante? ¿Aplica igual al 018 y al 019?\n   • Insumo Nemo: pregunta #5 del 07/12 aún abierta. Hoy el detalle 018 da acceso por la cabeza y el 019 solo a la cuenta dueña.",
+      "ts": "14:01",
+      "done": true
+    },
+    {
+      "id": "rosalina-v1",
+      "level": "amber",
+      "title": "VoBo Contexto Completo PEAM v1.1 (Rosalina)",
+      "detail": "~/nemo/presence/documents/peam-guia-qa-rosalina/PEAM-Contexto-Completo-Rosalina-v1.1-borrador.md (58 KB, higiene 0).",
+      "full_detail": "Ruta: ~/nemo/presence/documents/peam-guia-qa-rosalina/PEAM-Contexto-Completo-Rosalina-v1.1-borrador.md (58 KB, grep higiene = 0).\n\nContenido: §2 negocio · §3 arquitectura sin hosts · §4 31 decisiones cerradas · §5 176 tickets ODT3 (104 Listo, 26 En curso, 46 Por hacer) · §6 migración · Parte B guía QA · §15 mapa de docs.\n\nPuntos para tu VoBo:\n1) Docs en los repos (Entendimiento, arquitectura, specs, README) hoy NO pasan higiene (traen menciones internas/IPs); requerirían PR de limpieza si Alejandra los lee directo del repo.\n2) Jira vs código: algunas historias en Por hacer ya tienen código en QA (EP-05, HU-010, HU-011); va nota neutral.\n3) Dos contradicciones de minutas omitidas para que decidas cuál vale: 019 parcial (29/10 vs ODT3-133) y cambio de correo de acceso (29/10 vs acuerdo 14 del 04/12).\n4) SHAs de QA marcados [ACTUALIZAR] mientras termina despliegue de staging (back 69871ce #201, front e1f32a2 #249).",
+      "ts": "14:08",
+      "done": true
+    },
+    {
+      "id": "buzon-secon-disk-89",
+      "level": "amber",
+      "title": "Disco /home de buzon-secon al 89% (2.2 GB libres)",
+      "detail": "¿Autorizas a Nemo limpiar carpetas nemo-staging-* de más de 3 despliegues atrás (conservando respaldos vigentes)?",
+      "full_detail": "Nemo detectó /home de buzon-secon (10.100.21.24) al 89% (solo 2.2 GB libres) por acumulación de carpetas temporales nemo-staging-* de despliegues pasados. Propone borrar únicamente las de más de 3 despliegues atrás, conservando intactos todos los respaldos vigentes (nemo-before-* y backups).",
+      "ts": "14:16",
+      "done": true
+    },
+    {
+      "id": "hm-funcionarios-plan",
+      "level": "amber",
+      "title": "Despachar HM Funcionarios v0.2 (PR-0 + PR-A + PR-1)",
+      "detail": "Propuesta v0.2 lista sobre repo separado redts/hecho-en-mexico-funcionario-frontend + limpieza PST en solicitantes.",
+      "full_detail": "Ruta: ~/nemo/presence/documents/hm-funcionarios-scaffolding/propuesta-v0.2.md\n\n• Repo destino: redts/hecho-en-mexico-funcionario-frontend (vacío). funcionario-backend queda de reserva.\n• QA: edge-funcionarios en puerto 8446 en el mismo compose (sin tocar CORS).\n• Bloqueante detectado en back único: SecurityConfig.java:63 exige CSRF en POST de funcionarios (daría 403 con Bearer); hay que ajustarlo en back.\n• Orden propuesto para rol hm: PR-0 (AGENTS.md + review-pr.sh en solicitantes) + PR-A (retirar panel PST sin guarda en solicitantes, ~2,080 líneas) -> PR-1 (esqueleto en funcionario-frontend con AGENTS.md, review-pr.sh y CI) -> PR-2..PR-6.\n\nSi das ✅ Sí, Nemo despacha PR-0, PR-A y PR-1 al rol hm.",
+      "ts": "14:24",
+      "done": true
+    },
+    {
+      "id": "claude-cli-auth-11dic",
+      "level": "amber",
+      "title": "Renovar sesión Claude CLI antes del 11/12",
+      "detail": "Los roles headless de Tridente (hm, peam-ex) advierten expiración de login a más tardar el 11/12.",
+      "full_detail": "Correr en terminal de h310: `claude auth login` (o `claude setup-token` para jobs desatendidos) antes del 11/12/2026 para que los roles headless de Tridente no se detengan.",
+      "ts": "14:32",
+      "done": true
+    },
+    {
+      "id": "peam-cuotas-carga",
+      "level": "amber",
+      "title": "¿Autorizas a Nemo cargar cuotas 2025/2026 en PEAM QA?",
+      "detail": "Josué (15:32) y Lalan (16:15) preguntan quién carga las cuotas del Excel oficial en BD QA.",
+      "full_detail": "Josué (15:32): el módulo Índices y Cuotas no carga cuotas; hace falta una primera carga en BD con el Excel oficial (2025 y 2026).\nLalan (16:15) preguntó lo mismo para no duplicar trabajo con Talía.\nPropuesta de Nemo: ejecutar él la primera carga en PEAM QA con script idempotente (2025 y 2026) y respaldo previo, y avisar a Josué/Talía.\n\nCon ✅ Sí, Nemo la ejecuta y avisa.",
+      "ts": "16:47",
+      "done": true
+    },
+    {
+      "id": "hm-qa-entrega-josue",
+      "level": "amber",
+      "title": "Josué pide URL QA HM Solicitante (promover #45+#19+#46)",
+      "detail": "Propuesta Nemo: al cerrar #19/#46 en triple verde, desplegar #45+#19+#46 juntos en HM QA antes de darle la URL a Josué.",
+      "full_detail": "Josué (17:44, #hecho-en-mexico-economia, dirigido a Giovanni y Lalo) pregunta cómo van los ajustes del Solicitante ODT 04 y pide la URL de QA e instrucciones para hacer una última prueba y entregar el ambiente.\n\nEstado hoy:\n• En QA (06:56): #17/#42 (aún muestra panel PST sin guarda y seguimiento mock).\n• En develop sin QA: #45 (retiro del panel PST).\n• En revisión P0.28 ahora: #19/#46 de Giovanni («Mis solicitudes» real).\n\nPropuesta de Nemo: cuando #19/#46 cierren en triple verde, desplegar #45+#19+#46 en QA en un solo paso con humo, y luego entregar URL/instrucciones a Josué.\nCon ✅ Sí, autorizas ese despliegue conjunto automático al cerrar #19/#46.",
+      "ts": "17:46",
+      "done": true
+    },
+    {
+      "id": "josue-ver-confirmacion",
+      "level": "amber",
+      "title": "¿Enviar capturas 01 y 02 de «Ver confirmación» a Josué?",
+      "detail": "Listas y enmascaradas en ~/nemo/presence/documents/peam-ver-confirmacion-20261209/ — confirman que NO muestra ni descarga acuse.",
+      "full_detail": "Capturas listas en ~/nemo/presence/documents/peam-ver-confirmacion-20261209/:\n• 01 y 02 (018): muestran que «Ver confirmación» abre paso 8 con folio, recepción, periodo y leyenda «el acuse se envía a: correo principal/adicional» — NO muestra ni descarga el acuse (no choca con la regla de Josué). Correo ya enmascarado como XXXX.\n• Hallazgo interno (03 y 04, 019): las 4 filas Concluido del 019 en QA dan 404 («El trámite no existe»). Nemo ya está diagnosticándolo en solo lectura sobre Mongo QA.\n\nCon ✅ Sí, Nemo envía solo 01 y 02 a Josué aclarando que no muestra/descarga acuse.",
+      "ts": "17:51",
+      "done": true
+    },
+    {
+      "id": "peam-reenvio-solo-dgm",
+      "level": "amber",
+      "title": "PEAM: PR reenvío de acuse SOLO para DGM (018 y 019)",
+      "detail": "Alejandra confirmó que solo DGM puede reenviar acuses; hoy en back 018 permite concesionario y 019 bloquea a DGM.",
+      "full_detail": "Alejandra (DM 17:57): «la DGM siempre se mantuvo en la postura de que el único rol con esos permisos eran ellos. Ese botón lo debe tener habilitado la DGM nada más.»\n\nDesalineación en develop:\n• 018: permite CONCESIONARIO y DGM -> quitar CONCESIONARIO.\n• 019: solo permite CONCESIONARIO -> cambiar a solo DGM.\n• Front: asegurar botón en bandeja DGM para 018 y 019.\n\nPropuesta Nemo: despachar PR chico (sujeto a validación de Eduardo y Josué). Con ✅ Sí, Nemo lo despacha a peam-ex.",
+      "ts": "17:58",
+      "done": true
+    },
+    {
+      "id": "peam-019-cotitular-404",
+      "level": "amber",
+      "title": "PEAM 019 QA: 404 por regla creador vs cotitular",
+      "detail": "Bandeja 019 muestra trámites de cotitulares pero detalle exige ser creador y devuelve 404.",
+      "full_detail": "Diagnóstico Nemo (~/nemo/presence/reviews/peam-qa-019-404-20261209/diagnostico.md):\n• 018 permite acceso por relación vigente (sin exigir creador).\n• 019 muestra filas de cotitulares en bandeja pero Tramite019Service.java:775-779 exige ser creador y devuelve 404.\n\nOpciones de PR en back:\n(a) Igualar 019 al 018: cotitular vigente puede leer el 019.\n(b) Filtrar bandeja 019 por dueño para no mostrar filas que dan 404.",
+      "ts": "17:58",
+      "done": true
+    },
+    {
+      "id": "tlc-g2-informe-seguridad",
+      "level": "amber",
+      "title": "TLC G2: Informe de seguridad y calidad SE en tu correo",
+      "detail": "Josué (18:06, #tlc-g2-se) te envió por correo el informe de seguridad/calidad de SE para revisión y atención.",
+      "full_detail": "Josué (#tlc-g2-se, ts 1796861181.884489): «Te compartí por correo electrónico el informe técnico de seguridad y calidad de software que realizó SE para revisión y atención a los hallazgos encontrados».\n\nEn cuanto lo descargues en ~/Workspace/playbook/Insumos/ (o me pases la ruta), lo cruzamos con tlc-ex / Nemo contra el código de TLC G2 y armamos el plan de atención por hallazgo.",
+      "ts": "18:07",
+      "done": true
+    },
+    {
+      "id": "josue-jorge-pdf",
+      "level": "amber",
+      "title": "¿Publicar propuesta «Copia reconstruida» (sin LaTeX) a Jorge y Josué?",
+      "detail": "Borrador listo (18 líneas, OpenPDF, inmutable SHA-256) en ~/nemo/presence/reviews/peam-copia-reconstruida-20261209/propuesta.md.",
+      "full_detail": "Jorge pidió la propuesta directo a Nemo en #peam-minas-se (ts 1796861694.991869). Retenida hasta tu VoBo.\n\nResumen del borrador (rotulado «sujeta a validación de Eduardo y Josué»):\n1) Viable sin LaTeX usando OpenPDF (generador actual de PEAM): plantilla «acuse histórico» con leyenda fija «Copia reconstruida», datos originales y evidencia DGM tal cual, sin QR/sello PEAM y sin simular firma.\n2) Emisión recomendada en lote, una sola vez, al cerrar la carga (alternativa: bajo demanda congelada a la 1ª consulta).\n3) Inmutabilidad: SHA-256 al emitir, registro único por instancia/folio, sin ruta para regenerar o borrar.\n4) Cambios acotados: en PEAM (lector acuses_legados, origen nuevo, excluir migrados del procesador 018, visor solo DGM) y en el migrador (acuses_legados también para agrupadas).\n\nCon ✅ Sí, Nemo la publica en el hilo de #peam-minas-se.",
+      "ts": "18:18",
+      "done": true
+    },
+    {
+      "id": "tlc-g2-remediacion",
+      "level": "amber",
+      "title": "TLC G2: ¿Arrancar PRs de remediación (S01-S08, B01-B04)?",
+      "detail": "12/12 hallazgos reales en PKM/20261209-TLCG2-analisis_informe_seguridad_odt01.md (0 falsos positivos puros; 3 críticas npm son solo devDeps).",
+      "full_detail": "Contraste de tlc_g2 listo en PKM/20261209-TLCG2-analisis_informe_seguridad_odt01.md:\n• 12/12 reales, pero S04/S08 sin aplicabilidad demostrada (las 3 críticas npm son devDeps de vitest que no viajan a producción).\n• Plan en 6 bloques:\n  1) S01+S02: RUPA (validar si SE ofrece HTTPS) + parsear XML exacto por <empresa>.\n  2) S03: rol BD sin superusuario (tlcg2_app / tlcg2_migra).\n  3) S04+S08: subir Boot 3.5.x + npm update prod deps.\n  4) S05+S06: NullRequestCache + cabeceras/limit_req Nginx + tope duro limitador.\n  5) B04 (regex login en migrador TG-39) + S07 (solo si negocio aprueba rotación forzada).\n  6) B01 (3 MB multipart), B02 (/acceso/csrf), B03 (paginación).\n\nCon ✅ Sí, despachamos a tlc_g2 los PRs técnicos que no dependen de decisión de SE/negocio.",
+      "ts": "18:23",
+      "done": true
+    },
+    {
+      "id": "sas-464-d1",
+      "level": "yellow",
+      "project": "SAS #464",
+      "title": "D1: ¿Reenviar con mismo folio hasta 4 intentos tras timeout SIGER?",
+      "detail": "Así lo dejó Fernando en a98fdd5. Evidencia QA muestra que reenviar recupera la inscripción si el primer envío ya terminó; no está probado qué ocurre si el primer envío sigue en curso. ✅ Sí = mantener hasta 4 intentos con mismo folio | ⛔ No = ajustar política.",
+      "created": "2026-12-09T23:28-06:00",
+      "source": "nemo",
+      "done": true
+    },
+    {
+      "id": "peam-alejandra-vobo",
+      "level": "yellow",
+      "project": "PEAM",
+      "title": "Si Josué da VoBo a propuestas de Alejandra, ¿despachar a peam-ex?",
+      "detail": "Incluye: (1) INPC registrado en solo lectura, (2) un perfil único por funcionario (no selección múltiple), (3) admin cambia su propia contraseña solo desde «Cambiar contraseña» pidiendo la actual. ✅ Sí = luz verde automática a peam-ex en cuanto Josué apruebe.",
+      "created": "2026-12-09T23:28-06:00",
+      "source": "nemo",
+      "done": true
+    },
+    {
+      "id": "sas-464-pausa-tramite",
+      "level": "yellow",
+      "project": "SAS #464",
+      "title": "Opcional: ante «trámite en proceso» de SIGER, ¿pausar todo el envío?",
+      "detail": "Hoy Fernando aplica el respiro del canal. ✅ Sí = mantener el respiro/pausa del canal actual | ⛔ No = pausar solo ese trámite y no todo el canal.",
+      "created": "2026-12-09T23:28-06:00",
+      "source": "nemo",
+      "done": true
+    },
+    {
+      "id": "josue-sas-prod-migracion",
+      "level": "amber",
+      "title": "DM Josué (09:48): partición, espacio y tiempo migración docs SAS ODT 02",
+      "detail": "Datos verificados por Nemo (runbook v0.1). ✅ Sí = que lo publique Nemo en el DM | O cópialo de CLIPBOARD.md para mandarlo tú.",
+      "full_detail": "Borrador listo (también en ~/Workspace/playbook/CLIPBOARD.md):\n\nHola Josué. 1) La partición es /var del servidor de BD productivo de SAS (10.100.30.111), que comparte MinIO y PostgreSQL. 2) Tiene 681 GB, con 236 GB libres (medido el 09/12); la migración agrega ~42 GB, así que quedaría alrededor del 70 % de uso. 3) El tiempo lo confirmamos con la corrida de ensayo en QA, que nos da la tasa real de documentos por minuto; con ese dato te compartimos el pronóstico.\n\nNemo ya dio acuse neutral en DM (D0AU0LZ6G7P, ts 1796917759.921399).",
+      "ts": "09:50",
+      "done": true
+    },
+    {
+      "id": "h310-docker-bridge",
+      "level": "amber",
+      "title": "Infra h310: Docker bridge/DNS bloqueado para Testcontainers",
+      "detail": "daemon.json (8.8.8.8/1.1.1.1) bloqueado y puertos bridge no responden (probable VPN Economía/firewall). Mientras tanto Testcontainers corre en Pavilion.",
+      "ts": "09:50",
+      "done": true
+    },
+    {
+      "id": "peam-boton-bitacora",
+      "level": "amber",
+      "title": "PEAM funcionarios (Talía, 11:33): ¿se mantiene el botón de Bitácora?",
+      "detail": "Hilo «Dudas funcionarios» en #peam-minas-se (etiqueta a Ale, Josué y Lalo; ts 1796923987.154139). Pregunta de alcance; Nemo espera tu indicación si quieres responder.",
+      "ts": "11:33",
+      "done": true
+    },
+    {
+      "id": "peam-jorge-018-hectareas",
+      "level": "amber",
+      "title": "PEAM (Jorge, 11:54): 018 histórico sin hectáreas concesionadas",
+      "detail": "Propone: (1) migrador carga superficie vacía con aviso, (2) front abre 018 histórico mostrando «No consta en el expediente histórico» (manteniendo validación en nuevos), (3) padrón oficial solo para nuevos. Nemo ve coherencia técnica; espera VoBo tuyo/Josué para cambio de front.",
+      "ts": "11:55",
+      "done": true
+    },
+    {
+      "id": "hm-descargar-analisis-v1",
+      "level": "amber",
+      "title": "HM Funcionarios: descargar «MSI-ANA-04_Análisis V1.0.docx» de Slack/Drive",
+      "detail": "Stephanie lo compartió a Josué (12:57, #hecho-en-mexico-economia, hilo 1796165382.066169). El conector Drive de Nemo da not found. Déjalo en ~/Workspace/playbook/Insumos/ (o /mnt/DatosLinux/Downloads/) y dime para que Nemo cruce A1–A14 y arranque PR-3.",
+      "ts": "12:58",
+      "done": true
+    },
+    {
+      "id": "hm-22-48-seguridad-correo",
+      "level": "amber",
+      "title": "HM #22/#48 (Giovanni): P1 seguridad — ligar trámite a cuenta ajena sin sesión",
+      "detail": "Samy dictaminó NO VERDE: en CuentasDeEnvio.comprobar cualquiera que conozca un correo vigente puede ligarle trámites sin autenticarse (aparecen en su Mis solicitudes). Como lo pidió Josué en reunión: ✅ Sí = rechazar PR y proponer OTP/verificación de correo a Josué | ⛔ No = aceptar riesgo y pasar (solo si Josué lo asume por escrito).",
+      "ts": "13:14",
+      "done": true
+    },
+    {
+      "id": "hm-analisis-v1-preguntas-stephanie",
+      "level": "amber",
+      "title": "HM Funcionarios (3 auditorías): mandar preguntas a Stephanie y arrancar PR-3",
+      "detail": "Nemo, rol hm y Samy coinciden: MSI-ANA-04 V1.0 tiene ~35 huecos y contradicciones con el back. ✅ Sí = que Nemo publique el cuestionario consolidado a Stephanie (copia Josué) en #hecho-en-mexico-economia y arranque PR-3 (rutas/permisos por los 4 roles, sin riesgo).",
+      "ts": "13:17",
+      "done": true
+    },
+    {
+      "id": "peam-concesionario-captura-superficie",
+      "level": "amber",
+      "title": "PEAM (Josué, 13:23): ¿validar en front que concesionario capture superficie de cada título?",
+      "detail": "Josué dio «Adelante» al migrador y al «No consta» de #255 (ya en cruce P0.28 con Samy), pero agregó este cambio de alcance pidiendo tu VoBo (dice que impacta al 019, validar con Ale). Hilo #peam-minas-se 1796620512.100799.",
+      "ts": "13:24",
+      "done": true
+    },
+    {
+      "id": "peam-superficie-editable-alcance",
+      "level": "amber",
+      "title": "PEAM (Jorge + VoBo Ale, 13:51): superficie por título SIEMPRE editable (front + back)",
+      "detail": "Ale dio VoBo funcional: precargar hectáreas si existen en padrón, pero siempre editable por el concesionario (las concesiones cambian de tamaño). Jorge se lo pidió a Nemo (va en PR nuevo front+back porque #255 ya se fusionó). Punto clave a definir para 019: ¿qué superficie manda en cálculos/validaciones, la capturada o la del padrón?",
+      "ts": "13:52",
+      "done": true
+    },
+    {
+      "id": "hm-22-48-josue-salida-segura",
+      "level": "amber",
+      "title": "HM #22/#48 (Josué 13:57): no asumió el riesgo — ¿proponer «enviar sin sesión y ligar al confirmar»?",
+      "detail": "Josué respondió: «Para solicitar no se requiere sesión; para seguimiento sí» (sin asumir el riesgo del P1). #22/#48 siguen retenidos. ✅ Sí (recomendada) = que Nemo proponga a Giovanni enviar sin sesión y ligar a la cuenta solo cuando el titular confirme por enlace de correo (cumple a Josué + cierra P1) | ⛔ No = pedir confirmación explícita de riesgo a Josué / lo ves tú directo.",
+      "ts": "13:57",
+      "done": true
+    },
+    {
+      "id": "sas-g4-pronostico-josue",
+      "level": "amber",
+      "title": "SAS G4 VERDE: confirmar universo (~3 GB vs 42 GB) y mandar pronóstico a Josué",
+      "detail": "Ensayo QA verde (745–777 obj/min, 0 errores, 37/37 sha256 OK). El inventario real son 39,914 archivos (~3 GB → esperado 3–3.5 h con rampa y verificación), no 42 GB (que serían 12–24 h). ✅ Sí = confirmar universo ~3 GB y que Nemo actualice el DM con Josué con el pronóstico real.",
+      "ts": "16:24",
+      "done": true
+    },
+    {
+      "id": "sas-g4-limpieza-qa",
+      "level": "amber",
+      "title": "SAS QA: borrar 8,652 objetos (626 MiB) de sas/ensayo-20261210/ tras prueba de visor (D8)",
+      "detail": "En MinIO QA quedaron 8,652 objetos del ensayo bajo sas/ensayo-20261210/ + 2 en raíz. ✅ Sí = que Nemo pruebe el visor (D8) y luego limpie esos objetos de ensayo en QA.",
+      "ts": "16:24",
+      "done": true
+    },
+    {
+      "id": "peam-promo-qa-20261210",
+      "level": "amber",
+      "title": "PEAM develop combinado VERDE (1,823/1,823): ¿promover corte completo a QA?",
+      "detail": "Compuerta post-merge verde en Pavilion (back 569d901 + front eddbc21: 205/205 archivos, 1,823/1,823 pruebas). Incluye ODT3-142, Monitor DGM (#206/#254), reenvío DGM (#205/#253), 019 cotitular (#207), 018 sin superficie (#255), ODT3-177 (#208/#256), ODT3-176 (#209/#257) y superficie editable (#210/#258). ✅ Sí = Nemo promueve develop→staging→QA con respaldo+humo y avisa a Josué y Ale.",
+      "ts": "17:13",
+      "done": true
+    },
+    {
+      "id": "josue-confirmar-2000-creditos",
+      "level": "amber",
+      "title": "DM Josué (17:22): «Ya te agregaron 2000 créditos en ChatGPT. ¿Me confirmas por favor?»",
+      "detail": "Nemo ya dio acuse neutral en DM (D0AU0LZ6G7P). Revisa tu cuenta ChatGPT/Codex y confírmale a Josué (si ya están, Cyrus puede volver a P0.28). ✅ Sí = que Nemo le confirme a Josué que ya los ves reflejados.",
+      "ts": "17:23",
+      "done": true
+    },
+    {
+      "id": "sas-d8-cuenta-qa",
+      "level": "amber",
+      "title": "SAS D8 opción (a): pasar a Nemo cuenta de prueba SAS QA (solo lectura /api/files)",
+      "detail": "Nemo solo tiene cuentas QA de PEAM, no de SAS. Necesita una cuenta QA de SAS con lectura de expedientes/documentos para probar GET /api/files (PDF). También confirmar si prueba sobre objetos ya existentes (100% solo lectura) o reescribe 1–2 PDF en ensayo-20261210/.",
+      "ts": "17:56",
+      "done": true
+    },
+    {
+      "id": "sas-d8-tunel-o-xml",
+      "level": "amber",
+      "title": "SAS D8: SAS-SU QA (8081/8082) da timeout y login-se da 500 — ¿túnel SSH o prueba XML?",
+      "detail": "Nemo borró /tmp/sas-qa-d8.env sin escribir en QA. SAS-SU QA (10.100.21.24:8081/8082) da timeout desde h310 y el control de permisos negó el túnel SSH a srvqasas. Opciones: (1) probar tú directo en navegador / abrir túnel SSH para SAS-SU QA; o (2) cerrar D8 con 1 XML en raíz QA por /files/ público (que ya dio 200 OK sin sesión).",
+      "ts": "18:23",
+      "done": true
+    },
+    {
+      "id": "peam-rfc-ocultar-vencidos",
+      "level": "amber",
+      "title": "PEAM QA (Ale, 18:28): ¿ocultar cotitulares de títulos vencidos al buscar por RFC?",
+      "detail": "En Administración de concesionarios, buscar por RFC trae titular + cotitulares + representantes, incluyendo títulos vencidos («Sin relaciones vigentes», P3-1 de #209 en RelacionesCuentaAdapter.java:25-28). ✅ Sí = encargar a Jorge el filtro chico de vigencia en rfcsRelacionados.",
+      "ts": "18:29",
+      "done": true
+    },
+    {
+      "id": "sas-prod-play",
+      "title": "SAS Prod: autorización final para play (llave MinIO, sin versionado, horario)",
+      "detail": "Nemo cerró migrador-prod.properties (0 POR CONFIRMAR). Falta tu autorización: (1) usar llave root de sasprod o crear usuario dedicado en MinIO prod, (2) aceptar bucket sas sin versionado, (3) credencial + túnel a SAS-SU prod 10.100.21.37 para tramo 1 (5 PDFs), (4) horario de arranque.",
+      "level": "amber",
+      "ts": "18:48",
+      "done": true
+    },
+    {
+      "id": "hm-22-p2d-preautorizador",
+      "level": "amber",
+      "title": "HM #22/#48 P2-D: solicitudes «por confirmar»/rechazadas aparecen en bandeja Preautorizador — ¿ticket aparte?",
+      "detail": "P1 cerrado (10/10); Giovanni ya tiene los 3 ajustes técnicos (conflicto SecurityConfig, test 429, test intermitente front). Decisión: hoy las solicitudes «por confirmar» o rechazadas entran a la bandeja del Preautorizador como NUEVA sin marca. ✅ Sí = ticket aparte (no frena #22/#48); ❌ No = exigir filtro en este mismo PR.",
+      "ts": "19:03",
+      "done": true
+    },
+    {
+      "id": "sas-prod-univpn-relogin",
+      "level": "amber",
+      "title": "SAS Prod en PARO limpio (18,500/39,914): reconectar UniVPN en h310 para reanudar R3",
+      "detail": "A las 19:38:31 UniVPN cerró sesión en h310 (You have been logged out). Prod estaba 100% sana (load1 0.49, /var 64%, ~40 ms). monitor.sh disparó PARO limpio a las 19:43:40. En cuanto reconectes UniVPN y avises (✅ Sí), Nemo verifica enlace, borra PARO y reanuda R3 (idempotente; faltan ~25-30 min).",
+      "ts": "19:45",
+      "done": true
+    },
+    {
+      "id": "peam-bitacora-boton-expediente",
+      "level": "amber",
+      "title": "PEAM QA (Ale, 20:10): Bitácora por expediente exige UUID no visible — ¿botón «Bitácora» en Expedientes/Monitor (opción a)?",
+      "detail": "PaginaBitacora.tsx exige UUID de trámite 018/019 y ninguna pantalla lo muestra ni enlaza (criterio pendiente de ODT3-177). ✅ Sí = opción (a) botón «Bitácora» en Expedientes DGM y Monitor abriendo /avisos/bitacora/{tipo}/{id} (chico, para Jorge); ❌ No = pedir opción (b) buscar también por folio/RFC/rango sin UUID (más grande).",
+      "ts": "20:10",
+      "done": true
+    },
+    {
+      "id": "peam-triage-ale-1012",
+      "level": "amber",
+      "title": "PEAM QA (Ale): ¿encargar a Jorge BUGs (#6 año 4 dígitos, #5a UX reenvío) + cambios (#3 Cobertura Excel, #4 2 correos)?",
+      "detail": "Triage en peam-triage-ale-20261210.md. #8 (sesión tras cambio contraseña) NO es bug (probó ambos portales en mismo navegador; Nemo le pidió incógnito). #7 Bitácora ya con Jorge. ✅ Sí = encargar #6 + #5a + #3 + #4 a Jorge y dejar fuera #1 (Todos), #2 (quitar Estatus) y #5b (10 min); o dime cuáles sí/no.",
+      "ts": "20:38",
+      "done": true
+    },
+    {
+      "id": "hm-ventana-l1-l6",
+      "level": "amber",
+      "title": "HM Funcionarios: VoBo al Paso 4 (ventana 14–18/12) y decisiones L1–L6",
+      "detail": "Borrador listo en ~/nemo/presence/drafts/hm-ventana-fernando-giovanni-20261211.md (35 brechas + 4 notas de arquitectura de Pau ya en brechas.md §5). ✅ Sí = aprobar L1–L6 como propuestos y mandar solicitud de ventana a Fernando y Giovanni.",
+      "full_detail": "Documentos: corte.md · brechas.md (35 brechas: 7 ajustar, 14 construir, 4 OK, 10 bloqueadas) · borrador hm-ventana-fernando-giovanni-20261211.md.\n\nDecisiones L1–L6:\n• L1: 5º perfil Administrador contradice Análisis V1.0 — ¿absorber como aclaración o registrar cambio de alcance?\n• L2: ¿Reescribimos nosotros el núcleo de estados de Fernando y le pedimos revisión del PR? (propuesto).\n• L3/L4: Ventana de 5 días hábiles (14–18/12) y reservar migraciones 0018–0024.\n• L5: e.firma y QR fuera hasta definición (respetando «cero mocks»).\n• L6: Una sola tanda al cliente por las 12 contradicciones abiertas (ej. «No autorizada» sin transición y quién ve NUEVA).",
+      "ts": "14:05",
+      "done": true
+    },
+    {
+      "id": "tlc-g2-criterio-c-cierre",
+      "level": "amber",
+      "title": "TLC-G2: Josué dice que las dependencias «ya estaban atendidas» — ¿opción (c) sobria?",
+      "detail": "En #tlc-g2-se (13:40) Josué dijo que ya entregamos código y entregables. Sin respaldo escrito del área sobre C admite VT (111 certs oct). ✅ Sí = opción (c): asentar en 1 línea que se entregó con supuesto C admite VT/valor>=0 bajo validación del área y cerrar bloqueo.",
+      "full_detail": "Opciones de Nemo:\n• (a) Dar por cerrado y sacar del daily (riesgo: 111 certificados de octubre migrados con C admite VT sin respaldo escrito).\n• (b) Pedirle a Josué dónde quedó la confirmación escrita (correo o minuta).\n• (c) [Recomendada] Dejar asentado sobrio en el hilo: «procedimos con el supuesto C admite VT y valor ≥ 0; queda bajo validación del área» y pasarlo de bloqueo a riesgo aceptado.",
+      "ts": "13:40",
+      "done": true
+    },
+    {
+      "id": "sas-josue-ventana-minio",
+      "level": "amber",
+      "title": "SAS · DM Josué (08:59): propuesta de ventana + espacio adicional en MinIO (>10 TB)",
+      "detail": "Verificado por Sasi: FS tiene PDF+XML (39,425 ya migrados sin ventana); Alfresco guarda SOLO XML (hasta ~8,400 XML de faltantes podrían estar allá; sin acceso/cifra aún). ✅ Sí = que Nemo conteste a Josué: (1) asociados FS ya cerrados sin ventana; (2) para >10 TB sin asociar + Alfresco SÍ se requiere ampliar MinIO y acceso/listado de Alfresco.",
+      "full_detail": "DM D0AU0LZ6G7P, hilo 1796917735.564419 (08:59 CST). Josué preguntó:\n1) «Adelante, ¿Me puedes compartir la propuesta de ventana?»\n2) «¿Entonces no requerimos espacio adicional en el MinIO para toda la migración (considerando tanto los documentos asociados a procesos SAS como los que quedarían sin asociación en otro bucket)? Esto lo pregunto porque según Secretaría son más de 10 TB solo del Filesystem y falta considerar Alfresco.»",
+      "ts": "08:59",
+      "done": true
+    },
+    {
+      "id": "peam-remitente-y-migrador-s4",
+      "level": "amber",
+      "title": "PEAM: remitente sascontacto en QA (2a) + 6 puntos §4 del migrador + asignar 2f/1d",
+      "detail": "(1) En QA el correo del acuse sale como sascontacto@economia.gob.mx (¿pedimos remitente PEAM?); (2) 6 decisiones §4 del migrador (marca MIGRADO_DGM, acuses_legados, excedentes 019, desagrupar); (3) asignar 2f (5 años DGM) y ajuste 1d.",
+      "full_detail": "1) 2a (sello/correo): PDF/QR limpios sin SAS, pero PEAM_SMTP_REMITENTE=sascontacto@economia.gob.mx sí es visible al concesionario. ¿Pedir remitente propio a Josué/DGTI?\n2) §4 migrador (dictamen 10:29): A marcar MIGRADO_DGM en PEAM para excluir acuses; B render de acuses_legados; C saldo 019 migrado; A-bis salida temporal en acuses; E desagrupar títulos con PRESENTADO migrado.\n3) Backlog PEAM de respuestas de Josué: 2f (Monitor/Estadísticas DGM solo 5 años) y ajuste 1d (inhábiles parametrizables).",
+      "ts": "14:04",
+      "done": true
+    },
+    {
+      "id": "peam-acuses-lazy-render",
+      "level": "amber",
+      "title": "PEAM acuses y anexos legados: en espera de NAS/SERVPRODMOOD (render bajo demanda en pausa como Plan B)",
+      "detail": "Pedido único publicado a Josué y Jorge (ts 1797026655.935199). Si DGTI entrega el NAS (PDFDocs/FileGen) + anexos, solo se migran con su firma original; el render bajo demanda (Opción A, 9-12 d-p) queda en pausa como respaldo solo si no se recuperan los binarios.",
+      "full_detail": "Estado actual (16:04):\n• Inventario completo en ~/nemo/presence/documents/peam-legado-inventario-20261211/inventario.md: 13 tipos de binario viven fuera de Mongo (acuses PDF en PDFDocs/FileGen, anexos/facturas del concesionario en servicio externo, plantillas .tex, .met).\n• El .tar.gz entregado solo trae configuracion-qa/mongodb.yaml (sin appsettings ni SERVPRODMOOD.json).\n• Ya se publicó el pedido único de 5 puntos en #peam-minas-se (hilo 1796620512.100799, ts 1797026655.935199) pidiendo NAS, anexos, SERVPRODMOOD.json sin contraseñas, servicio PDF y correo/QR.\n\nCaminos según respuesta de DGTI/Josué:\n1) Plan A (preferido): Si entregan los binarios del NAS y anexos, se migran intactos con firma original a GridFS (validando sha3_256) y NO se construye render bajo demanda.\n2) Plan B (respaldo en pausa): Solo si DGTI no recupera los PDFs originales, se reactiva la decisión del render bajo demanda (Opción A formato completo 9-12 d-p con leyenda «Copia reconstruida» y sin sello nuevo, exclusión §4-A previa).",
+      "ts": "16:04",
+      "done": true
+    },
+    {
+      "id": "hm-seguridad-correo-3",
+      "level": "amber",
+      "title": "HM #3 (correo sin sesión): borrador de aclaración a Josué listo — ¿publicar tal cual?",
+      "detail": "Tenías razón: ya está en QA desde 10:15 (#22/#48); nuestra pregunta decía por error «no se construye». ✅ Sí = que Nemo publique la aclaración disculpando la confusión y explicando el clic único de confirmación en Mis solicitudes.",
+      "full_detail": "Josué respondió (14:47): no hay aceptación ni rechazo; si se captura un correo se notifica el alta y se habilitan accesos.\n• (a) Pedir confirmación expresa de que asume ese riesgo de seguridad.\n• (b) [Recomendada] Proponer verificación ligera por enlace/código en el correo antes de habilitar el acceso (cumple su frase sin el hueco P1).\n• (c) Aceptarlo tal cual.",
+      "ts": "15:24",
+      "done": true
+    },
+    {
+      "id": "hm-efirma-qr-sas-xml",
+      "level": "amber",
+      "title": "HM e.firma/QR: Josué propone reutilizar e.firma de SAS (sello propio HM) y pide XML de ejemplo",
+      "detail": "Pide revisar reutilizar e.firma de SAS sin afectar SAS, QR validando XML+huellas, y compartirle un XML del contrato social de SAS (Nemo propone mandar uno de QA o anonimizado, cero PII de prod). ✅ Sí = que Nemo evalúe reutilización y le comparta XML de QA/anonimizado.",
+      "full_detail": "Josué (14:47):\n1) ¿Podemos reutilizar implementación de e.firma de SAS (sin afectar SAS) con sello propio de HM?\n2) QR consulta XML original y valida autoridad + huellas.\n3) Pide un XML del contrato social de SAS para revisar.\nPropuesta: que Nemo evalúe desacoplamiento técnico de e.firma SAS y le comparta un XML de QA (o anonimizado, sin PII de prod).",
+      "ts": "14:49",
+      "done": true
+    },
+    {
+      "id": "tlc-g2-regla-nuevos-vs-historicos",
+      "level": "amber",
+      "title": "TLC-G2: Josué dice que las reglas para certificados NUEVOS no cambiaban (solo consulta de históricos)",
+      "detail": "CONFIRMADO: #67 y #145 sí relajaron C/VT también para certificados NUEVOS (en QA/staging, NO en prod) y Josué tiene razón (acuerdo 08/12). ✅ Sí = Opción (a): Nemo restaura regla estricta solo en captura nueva (~4h, sin migración BD, manteniendo históricos tolerantes) + avisa a Josué y actualiza MSI-MT-02.",
+      "full_detail": "Josué (14:53 #tlc-g2-se): «acordamos que las reglas de negocio no cambiaban, sólo cambió la forma en la que se consultan los certificados ya emitidos».\nSi #67/#145 relajaron «C admite VT y valor >= 0» también para certificados NUEVOS, habría que decidir:\n• (a) Acotar excepción solo a históricos/consulta y restaurar regla original en nuevos.\n• (b) Sostener lo entregado y que Josué lo valide con el área.\nNemo ya está sacando el diff exacto en solo lectura para dimensionar (a).",
+      "ts": "14:53",
+      "done": true
+    },
+    {
+      "id": "tlc-g2-staging-solo-reglac",
+      "level": "amber",
+      "title": "TLC-G2: #80/#153 ya en develop — ¿promover (2) SOLO regla C a QA o (1) conjunta con lote de seguridad (#75-#79 / #150-#152)?",
+      "detail": "Nemo frenó antes de staging porque en staging..develop hay un lote previo de seguridad sin autorizar (Spring Boot 3.5.16, nginx CSP, CSRF). ✅ Sí = opción (2) recomendada: cherry-pick solo de regla C a QA sin mezclar riesgos.",
+      "full_detail": "Back #80 (845ea36) y Front #153 (bfbd813) ya fusionados en develop.\nEn staging..develop hay un lote previo de seguridad no promovido (back #75-#79: S02/S04 Spring Boot 3.5.16/S05/B01/B03/B04; front #150-#152: S06 nginx CSP/S08/B02 CSRF).\n• (2) [Recomendada] Solo regla C vía cherry-pick sobre staging (no mezcla riesgos).\n• (1) Promoción conjunta (regla C + lote seguridad, smoke más amplio).",
+      "ts": "15:24",
+      "done": true
+    },
+    {
+      "id": "sas-seguridad-cer-sin-key",
+      "level": "red",
+      "title": "🚨 SAS seguridad (interno): firma y login validarían .key solo en navegador (server recibe solo .cer público)",
+      "detail": "Hallazgo leyendo sas-backend-core: POST /api/estampado/firma recibe solo data+certFile sin prueba de posesión de .key (y AuthServiceImpl:64 igual) + clave AES fija en RSAGenerator:24 + posible PII en mocks. ✅ Sí = autorizar a Nemo a confirmarlo en QA SAS con cuenta ficticia (sin mencionar afuera) para decidir escalación.",
+      "full_detail": "Informe: ~/nemo/presence/documents/hm-efirma-qr-20261211/evaluacion.md.\n1) EstampadoFirmaResource (develop): POST /api/estampado/firma recibe solo data + certFile (.cer público), sin validar firma hecha con .key en servidor.\n2) AuthServiceImpl.java:64 parece operar igual.\n3) RSAGenerator.java:24 trae clave AES fija en código.\n4) DocumentosMocks.java:45 y SigerMockFactory.java:24 parecen traer PII real.\nPropuesta: confirmar en QA SAS (cuenta ficticia, solo lectura/prueba controlada) antes de decidir a quién escalar. Cero mención externa.",
+      "ts": "15:27",
+      "done": true
+    },
+    {
+      "id": "sas-seguridad-escalacion",
+      "level": "red",
+      "title": "🔴 CONFIDENCIAL SAS: 2 CRÍTICAS + 1 ALTA + 1 MEDIA confirmadas en master — ¿a quién escalar y por qué canal?",
+      "detail": "Informe chmod 600 en ~/nemo/presence/audits/sas-efirma-cer-20261211/informe-confidencial.md. Confirmadas en master (sin tocar QA/prod): login-ce y estampado/firma aceptan solo .cer público sin .key; contraseña interna derivada de nombre+CURP+RFC; AES/IV fijos; PII en mocks. Cero mención externa hasta tu orden. [CERRADA 16:00: Lalo lo trata confidencialmente con Josué; HM nace limpio.]",
+      "ts": "15:39",
+      "done": true
+    },
+    {
+      "id": "msi-hm-decisiones-b1-b5",
+      "level": "amber",
+      "title": "HM MSI (CD/MT/ANA): 5 decisiones rápidas de Lalo (B1–B5)",
+      "detail": "Nemo llenó 60 [PENDIENTE] con la ODT 04 oficial (CONT-74-2026) y regeneró CD/MT. Faltan 5 decisiones tuyas (✅ Sí = aceptar recomendadas: B1 «04», B3 final, B4 corte develop 08b98eb, B5 mandar ANA v1.1; solo falta elegir B2 firmante proveedor). [CERRADA 23:29: B1=04, B2=en blanco, B3=tras PR-11, B4=develop, B5=corrige ella.]",
+      "full_detail": "Informe: ~/nemo/presence/documents/msi-pendientes-cubetas-20261211.md\n\n• B1 (No. ODT en CD/MT): ¿«04/COGNITIO» como la ODT oficial o solo «04»? [Rec: «04»]\n• B2 (Firmante proveedor en CD/MT): (a) Apoderado Legal de la ODT 04; (b) firmante y razón social de Red TS; (c) en blanco para quien entrega.\n• B3 (Capturas QA 8445 IMAGEN 1,2,4,5 + MT §10): (a) tomarlas ahora; (b) en la versión final tras PR-11; (c) sin capturas. [Rec: b]\n• B4 (Corte de CD/MT): ¿corte 11/12 (0726b58) o rehacer sobre develop 08b98eb (ya trae PR-4 a PR-9)? [Rec: develop 08b98eb]\n• B5 (ANA de Stephanie): ya tenemos dato oficial de denominación/contrato/ODT/clave. ¿Le mandamos v1.1 corregida o lo corrige ella? [Rec: mandar v1.1]",
+      "ts": "22:41",
+      "done": true
+    },
+    {
+      "id": "msi-peam-decisiones-b7-b9",
+      "level": "amber",
+      "title": "PEAM MSI (CD/MT): 3 decisiones rápidas de Lalo (B7–B9)",
+      "detail": "Nemo llenó 21 marcas de PEAM (5 pesadas quedan en cola). Faltan 3 criterios tuyos: versión 1.0 vs 0.1.0, fila MT §3 de artefactos externos y ceremonias MT §9. (B6 lazy render sigue en pausa esperando NAS de DGTI.) [CERRADA 23:26: B7=1.0, B8=quitar fila, B9=omitir.]",
+      "full_detail": "Informe: ~/nemo/presence/documents/msi-pendientes-cubetas-20261211.md\n\n• B7 (Versión al cierre ODT 03): ¿etiquetar 1.0 en back/front (y con qué fecha) o entregar como 0.1.0?\n• B8 (MT §3): ¿reportar estado de HU, matriz de pruebas, ODT, actas y carta de garantía, o quitar esa fila porque no son nuestros?\n• B9 (MT §9): ODT 03 no trae cronograma ni ceremonias — ¿declaramos ceremonias reales o se omite?\n• (Nota B6: lazy render ya quedó en pausa como Plan B hasta que DGTI confirme NAS PDFDocs/FileGen.)",
+      "ts": "22:41",
+      "done": true
+    },
+    {
+      "id": "msi-josue-borradores-vobo",
+      "level": "amber",
+      "title": "VoBo para mandar 2 borradores CByP a Josué (HM 15 pts + PEAM 10 pts)",
+      "detail": "Dependencias 100% confirmadas de Josué/SE/DGTI (54 marcas sin repetir DNS ni remitente). ✅ Sí = que Nemo publique ambos en #hecho-en-mexico-economia y #peam-minas-se.",
+      "full_detail": "• HM (15 puntos — 3 del Bizagi + 12 de MSI/plantillas alta/calendario SE-DOF): ~/nemo/presence/drafts/hm-josue-confirmar-diagramas-20261211-slack.txt\n• PEAM (10 puntos de MSI): ~/nemo/presence/drafts/peam-josue-pendientes-msi-20261211-slack.txt\n\nNada se ha enviado todavía.",
+      "ts": "22:41",
+      "done": true
+    },
+    {
+      "id": "hm-qa-deploy-vobo",
+      "level": "amber",
+      "title": "HM QA: VoBo para desplegar portal de funcionarios (:8447) + back/solicitantes actualizados",
+      "detail": "PR-11 fusionado en develop sin tocar servidor. Hallazgo: :8446 actual en QA es el portal legado Laravel, no funcionarios. ✅ Sí = autorizar a Nemo a verificar red/firewall :8447, generar HM_HUELLA_LLAVE y desplegar HM QA (y definir si funcionarios va en :8447 o subdominio para DGTI). [CERRADA 09:27: luz verde para desplegar las 3 piezas — :8446 Laravel intacto, :8445 solicitantes + back perfil qa + HM_HUELLA_LLAVE, :8447 funcionarios.]",
+      "full_detail": "PR-4 a PR-11 + #32 + #52 + #53 ya están en develop (PR-12 r2 en cierre).\n• Hallazgo PR-11: :8446 en 10.100.21.24 es el portal legado (Laravel). Propuesta: levantar funcionarios en :8447 en la red de hm-qa.\n• Pre-checks antes de desplegar: confirmar red/servicio backend y que :8447 esté libre/abierto en firewall, más generar HM_HUELLA_LLAVE (openssl rand -base64 48).\n• Decisión DGTI: ¿funcionarios irá en puerto :8447 o en subdominio aparte (para actualizar el pedido a Josué/DGTI que solo citaba :8445/:8446)?\n• ⚠️ SEGURIDAD HMAC (#31 r2): confirmar que el compose de QA corra con perfil `qa` (NO `local`, que trae llave de prueba pública) y generar HM_HUELLA_LLAVE propia (`openssl rand -base64 48`).",
+      "ts": "00:04",
+      "done": true
+    },
+    {
+      "id": "hm-qa-univpn-reconexion",
+      "level": "amber",
+      "title": "Reconectar UniVPN en h310 para reanudar despliegue HM QA (todo pre-hecho, QA intacto)",
+      "detail": "UniVPN cerró sesión a las 09:33. QA sigue intacto. Staging (#34/#54/#10), tarballs, respaldo pg_dump (29 tablas), HM_HUELLA_LLAVE (600) y :8447 libre ya quedaron listos. ✅ Sí = ya reconecté UniVPN, que Nemo retome el despliegue y siembre cuentas ficticias de prueba. [CERRADA 09:50: UniVPN reconectada, Nemo retomó despliegue.]",
+      "full_detail": "Bitácora: ~/nemo/presence/deployments/hm-qa-funcionarios-20261212.md\n\n• Ya hecho en el servidor antes del corte: staging 1744df9/984c63e/3138b8a, tarballs verificados, pg_dump 29 tablas, perfil default (no local), HM_HUELLA_LLAVE 48B en .env (600), :8447 libre.\n• Al reconectar UniVPN, Nemo retoma: levantar back+edge (:8445), funcionarios (:8447), migraciones 0018–0023, primer Admin + cuentas ficticias por rol con BCrypt, humo completo y borrador para Josué/DGTI (sumando apertura perimetral :8447).",
+      "ts": "09:48",
+      "done": true
+    },
+    {
+      "id": "hm-qa-aviso-josue-vobo",
+      "level": "amber",
+      "title": "HM QA VERDE (85/85 + 114/114 + 26/26): VoBo para publicar aviso CByP a Josué (incluye apertura :8447)",
+      "detail": "Back+Solicitantes (:8445), Funcionarios (:8447) y Legado (:8446 intacto) desplegados sin rollback y 0 ERROR. ✅ Sí = que Nemo publique ~/nemo/presence/drafts/hm-qa-funcionarios-josue-20261212.txt en el hilo de Josué (sin IPs ni contraseñas).",
+      "full_detail": "Borrador: ~/nemo/presence/drafts/hm-qa-funcionarios-josue-20261212.txt\n\n• :8445 Back 1744df9 + Solicitantes 984c63e\n• :8447 Funcionarios 3138b8a\n• :8446 Legado Laravel intacto\n• Migraciones 0018–0023 OK, perfil default, HM_HUELLA_LLAVE 48B (600).\n• Humo: 85/85 regresión + 114/114 funcionarios punta a punta + 26/26 smoke :8447, 0 ERROR.\n• El borrador CByP incluye paso a paso de pruebas, aviso de que e.firma llega después, y que DGTI debe abrir el puerto :8447 (cuentas de prueba en archivo 600 aparte).",
+      "ts": "09:57",
+      "done": true
+    },
+    {
+      "id": "peam-qa-sat-real-vobo",
+      "level": "amber",
+      "title": "PEAM QA: ¿encender validación real SAT (PEAM_CFDI_SAT_HABILITADO=true) para pruebas de Josué?",
+      "detail": "Josué arrancó pruebas E2E en PEAM QA. Concesionario y Funcionarios 200 OK; SAT hoy en stub (false) para no rebotar UUIDs ficticios. Recomendación: encenderlo SOLO si Josué confirma que probará con CFDI reales. [CERRADA 10:30: Josué eligió facturas ficticias; SAT se queda en stub.]",
+      "full_detail": "Hilo #peam-minas-se ts 1797092542.474899 (Pruebas ODT 03 PEAM 12Dic2026).\n• Nemo ya respondió (ts 1797092583.363029) confirmando Concesionario+Funcionarios arriba y SAT en stub.\n• Encenderlo (PEAM_CFDI_SAT_HABILITADO=true) recrea el back unos segundos y rechaza cualquier CFDI ficticio.\n• ✅ Sí = encenderlo ahora en PEAM QA. ❌ No / esperar = dejar stub salvo que Josué confirme facturas reales.",
+      "ts": "10:23",
+      "done": true
+    },
+    {
+      "id": "peam-qa-paquete-josue-dm",
+      "level": "amber",
+      "title": "DMs Josué: 2 paquetes CByP con §6 A/B LISTOS — VoBo final (4 puntos + aviso clave QA)",
+      "detail": "HM y PEAM ya tienen §6 separada en A) externo vs B) nuestro, y 2 cuentas DGM creadas/verificadas. ✅ Sí = enviar ambos + crear cuenta de Josué en QA al dar su RFC + corregir AGR 2 (cabeza 920005) + dejar ODT3-139/Omiso tal cual. [CERRADA 11:37: VoBo final de Lalo; publicados en canales etiquetando a Josué + Fer/Gio/Stephanie.]",
+      "full_detail": "1) HM QA: ~/nemo/presence/drafts/hm-qa-acceso-josue-20261212.txt\n2) PEAM QA: ~/nemo/presence/drafts/peam-qa-acceso-josue-20261212.txt\n\n4 puntos rápidos de PEAM:\n• 1. No hay alta de concesionarios: cuando Josué pase su RFC/nombre/correo, ¿Nemo le crea su cuenta + concesiones de prueba en QA?\n• 2. Pantalla aclaraciones DGM (ODT3-139): dice «siguiente bloque, fecha por confirmar» — ¿dar fecha o dejar así?\n• 3. AGR 2 de qa.josue tiene cabeza cancelada (920004): ¿Nemo corrige ya en QA poniendo 920005 como cabeza?\n• 4. Recordatorios por correo y regla «Omiso»: dice «no entran en esta entrega; si se requieren, la fecha la acuerda Eduardo contigo» — ¿OK ese fraseo?\n\n⚠️ Aviso seguridad QA: al listar config de PEAM QA se vio en pantalla la clave del almacén de certificados e.firma de QA (no se guardó en archivo, solo quedó en transcripción). ¿Quieres rotarla?",
+      "ts": "11:35",
+      "done": true
+    },
+    {
+      "id": "tlc-g2-seguridad-correo-josue",
+      "level": "amber",
+      "title": "TLC-G2: Josué mandó correo con observaciones de análisis de seguridad de la SE",
+      "detail": "Aviso en #tlc-g2-se (10:46). Nemo ya dio acuse neutral. Cuando vuelvas de correr, guarda el .eml o PDF en ~/Downloads para que Nemo lo cruce contra el lote de seguridad (#75-#79 / #150-#152) que ya tenemos en develop y arme el plan de atención. [CERRADA 11:31: .eml entregado a Nemo para cruce contra develop.]",
+      "full_detail": "Canal #tlc-g2-se ts 1797093962.172509.\nJosué: «Te envié un correo electrónico para que podamos dar seguimiento y atención a las observaciones que realizó SE conforme al informe de análisis de seguridad del sistema TLC G2.»\n• Acción tuya: bajar el correo (.eml o adjunto) a ~/Downloads y avisarme para que Nemo haga el cruce contra develop y proponga plan de atención.",
+      "ts": "10:47",
+      "done": true
+    },
+    {
+      "id": "tlc-g2-seguridad-cierre-vobo",
+      "level": "amber",
+      "title": "TLC-G2 seguridad SE: ¡12/12 CERRADAS en develop! VoBo para QA + GitLab SE + aviso CByP a Josué",
+      "detail": "Mientras estabas en misa cerraron en Triple Verde TODOS los PRs faltantes (#82-#87 back + #155-#157 front; pg16 419/0, vitest 374/374, audit 0). Solo falta tu VoBo para promover a QA + GitLab SE (con RUPA HTTPS temporal en QA) y publicar el borrador CByP a Josué.",
+      "full_detail": "Cruce completo: ~/nemo/presence/documents/tlc-g2/cruce-informe-seguridad-se-20261212.md\nBorrador CByP Josué: ~/nemo/presence/drafts/tlc-g2-seguridad-josue-20261212.txt\n\n• Verificado: NO tomaron el nuestro — es Informe_TCLG2_Seguridad_y_Bugs.docx propio de la SE sobre corte 08/12.\n• 12 observaciones: 5 cubiertas en develop (#75-#79 / #150-#152), 4 parciales (S04, S08, B01, B03), 3 nuevas (S01, S03, S07). Nada está en QA ni GitLab SE aún.\n• En curso ya en develop (Control Total): PRs de cierre para S04, S03, S07, S01, B01, B03.\n• Para decidir al volver de misa: (1) ¿promovemos a QA + push GitLab SE cuando cierren los PRs? (2) las 2 [FECHA] del borrador CByP a Josué (en camino y despliegue).\n• ⚠️ S01 RUPA HTTPS (#84): https://rupa.gob.mx hoy da cert buengobierno.gob.mx + 404. Al promover a QA: [Rec: opción (b) poner TLCG2_RUPA_EXIGIR_HTTPS=false como riesgo temporal documentado en QA mientras la SE entrega la URL https oficial de RUPA].",
+      "ts": "13:32",
+      "done": true
+    },
+    {
+      "id": "peam-bugs-018-alcance-6-10-11",
+      "level": "amber",
+      "title": "PEAM 018: evidencia P0.52 lista para #6, #10 y #11 (9 bugs claros + 2 fixes de #11 ya en marcha)",
+      "detail": "Nemo verificó con fuente primaria: #6 contradice el propio Bug 20 de Josué (05/12); #10 fue decisión de front sin doc (fácil de quitar); #11 son datos tecleados en QA + 2 fixes menores ya en marcha. ✅ Sí = responder a Josué citando Bug 20 en #6, quitar desplegable #10 y dejar #11 solo para titular.",
+      "full_detail": "Evidencia interna completa: ~/nemo/presence/documents/peam/bugs-018-20261212/evidencia-6-10-11.md\n\n• #6 (Precio mineral solo lectura): LO PIDIÓ EL PROPIO JOSUÉ en Bug 20 (05/12, ts 1796507295.109419): «leyendo el monto del xml cargado sin que el usuario pueda editarlo (018 y 019)» + «Total de la factura» (ts 1796521914.342029). [Rec: citarle su Bug 20 y pedirle confirmación explícita si ahora quiere revertirlo.]\n• #10 («Ver cadena original» paso 7): decisión de front del 25/11 sin doc; quitar el desplegable no afecta firma ni acuse. [Rec: quitarlo.]\n• #11 (Casillas ficha padrón): regla de aceptación explícita avisada el 06/12; los datos «JUAN PEREZ» fueron tecleados en QA (no bug). Nemo ya está corrigiendo 2 defectos reales nuestros (ocultar si firma representante + mostrar nombre de entidad/municipio en vez de clave). [Rec: dejar solo cuando firma el titular y explicarlo mejor, o quitar propagación.]",
+      "ts": "14:15",
+      "done": true
+    },
+    {
+      "id": "peam-excedentes-019-p26-giro-josue",
+      "level": "green",
+      "title": "PEAM 019 excedentes: Josué mantiene captura manual (P26) — cerrado por Consejo P0.51",
+      "detail": "Josué corrigió a las 11:28 (ts 1797182898.776959): captura manual SE QUEDA en Paso 3 y Ventanilla (P26 vigente). Consejo unánime 3/3 (Kz + Pau + Samy): (1) se mantienen Monitor/Estadísticas y migrados marcados; (2) corrección publicada (ts 1797183018.596839); (3) con captura manual (incluso 0) dejar aplicaciones vacías sin descontar saldos institucionales previos (FIFO intacto en flujo automático). Nemo autorizado para cerrar Piloto #4 y mandar a Samy.",
+      "full_detail": "Giro de Josué en #peam-minas-se (ts 1797182898.776959): la captura manual en Paso 3 y Ventanilla sí se queda.\n• Nemo frenó a tiempo el retiro de captura y publicó corrección en hilo (ts 1797183018.596839).\n• Consejo rápido P0.51 (Kz + Pau + Samy, unanimidad 3/3):\n  1) Se mantienen (b) excedente en Monitor/Estadísticas y (c) migrados CARGA_INICIAL con valor real marcados.\n  2) Con captura manual (Origen == CAPTURADO, incluso 0), dejar aplicaciones vacías (List.of()) y registrar solo el nuevo excedente, sin quemar saldos institucionales previos.\n  3) Flujo automático institucional conserva FIFO intacto.\n• Autorizado push, compuertas en Pavilion, Capa 1 y PRs limpios para P0.28 a ciegas con Samy.",
+      "ts": "11:31",
+      "done": true
+    },
+    {
+      "id": "peam-019-p1-tres-ejercicios-captura",
+      "level": "green",
+      "title": "PEAM 019 (P1 Capa 1): captura manual + 3 ejercicios puede duplicar beneficio de S1",
+      "detail": "Decisión Lalo (15:39): (iii) Dejarlo así por ahora (sin destruir saldos automáticos) y preguntar a Josué la regla de negocio para el escenario de 3 ejercicios con captura manual. [CERRADA 15:39: Lalo eligió (iii) dejarlo así y preguntar regla de negocio a Josué en el aviso QA.]",
+      "full_detail": "Hallazgo P1 de Capa 1 en back #230 (PEAM Excedentes 019):\n• Escenario de 3 ejercicios: Ejercicio 1 genera saldo S1; Ejercicio 2 usa captura manual (Opción A no consume S1); Ejercicio 3 presenta sin captura y aplica S1 + el saldo generado en Ejercicio 2, pudiendo duplicar el beneficio si la captura manual del Ejercicio 2 ya incluía S1.\n• Salidas posibles:\n  (iii) Dejarlo así por ahora y preguntar a Josué la regla de negocio (postura actual de Control Total P0.51 para no destruir saldos automáticos sin respaldo).\n  (i) Sacar un micro-PR marcando los saldos previos como sustituidos cuando hay captura manual (+ prueba de 3 ejercicios).\n  (ii) Excluir saldos anteriores a un periodo capturado.",
+      "ts": "12:14",
+      "done": true
+    },
+    {
+      "id": "hm-tito-definiciones-construccion-20261213",
+      "level": "green",
+      "title": "HM: Tito consolidó definiciones de Josué — decidir P-11, P-09 (pantalla vs tabla) y 2 Excels (P-03/P-07)",
+      "detail": "P-06 ya arrancó (Piloto #5). Queda decidir: (1) ¿abrimos ya P-11 (Admin solo ve usuarios)? (2) P-09 días inhábiles: tabla dia_inhabil ya existe 2026-2028 — ¿basta config en BD sin pantalla (recomendado) o piden pantalla Admin? (3) Dejar los 2 Excels (SCIAN + Reporte V1.6) en ~/nemo/presence/documents/hm/ para P-03 y P-07.",
+      "full_detail": "Consolidado de Tito vía buzón SECON (15:30):\n• P-06 (Sesión 30 min inactividad): YA EN MARCHA (Piloto Kalys #5/5, Cyrus entregó M1–M8, Nemo codificando).\n• P-11 (Administrador): solo ve administración de usuarios. Listo para arrancar sin archivos externos.\n• P-09 (Días inhábiles parametrizables): tabla dia_inhabil ya sembrada 2026–2028 sin pantalla. [Rec Nemo/Kz: mantener parametrizable en BD/config sin abrir pantalla Admin salvo que el alcance lo pida.]\n• P-03 (SCIAN, clave 339 corregida) y P-07 (Reporte V1.6: Aprobador/Preautorizador + entidad domicilio y fabricación): VoBo de Josué confirmado; solo faltan los 2 Excels en ~/nemo/presence/documents/hm/.\n• Sin cambio: P-01, P-02, campos editables de P-04 (folio no se edita), P-05, P-08, P-10, P-12.",
+      "ts": "15:30",
+      "done": true
+    },
+    {
+      "id": "hm-p06-seguridad-tope-renovacion-20261213",
+      "level": "green",
+      "title": "HM P-06 (P2 seguridad Capa 1): tope máximo de renovación JWT + revocación al cambiar contraseña",
+      "detail": "Capa 1 detectó que /api/auth/renovar no tiene tope absoluto (un token robado podría renovarse cada 30m sin fin) ni revoca tokens emitidos antes de un cambio de contraseña. ✅ Sí = (b) Recomendado: cerrar P-06 ahora y abrir PR aparte de hardening (tope 12h + columna credenciales_actualizadas_en). O dime (a) meterlo en #38 ahora o (c) riesgo asumido.",
+      "full_detail": "Hallazgo P2 de seguridad en Capa 1 del back HM #38:\n• Sin tope absoluto: POST /api/auth/renovar renueva un token vigente cada 30m indefinidamente si alguien roba el JWT.\n• Sin revocación por cambio de contraseña: el JWT solo lleva sub, iat, exp y uso.\n\nOpciones:\n• (b) [Recomendado Nemo/Kz]: Cerrar P-06 (r2 ya en compuertas en Pavilion) y abrir PR de hardening aparte con tope absoluto de 12 h (claim de login original) + migración Liquibase credenciales_actualizadas_en.\n• (a) Meterlo dentro de #38 ahora (retrasa cierre del Piloto #5 y QA).\n• (c) Riesgo asumido por ahora (el token de 15 min actual tampoco se revocaba).",
+      "ts": "16:53",
+      "done": true
+    },
+    {
+      "id": "hm-11-obs-qa-fernando-giovanni-20261213",
+      "level": "green",
+      "title": "HM QA: 11 observaciones de Fernando y Giovanni — plan en olas y alcance #3/#8/#10/#11",
+      "detail": "ts 1797202712.903239. #2 ya cubierto (P-06). Plan Nemo: Ola 1 chicas (1,5,6,9) -> Ola 2 medianas (7,4) -> Ola 3 grandes (3 y 8 juntas, previa revisión prototipo); #11 sigue en D20; #10 pedir lista concreta a Fernando. Pide VoBo para arrancar olas y responder plan en hilo sin comprometer fechas en #3/#8/#11.",
+      "ts": "16:59",
+      "done": true,
+      "full_detail": "11 observaciones de Fernando y Giovanni en hilo QA (ts 1797202712.903239):\n• #1 [Chico]: Entidad de fabricación — mostrar nombre en lugar de clave.\n• #2 [Ya cubierto]: Sesión cerrada en uso — resuelto por P-06 (30 min inactividad, ya en r2).\n• #3 [GRANDE — cotejar prototipo]: Prevención en línea por elemento, con conteo por apartado y resumen antes de enviar (rehace interacción del Dictaminador).\n• #4 [Mediano — cotejar prototipo]: Visor de documentos en lugar de descarga.\n• #5 [Chico]: Ocultar campos vacíos en el detalle.\n• #6 [Chico]: Botón «Atender prevenciones» en lugar de enlace (portal solicitante).\n• #7 [Mediano — cotejar prototipo]: Aplicar mismas validaciones del formulario original al corregir una prevención.\n• #8 [GRANDE — posible alcance nuevo]: Aplicar correcciones solo al enviar (una vez para varias prevenciones) + bitácora campo por campo (anterior, nuevo, usuario, fecha — toca modelo y migración).\n• #9 [Chico/mediano]: Tabla de solicitudes como el prototipo («Ver solicitud» y colores por estatus).\n• #10 [Sin acotar]: Diferencias generales del módulo de funcionarios contra el prototipo — pedir lista concreta a Fernando.\n• #11 [Entrega 2 · D20]: Documento previo de autorización, e.firma, documento firmado y correo (depende de P-04 y sello).\n\nPlan propuesto (Kz/Nemo): (1) Arrancar Ola 1 chicas (#1,#5,#6,#9); (2) Cotejar #4,#7,#3,#8 contra prototipo aprobado en disco antes de comprometer #3/#8 como bug vs alcance nuevo; (3) Pedir lista concreta #10 y aclarar #11 en D20; (4) Publicar respuesta CByP en el hilo."
+    },
+    {
+      "id": "hm-p13-diagrama-stephanie-vobo-20261213",
+      "level": "green",
+      "title": "HM P-13: Stephanie corrigió diagrama y pide VoBo (revisar 3 puntos en imagen de Slack)",
+      "detail": "Verificado visualmente por Kz (20261213-HM-Diagrama-proceso-autorizacion-P13-v2.0.png): 3/3 puntos impecables, 0 flechas rotas. Nemo autorizado para dar VoBo técnico en hilo (VoBo final = Josué). [CERRADA 19:05: 3/3 verificados visualmente; VoBo técnico publicado por Nemo.]",
+      "full_detail": "Stephanie subió el diagrama corregido en el hilo de diagramas HM (ts 1797210117.627759). Nemo acusó neutral.\n\n3 puntos a cotejar en la imagen:\n1. Carril Preautorizador, 2.ª intervención: debe decir «Turnar a Autorizador seleccionado».\n2. Nota «Error: reintentar» en la rama «No» de «¿Firma correcta?», regresando a «Firmar con e.firma».\n3. En «¿Con observaciones?» del Preautorizador, el «Sí» va a 2 destinos (Dictaminador o Aprobador) elegidos por el Preautorizador.\n\nOpciones: (a) si los ves en Slack y cumplen, dale ✅ Sí para que Nemo responda OK (recordando que el VoBo final es de Josué); (b) o baja la imagen a ~/nemo/presence/documents/hm/ y yo/Nemo la revisamos al detalle.",
+      "ts": "19:02",
+      "done": true
+    },
+    {
+      "id": "hm-cotejo-obs-3-4-7-8-20261213",
+      "level": "amber",
+      "title": "HM cotejo P0.52 (#3, #4, #7, #8): #4/#3/#8 son defecto vs prototipo V1.6; #7 es alcance nuevo",
+      "detail": "Ref: ~/nemo/presence/drafts/hm-cotejo-prototipo-obs-3-4-7-8-20261213.md. #4 visor (1-1.5d front, CSP blob:), #3 prevención inline (4-6d front), #8 aplicar al enviar + bitácora valor_anterior (4-6d, migración), #7 validaciones datos = alcance nuevo (3-5d, necesario si entra #8). Decidir: (a) ¿entran #4, #3 y #8 como corrección? (b) ¿#7 entra con #8 o por alcance? Orden sugerido: #4 -> #3 -> #8+#7 (sin fechas). [CERRADA 19:40: Lalo aprobó orden #4 -> #3 -> #8+#7 y dejar explícito #7 como cambio de alcance.]",
+      "ts": "19:08",
+      "done": true
+    },
+    {
+      "id": "hm-cotejo-prototipo-3-4-7-8-20261213",
+      "level": "amber",
+      "title": "HM cotejo P0.52 (#3,#4,#7,#8 vs Prototipo V1.6): confirmar orden #4 -> #3 -> #8+#7",
+      "detail": "Nemo cotejó contra Prototipo V1.6 (confirmado 11/12): #4 (visor, 1-1.5d), #3 (prevención en línea, 4-6d) y #8 (actualizar al enviar + bitácora valor_anterior, 4-6d) SÍ son defecto contra prototipo; #7 (validaciones en texto libre, 3-5d) es ALCANCE NUEVO pero necesario si entra #8. ✅ Sí = autorizar orden #4 -> #3 -> #8+#7 (sin comprometer fechas; #3 y #8 con Pre-Flight v1.1). [CERRADA 19:40: Lalo aprobó orden #4 -> #3 -> #8+#7 y dejar explícito #7 como cambio de alcance.]",
+      "full_detail": "Cotejo P0.52 en ~/nemo/presence/drafts/hm-cotejo-prototipo-obs-3-4-7-8-20261213.md (ref: Prototipo V1.6 en Downloads, confirmado 11/12):\n• #4 (Visor docs): DEFECTO vs prototipo. Solo front, 1–1.5 d (agregar frame-src blob: a CSP).\n• #3 (Prevención en línea): DEFECTO vs prototipo y RF-028. Back ya alcanza; 4–6 d front.\n• #8 (Aplicar al enviar + bitácora valor_anterior): DEFECTO vs prototipo y acuerdo 11/12 (parcialmente construido). Migración valor_anterior + contrato aditivo, 4–6 d.\n• #7 (Validaciones al corregir datos): ALCANCE NUEVO (prototipo usa texto libre; docs ya cumplen), pero técnicamente necesario si entra #8 (3–5 d).\n\nDecisiones:\n(a) ¿#3, #4 y #8 entran como corrección contra prototipo?\n(b) ¿#7 entra junto con #8 o va como alcance aparte con Eduardo/Josué?\nRecomendación Nemo/Kz: arrancar #4 ya (1–1.5 d), luego #3 y luego #8+#7 juntos (con Pre-Flight v1.1, sin fechas comprometidas).",
+      "ts": "19:08",
+      "done": true
+    },
+    {
+      "id": "hm-josue-odt04-completo-manana-20261213",
+      "level": "amber",
+      "title": "HM ODT 04: Josué pide confirmar mañana si desarrollo está «completo y listo» para pruebas",
+      "detail": "ts 1797210605 (hilo 1796245722.500729). Nemo acusó neutral (ts 1797210660.859259) sin decir que está completo. Propone emitir mañana temprano estado CByP (alineado con Tablero Único lunes 14/12) con lo ya en QA (P-06, Ola 1 y hardening si cierran) vs pendientes reales (#3/#4/#8/#7, #10 sin lista, #11/e.firma D20, P-03/P-07 Excel, P-04 formatos). [CERRADA 19:38: Lalo autorizó publicar YA aviso CByP con dependencias para dejar la pelota en cancha de Josué.]",
+      "ts": "19:11",
+      "done": true
+    },
+    {
+      "id": "hm-josue-odt04-confirmacion-lunes-20261213",
+      "level": "amber",
+      "title": "HM · Josué pide confirmar mañana si está «completo» para lanzar pruebas ODT 04",
+      "detail": "Nemo acusó neutral (ts 1797210660.859259) SIN decir «completo». ✅ Sí = publicar mañana 08:30 estado CByP exacto: qué SÍ está listo en QA para pruebas de ODT 04 (flujo hasta autorización previa, P-06, Ola 1 + hardening) y qué NO (e.firma/D20 #11, P-04 campos, Excels P-03/P-07, lista #10, y cola #4/#3/#8/#7). [CERRADA 19:38: Lalo autorizó publicar YA aviso CByP con dependencias para dejar la pelota en cancha de Josué.]",
+      "full_detail": "Josué escribió en hilo 1796245722.500729 etiquetando a Nemo, Giovanni y Fernando: mañana, cuando confirmemos que HM está «completo y listo», lanza pruebas ODT 04.\n\nRecomendación Kz/Nemo (CByP lunes 08:30):\n• NO declararlo «completo» (faltan e.firma/D20 #11 y definiciones/insumos del cliente).\n• SÍ ofrecer corte exacto listo en QA para arrancar pruebas funcionales de ODT 04 sobre lo entregado (P-06 30 min + Ola 1 #1/#5/#6/#9 + hardening si cierra hoy).\n• Desglosar pendientes con dueño:\n  - Pendientes de insumo/definición del área: Excels P-03 y P-07, campos editables P-04, definición sello/D20 (#11), lista puntual #10.\n  - En cola técnica: #4 (visor), #3 (prevención en línea), #8 (bitácora) y #7 (validaciones).",
+      "ts": "19:11",
+      "done": true
+    },
+    {
+      "id": "peam-odt03-entregables-josue-20261213",
+      "level": "amber",
+      "title": "PEAM ODT 03: Josué pide los entregables que ya estén completos para revisión previa",
+      "detail": "Hilo Entregables ODT 03 PEAM (ts 1797214964.037419, etiquetó a Ale y Eduardo). Nemo dio acuse neutral (ts 1797214990.262029). Falta definir lista oficial de entregables ODT 03 (SAD, manuales, MSI, etc.), cuáles están completos, dónde viven (Drive/playbook) y quién los comparte para que Nemo revise higiene y arme el mensaje. [CERRADA 20:46: Lalo definió alcance nuestro = solo SAD, componentes y análisis técnico del MSI-ANA; lo demás es SyA. Nemo preparando paquetes y borradores.]",
+      "ts": "20:23",
+      "done": true
+    },
+    {
+      "id": "hm-odt04-entregables-josue-20261213",
+      "level": "amber",
+      "title": "HM ODT 04: Josué pide también los entregables completos para revisión previa",
+      "detail": "Hilo Entregables ODT 04 HM (20:24). Nemo dio acuse neutral. Definir cuáles entregables de HM están listos para compartir (SAD, Manuales, Runbook en hecho-en-mexico-frontend/docs/ + lo de Stephanie) y por qué vía (Drive/playbook). [CERRADA 20:46: Lalo definió alcance nuestro = solo SAD, componentes y análisis técnico del MSI-ANA; lo demás es SyA. Nemo preparando paquetes y borradores.]",
+      "ts": "20:25",
+      "done": true
+    },
+    {
+      "id": "peam-qa-ssh-julio-20261213",
+      "level": "amber",
+      "title": "Acceso QA: Julio Alex Heras (U0C6PGN6V3M, PEAM) pide alta de llave SSH",
+      "detail": "20:38. Nemo recibió solicitud de alta de llave SSH de U0C6PGN6V3M (Julio, dev PEAM ODT3-141/142/173). Requiere VoBo de Lalo (mismo esquema restrict,port-forwarding o acceso específico).",
+      "ts": "20:38",
+      "done": true
+    },
+    {
+      "id": "paquete-msi-preliminar-hm-peam-20261213",
+      "level": "amber",
+      "title": "Paquete preliminar MSI (HM ODT 04 + PEAM ODT 03): 6 docs listos — 6 definiciones de formato/cierre",
+      "detail": "En ~/nemo/presence/documents/entregables-msi-20261213/ (0 —, 0 IA, 0 IPs) + borradores sin emitir. Definir: (1) ¿.docx con pandoc o .md?, (2) SAD suelto o anexo Memoria, (3) PR para reemplazar SAD viejo de PEAM y subir HM v0.7, (4) §5-7 para SyA, (5) avisar a Ale que ANA-03 dice React 18/Node/Express falso, (6) migrador COM-04 (Jorge o nuestro), etiqueta cierre y capturas. [CERRADA 21:11: solo .md, MT, PR docs internas, aviso amable a SyA, preliminar sin capturas finales aún.]",
+      "ts": "21:00",
+      "done": true
+    },
+    {
+      "id": "peam-vf10-alineacion-josue-20261213",
+      "level": "amber",
+      "title": "PEAM Funcionarios: en espera del prototipo consolidado único prometido por Josué",
+      "detail": "21:01 (ts 1797217220.934559): Josué dijo «Voy a compartir el último prototipo solo con los cambios acordados después de que se compartió, para que sea la única versión a considerar». Esperamos ese archivo antes de podar o rehacer Registro/Monitor. [CERRADA 21:12: Lalo confirmó esperar prototipo consolidado único de Josué.]",
+      "ts": "21:00",
+      "done": true
+    }
+  ]
+}
