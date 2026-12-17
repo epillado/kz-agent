@@ -66,13 +66,24 @@ case "${1:-start}" in
     ;;
   status)
     if is_running; then
-      echo "Casa Z ACTIVA (PID $(cat "$PID_FILE")) en ${URL}"
+      TS_IP="$(tailscale ip -4 2>/dev/null | head -n1 || true)"
+      echo "Casa Z ACTIVA (PID $(cat "$PID_FILE")) en ${URL}${TS_IP:+ | Tailscale: http://${TS_IP}:${PORT}}"
     else
       echo "Casa Z detenida."
     fi
     ;;
+  restart)
+    if is_running; then
+      kill "$(cat "$PID_FILE")" 2>/dev/null || true
+      rm -f "$PID_FILE"
+      sleep 0.3
+    fi
+    pkill -f "python3.*${APP_DIR}/server\.py" 2>/dev/null || true
+    sleep 0.2
+    start_server
+    ;;
   *)
-    echo "Uso: $0 {start|server|stop|status}" >&2
+    echo "Uso: $0 {start|server|stop|restart|status}" >&2
     exit 1
     ;;
 esac

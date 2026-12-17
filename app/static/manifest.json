@@ -1,0 +1,19 @@
+{
+  "name": "Casa Z",
+  "short_name": "Casa Z",
+  "description": "Casa Z — Kz y la flota Z en red privada Tailscale",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0f1117",
+  "theme_color": "#0f1117",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

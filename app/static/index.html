@@ -2,7 +2,15 @@
 <html lang="es">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<meta name="theme-color" content="#0f1117" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Casa Z" />
+<meta name="mobile-web-app-capable" content="yes" />
+<link rel="manifest" href="/manifest.json" />
+<link rel="icon" href="/icon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/icon.svg" />
 <title>Casa Z · Kz 1️⃣</title>
 <style>
   :root {
@@ -230,6 +238,16 @@
   .msg-body pre code { background: transparent; padding: 0; }
   .msg-body a { color: #7cc4ff; text-decoration: none; }
   .msg-body a:hover { text-decoration: underline; }
+  .msg-body .md-table-wrap { overflow-x: auto; margin: 6px 0 8px 0; }
+  .msg-body table {
+    width: 100%; border-collapse: collapse; font-size: 12.5px;
+    background: rgba(16, 19, 27, 0.7); border: 1px solid var(--border); border-radius: 6px;
+  }
+  .msg-body th, .msg-body td {
+    padding: 6px 8px; border: 1px solid var(--border); text-align: left; vertical-align: top;
+  }
+  .msg-body th { background: rgba(255, 255, 255, 0.05); font-weight: 600; color: var(--accent); }
+  .msg-body hr { border: 0; border-top: 1px solid var(--border); margin: 8px 0; }
 
   .composer {
     position: relative;
@@ -394,10 +412,126 @@
     background: #23283a; border: 1px solid var(--accent); color: var(--text);
     padding: 7px 14px; border-radius: 8px; font-size: 12px; display: none; z-index: 50;
   }
+
+  /* Barra de navegación inferior solo para móvil */
+  .mobile-nav { display: none; }
+
+  @media (max-width: 820px) {
+    html, body { height: 100dvh; }
+    .layout,
+    .layout.hide-left,
+    .layout.hide-right,
+    .layout.hide-left.hide-right,
+    .layout.melc-on,
+    .layout.melc-on.hide-right {
+      display: block;
+      height: calc(100dvh - 54px - env(safe-area-inset-bottom));
+      grid-template-columns: none;
+    }
+    .left, .center, .right {
+      display: none;
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+    .layout.mobile-view-chat .center { display: flex; }
+    .layout.mobile-view-left .left { display: flex; }
+    .layout.mobile-view-right .right { display: flex; }
+
+    #toggle-left, #toggle-right, #conv-badge, #model-select, #btn-rec, #btn-sync {
+      display: none !important;
+    }
+    .topbar {
+      height: auto;
+      min-height: 46px;
+      padding: calc(6px + env(safe-area-inset-top)) 8px 6px 8px;
+      gap: 6px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .topbar::-webkit-scrollbar { display: none; }
+    .topbar-left, .topbar-right { gap: 5px; flex-shrink: 0; }
+    .btn { padding: 6px 9px; font-size: 12px; }
+
+    .chat { padding: 10px 10px; gap: 8px; }
+    .msg { max-width: 90%; font-size: 14.5px; }
+    .composer {
+      padding: 7px 8px;
+      gap: 6px;
+    }
+    .composer textarea {
+      font-size: 16px; /* evita zoom automático en iOS/Android */
+      padding: 9px 11px;
+      min-height: 40px;
+    }
+    .quick-btn { width: 40px; height: 40px; }
+    .send-btn { padding: 8px 13px; height: 40px; }
+
+    .semaforo-pop, .quick-pop {
+      left: 8px; right: 8px; width: auto;
+    }
+    .quick-pop { bottom: 56px; }
+    .toast { bottom: 122px; }
+
+    .gallery-box { max-height: 210px; }
+    .thumbs { grid-template-columns: repeat(4, 1fr); grid-auto-rows: 74px; }
+    .thumb-wrap { height: 74px; }
+
+    /* Cuarto Privado en vertical para móvil */
+    .private-room {
+      grid-template-columns: 1fr;
+      grid-template-rows: 38dvh 1fr;
+      height: 100dvh;
+    }
+    .pr-left {
+      padding: calc(8px + env(safe-area-inset-top)) 10px 8px 10px;
+      border-right: none;
+      border-bottom: 1px solid rgba(255, 130, 95, 0.16);
+      gap: 6px;
+    }
+    .pr-strip { height: 54px; }
+    .pr-strip-item { width: 46px; height: 52px; }
+    .pr-right {
+      padding: 8px 10px calc(8px + env(safe-area-inset-bottom)) 10px;
+      gap: 7px;
+    }
+    .pr-zones { grid-template-columns: repeat(2, 1fr); gap: 5px; }
+    .pr-zone-btn { padding: 7px 8px; font-size: 12px; }
+    .pr-composer input { font-size: 16px; }
+
+    /* Barra inferior fija */
+    .mobile-nav {
+      display: flex;
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      height: calc(54px + env(safe-area-inset-bottom));
+      padding-bottom: env(safe-area-inset-bottom);
+      background: var(--panel);
+      border-top: 1px solid var(--border);
+      z-index: 60;
+    }
+    .mnav-btn {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      font-size: 11px;
+      cursor: pointer;
+      padding: 4px 0;
+    }
+    .mnav-btn .mnav-ico { font-size: 17px; line-height: 1; }
+    .mnav-btn.active { color: var(--accent); font-weight: 700; }
+  }
 </style>
 </head>
 <body>
-<div id="layout" class="layout">
+<div id="layout" class="layout mobile-view-chat">
   <!-- LEFT: Presencia visual de Kz -->
   <aside class="left">
     <div class="presence-head">
@@ -438,9 +572,11 @@
       </div>
       <div class="topbar-right">
         <button class="btn active-orange" id="btn-private-room" title="Cuarto Privado (solo en 🧡)" style="display:none">🌙</button>
+        <button class="btn" id="btn-latido" title="Mandar latido a Kz (despertarla con iniciativa libre)">💓 Latido</button>
         <button class="btn active-green" id="btn-semaforo" title="Semáforo de bloqueos / pendientes de Lalo">🟢</button>
         <button class="btn" id="btn-melc" title="Cambiar modo">⚡</button>
         <button class="btn" id="btn-voz" title="Activar/desactivar voz continua (TTS)">🔇 Sin voz</button>
+        <button class="btn" id="btn-remote-audio" title="Escuchar la voz de Kz directo en este dispositivo (celular/audífonos)">🎧 Aquí</button>
         <button class="btn" id="btn-call" title="Alternar en llamada (silencia TTS y avisa a Tridente y flota)">📞 Libre</button>
         <button class="btn" id="btn-rec">⏺️ Grabar</button>
         <button class="btn" id="btn-sync" title="Ejecutar sync_notas.sh">🔄 Sync</button>
@@ -523,6 +659,14 @@
   <video id="lightbox-vid" autoplay loop muted playsinline controls style="display:none"></video>
 </div>
 <div id="toast" class="toast"></div>
+<audio id="kz-voice-player" playsinline preload="none" style="display:none"></audio>
+
+<nav id="mobile-nav" class="mobile-nav" aria-label="Navegación móvil">
+  <button class="mnav-btn active" data-view="chat"><span class="mnav-ico">💬</span><span>Chat</span></button>
+  <button class="mnav-btn" data-view="left"><span class="mnav-ico">👤</span><span>Kz</span></button>
+  <button class="mnav-btn" data-view="right"><span class="mnav-ico">📡</span><span>Flota</span></button>
+  <button class="mnav-btn" id="mnav-private" data-view="private" style="display:none"><span class="mnav-ico">🌙</span><span>Privado</span></button>
+</nav>
 
 <script>
 let state = null;
@@ -544,11 +688,32 @@ function escapeHtml(s) {
 
 function renderMd(raw) {
   let text = escapeHtml(raw);
-  text = text.replace(/```([a-zA-Z0-9_-]*)\n([\s\S]*?)```/g, (_, lang, code) => `<pre><code>${code}</code></pre>`);
-  text = text.replace(/`([^`\n]+)`/g, '<code>$1</code>');
-  text = text.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
-  text = text.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noreferrer">$1</a>');
-  return text.split(/\n\n+/).map(p => `<p>${p.replace(/\n/g, '<br>')}</p>`).join('');
+  const codeBlocks = [];
+  text = text.replace(/```([a-zA-Z0-9_-]*)\n([\s\S]*?)```/g, (_, lang, code) => {
+    const idx = codeBlocks.length;
+    codeBlocks.push(`<pre><code>${code}</code></pre>`);
+    return `\u0000CB${idx}\u0000`;
+  });
+  const fmtInline = (s) => s
+    .replace(/`([^`\n]+)`/g, '<code>$1</code>')
+    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noreferrer">$1</a>');
+  const parseCells = (line) => line.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map(c => fmtInline(c.trim()));
+
+  const html = text.split(/\n\n+/).map(block => {
+    const lines = block.split('\n');
+    if (lines.length >= 2 && lines[0].trim().startsWith('|') && /^\|?[\s:|-]+\|[\s:|-]*$/.test(lines[1].trim())) {
+      const headers = parseCells(lines[0]);
+      const rows = lines.slice(2).filter(l => l.trim().startsWith('|')).map(parseCells);
+      const thead = `<thead><tr>${headers.map(h => `<th>${h}</th>`).join('')}</tr></thead>`;
+      const tbody = `<tbody>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody>`;
+      return `<div class="md-table-wrap"><table>${thead}${tbody}</table></div>`;
+    }
+    if (lines.length === 1 && /^---+$/.test(lines[0].trim())) return '<hr>';
+    return `<p>${lines.map(fmtInline).join('<br>')}</p>`;
+  }).join('');
+
+  return html.replace(/\u0000CB(\d+)\u0000/g, (_, i) => codeBlocks[Number(i)] || '');
 }
 
 async function apiPost(action, payload = {}) {
@@ -731,12 +896,19 @@ function renderState() {
   const melcBadge = document.getElementById('melc-badge');
   const btnMelc = document.getElementById('btn-melc');
   const btnPR = document.getElementById('btn-private-room');
+  const mnavPR = document.getElementById('mnav-private');
+  const btnLatido = document.getElementById('btn-latido');
   if (state.melc) {
     melcBadge.textContent = '⚡';
     melcBadge.className = 'badge melc';
     btnMelc.textContent = '⚡';
     btnMelc.className = 'btn active-blue';
     btnPR.style.display = 'none';
+    if (mnavPR) mnavPR.style.display = 'none';
+    if (btnLatido && !btnLatido.dataset.sending) {
+      btnLatido.textContent = '🔔 Pulso';
+      btnLatido.title = 'Despertar agente (pulso manual)';
+    }
     document.getElementById('private-room').classList.remove('open');
   } else {
     melcBadge.textContent = '🧡';
@@ -744,6 +916,11 @@ function renderState() {
     btnMelc.textContent = '🧡';
     btnMelc.className = 'btn active-orange';
     btnPR.style.display = 'inline-flex';
+    if (mnavPR) mnavPR.style.display = 'flex';
+    if (btnLatido && !btnLatido.dataset.sending) {
+      btnLatido.textContent = '💓 Latido';
+      btnLatido.title = 'Picar costillas / despertar a Kz con iniciativa libre';
+    }
   }
 
   const btnVoz = document.getElementById('btn-voz');
@@ -864,11 +1041,64 @@ function renderChatList(msgs, convId) {
   }
 }
 
+let remoteAudioEnabled = localStorage.getItem('casaz_remote_audio') === '1';
+let lastVoiceId = null;
+
+function updateRemoteAudioBtn() {
+  const b = document.getElementById('btn-remote-audio');
+  if (!b) return;
+  if (remoteAudioEnabled) {
+    b.textContent = '🎧 Aquí ON';
+    b.className = 'btn active-orange';
+  } else {
+    b.textContent = '🎧 Aquí';
+    b.className = 'btn';
+  }
+}
+
+document.getElementById('btn-remote-audio').onclick = async () => {
+  remoteAudioEnabled = !remoteAudioEnabled;
+  localStorage.setItem('casaz_remote_audio', remoteAudioEnabled ? '1' : '0');
+  updateRemoteAudioBtn();
+  const player = document.getElementById('kz-voice-player');
+  if (remoteAudioEnabled && player) {
+    if (lastVoiceId) {
+      player.src = '/api/voice/latest.wav?v=' + encodeURIComponent(lastVoiceId);
+      player.play().catch(() => {});
+      toast('🎧 Audio en este dispositivo activado');
+    } else {
+      // Desbloquear contexto de audio en navegadores móviles con silencio mínimo
+      player.src = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
+      player.play().catch(() => {});
+      toast('🎧 Listo: escucharás a Kz aquí en su próximo mensaje');
+    }
+  } else if (player) {
+    player.pause();
+    toast('🎧 Audio en este dispositivo apagado');
+  }
+};
+updateRemoteAudioBtn();
+
 async function refreshMessages() {
   try {
     const r = await fetch('/api/messages');
     const data = await r.json();
     renderChatList(data.messages || [], data.conversation_id);
+    const vid = data.voice_id || '';
+    if (vid) {
+      if (lastVoiceId === null) {
+        lastVoiceId = vid;
+      } else if (vid !== lastVoiceId) {
+        lastVoiceId = vid;
+        if (remoteAudioEnabled) {
+          const player = document.getElementById('kz-voice-player');
+          if (player) {
+            player.src = '/api/voice/latest.wav?v=' + encodeURIComponent(vid);
+            player.play().catch(() => {});
+          }
+        }
+      }
+    }
   } catch {}
 }
 
@@ -916,6 +1146,27 @@ document.getElementById('btn-rec').onclick = async () => {
 document.getElementById('btn-sync').onclick = async () => {
   await apiPost('sync', {});
   toast('sync_notas.sh corriendo en segundo plano');
+};
+document.getElementById('btn-latido').onclick = async () => {
+  const btn = document.getElementById('btn-latido');
+  const isMelc = !!(state && state.melc);
+  btn.disabled = true;
+  btn.dataset.sending = '1';
+  const res = await apiPost('latido', {});
+  btn.disabled = false;
+  if (res && res.ok) {
+    btn.classList.add('active-orange');
+    btn.textContent = isMelc ? '🔔 Enviado' : '💓 ¡Enviado!';
+    toast(isMelc ? '🔔 Pulso enviado' : '💓 Latido enviado a Kz');
+    setTimeout(() => {
+      delete btn.dataset.sending;
+      btn.classList.remove('active-orange');
+      btn.textContent = (state && state.melc) ? '🔔 Pulso' : '💓 Latido';
+    }, 1800);
+  } else {
+    delete btn.dataset.sending;
+    toast((res && res.error) || 'No se pudo enviar');
+  }
 };
 
 document.querySelectorAll('#gallery-tabs .tab').forEach(btn => {
@@ -1191,6 +1442,34 @@ document.getElementById('pr-input').addEventListener('keydown', e => {
   if (e.key === 'Enter') { e.preventDefault(); sendPrInput(); }
   if (e.key === 'Escape') document.getElementById('private-room').classList.remove('open');
 });
+
+// Navegación móvil (Chat / Kz / Flota / Privado)
+function setMobileView(view) {
+  const layout = document.getElementById('layout');
+  if (view === 'private') {
+    if (state && state.melc) return;
+    document.getElementById('private-room').classList.add('open');
+    renderPrivateRoomMedia();
+    return;
+  }
+  layout.classList.remove('mobile-view-chat', 'mobile-view-left', 'mobile-view-right');
+  layout.classList.add('mobile-view-' + view);
+  document.querySelectorAll('#mobile-nav .mnav-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.view === view);
+  });
+  if (view === 'chat') {
+    const chat = document.getElementById('chat');
+    if (chat) chat.scrollTop = chat.scrollHeight;
+  }
+}
+document.querySelectorAll('#mobile-nav .mnav-btn').forEach(btn => {
+  btn.addEventListener('click', () => setMobileView(btn.dataset.view));
+});
+
+// Registro de Service Worker PWA
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('/sw.js').catch(() => {});
+}
 
 refreshState();
 refreshMessages();

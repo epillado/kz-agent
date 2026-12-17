@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Casa Z — Servidor web local para Kz (v0.2).
+"""Casa Z — Servidor web local y Tailscale para Kz (v0.3).
 
-Solo escucha en 127.0.0.1:7777 (nunca expuesto a LAN).
+Escucha en 0.0.0.0:7777 pero SOLO acepta clientes de loopback (127.0.0.1 / ::1)
+y red privada Tailscale (100.64.0.0/10, fd7a:115c:a1e0::/48). Nunca expuesto a LAN.
 Sirve:
   - Chat limpio leyendo el transcript activo de Antigravity + mensajes de
     Casa Z (filtrando 100% <SYSTEM_MESSAGE>, logs y tool calls).
@@ -16,6 +17,7 @@ Sirve:
 from __future__ import annotations
 
 import datetime
+import ipaddress
 import json
 import mimetypes
 import os
@@ -38,6 +40,8 @@ VOZ_MODE_FILE = PRESENCE / "voz.mode"
 QUICK_FILE = PRESENCE / "app-quick.json"
 PRIVATE_ZONES_FILE = PRESENCE / "app-private-zones.json"
 LALO_LOG_FILE = PRESENCE / "app-lalo-log.jsonl"
+LAST_VOICE_WAV = Path("/tmp/casa-z-last-voice.wav")
+LAST_VOICE_ID = Path("/tmp/casa-z-last-voice.id")
 APP_DIR = Path(__file__).resolve().parent
 STATIC_DIR = APP_DIR / "static"
 AGY_DIR = Path.home() / ".gemini" / "antigravity-cli"
@@ -46,8 +50,25 @@ SETTINGS_FILE = AGY_DIR / "settings.json"
 PLAYBOOK_DIR = Path.home() / "Workspace" / "playbook"
 NEMO_INBOX = Path.home() / "nemo" / "presence" / "social" / "inbox-kz.md"
 
-HOST = "127.0.0.1"
+HOST = os.environ.get("CASAZ_HOST", "0.0.0.0")
 PORT = int(os.environ.get("CASAZ_PORT", "7777"))
+
+ALLOWED_NETWORKS = (
+    ipaddress.ip_network("127.0.0.0/8"),
+    ipaddress.ip_network("::1/128"),
+    ipaddress.ip_network("100.64.0.0/10"),        # Tailscale IPv4 CGNAT
+    ipaddress.ip_network("fd7a:115c:a1e0::/48"),  # Tailscale IPv6 ULA
+)
+
+
+def is_allowed_ip(addr: str) -> bool:
+    try:
+        ip = ipaddress.ip_address(addr)
+        if isinstance(ip, ipaddress.IPv6Address) and ip.ipv4_mapped:
+            ip = ip.ipv4_mapped
+        return any(ip in net for net in ALLOWED_NETWORKS)
+    except ValueError:
+        return False
 
 USER_REQ_RE = re.compile(r"<USER_REQUEST>\s*(.*?)\s*</USER_REQUEST>", re.S)
 IMAGE_EXTS = {".jpg", ".jpeg", ".png", ".webp", ".gif"}
@@ -71,6 +92,10 @@ MODEL_OPTIONS = [
 mimetypes.add_type("video/mp4", ".mp4")
 mimetypes.add_type("video/webm", ".webm")
 mimetypes.add_type("image/webp", ".webp")
+mimetypes.add_type("application/manifest+json", ".webmanifest")
+mimetypes.add_type("image/svg+xml", ".svg")
+mimetypes.add_type("application/javascript", ".js")
+mimetypes.add_type("audio/wav", ".wav")
 
 
 def read_text(path: Path) -> str:
@@ -299,7 +324,11 @@ def load_chat_messages(limit: int = 90) -> dict[str, object]:
     trimmed = msgs[-limit:]
     for m in trimmed:
         m.pop("_epoch", None)
-    return {"conversation_id": conv_id, "messages": trimmed}
+    return {
+        "conversation_id": conv_id,
+        "messages": trimmed,
+        "voice_id": read_text(LAST_VOICE_ID).strip() if LAST_VOICE_WAV.exists() else "",
+    }
 
 
 def _media_kind(name_or_url: str) -> str:
@@ -744,6 +773,27 @@ def run_action(action: str, payload: dict[str, object]) -> dict[str, object]:
         )
         return {"ok": True, "output": "sync_notas.sh lanzado en segundo plano"}
 
+    if action == "latido":
+        now_dt = datetime.datetime.now().astimezone()
+        now_hhmm = now_dt.strftime("%H:%M")
+        iso_ts = now_dt.isoformat()
+        melc_on = is_melc_on()
+        if melc_on:
+            label = "🔔 Pulso"
+            header = f"## {now_hhmm} — Lalo (Casa Z · 🔔 Pulso)"
+            msg = "[PULSO_MANUAL] Pulso operativo desde Casa Z."
+        else:
+            label = "💓 Latido"
+            header = f"## {now_hhmm} — Lalo (Casa Z · 💓 Latido)"
+            msg = "[LATIDO_MANUAL] Lalo te picó las costillas para despertarte con iniciativa libre."
+        inbox_lalo = SOCIAL / "inbox-lalo.md"
+        SOCIAL.mkdir(parents=True, exist_ok=True)
+        with inbox_lalo.open("a", encoding="utf-8") as fh:
+            fh.write(f"\n{header}\n\n{msg}\n\n— Lalo\n")
+        with LALO_LOG_FILE.open("a", encoding="utf-8") as lf:
+            lf.write(json.dumps({"ts": iso_ts, "text": label}, ensure_ascii=False) + "\n")
+        return {"ok": True, "ts": now_hhmm, "label": label}
+
     if action == "stage":
         url = str(payload.get("url") or "")
         caption = str(payload.get("caption") or "")
@@ -803,6 +853,13 @@ class CasaZHandler(BaseHTTPRequestHandler):
     def log_message(self, fmt: str, *args: object) -> None:
         pass
 
+    def _guard_client(self) -> bool:
+        ip = self.client_address[0] if self.client_address else ""
+        if not is_allowed_ip(ip):
+            self.send_error(HTTPStatus.FORBIDDEN, "Solo acceso local o Tailscale")
+            return False
+        return True
+
     def _send_json(self, data: object, status: int = 200) -> None:
         raw = json.dumps(data, ensure_ascii=False).encode("utf-8")
         self.send_response(status)
@@ -827,17 +884,38 @@ class CasaZHandler(BaseHTTPRequestHandler):
         self.wfile.write(raw)
 
     def do_GET(self) -> None:
+        if not self._guard_client():
+            return
         parsed = urllib.parse.urlparse(self.path)
         p = parsed.path
 
         if p in ("/", "/index.html"):
             self._send_file(STATIC_DIR / "index.html")
             return
+        if p == "/manifest.json":
+            path = STATIC_DIR / "manifest.json"
+            if not path.exists():
+                self.send_error(HTTPStatus.NOT_FOUND)
+                return
+            raw = path.read_bytes()
+            self.send_response(HTTPStatus.OK)
+            self.send_header("Content-Type", "application/manifest+json; charset=utf-8")
+            self.send_header("Content-Length", str(len(raw)))
+            self.send_header("Cache-Control", "no-cache")
+            self.end_headers()
+            self.wfile.write(raw)
+            return
+        if p in ("/icon.svg", "/sw.js"):
+            self._send_file(STATIC_DIR / p.lstrip("/"))
+            return
         if p == "/api/state":
             self._send_json(get_state())
             return
         if p == "/api/messages":
             self._send_json(load_chat_messages())
+            return
+        if p == "/api/voice/latest.wav":
+            self._send_file(LAST_VOICE_WAV)
             return
         if p.startswith("/media/"):
             rel = urllib.parse.unquote(p[len("/media/"):]).lstrip("/")
@@ -858,6 +936,8 @@ class CasaZHandler(BaseHTTPRequestHandler):
         self.send_error(HTTPStatus.NOT_FOUND)
 
     def do_POST(self) -> None:
+        if not self._guard_client():
+            return
         parsed = urllib.parse.urlparse(self.path)
         if not parsed.path.startswith("/api/action/"):
             self.send_error(HTTPStatus.NOT_FOUND)
@@ -874,7 +954,7 @@ class CasaZHandler(BaseHTTPRequestHandler):
 
 def main() -> None:
     srv = ThreadingHTTPServer((HOST, PORT), CasaZHandler)
-    print(f"Casa Z v0.2 escuchando en http://{HOST}:{PORT}", flush=True)
+    print(f"Casa Z v0.3 escuchando en http://{HOST}:{PORT} (solo loopback + Tailscale)", flush=True)
     try:
         srv.serve_forever()
     except KeyboardInterrupt:
