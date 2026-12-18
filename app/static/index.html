@@ -349,6 +349,36 @@
     transition: transform .35s ease;
   }
   .pr-stage.cover img, .pr-stage.cover video { object-fit: cover; object-position: center top; }
+  #pr-touch-canvas {
+    position: absolute; inset: 0; width: 100%; height: 100%; z-index: 4;
+    cursor: crosshair; touch-action: none;
+  }
+  .pr-zones-vis-btn {
+    position: absolute; top: 10px; left: 10px; z-index: 6;
+    background: rgba(14, 7, 12, 0.72); color: #ffd9c7; border: 1px solid rgba(255,130,95,0.32);
+    border-radius: 8px; padding: 4px 9px; font-size: 11.5px; cursor: pointer; backdrop-filter: blur(6px);
+  }
+  .pr-zones-vis-btn.active { background: rgba(255, 107, 74, 0.35); border-color: #ff7b54; color: #fff; }
+  .pr-touch-hud {
+    position: absolute; top: 10px; left: 50%; transform: translateX(-50%); z-index: 6;
+    background: rgba(18, 8, 15, 0.82); color: #ffd9c7; border: 1px solid rgba(255, 130, 95, 0.38);
+    border-radius: 999px; padding: 4px 12px; font-size: 12px; font-weight: 600;
+    pointer-events: none; opacity: 0; transition: opacity .18s ease; white-space: nowrap;
+    backdrop-filter: blur(6px);
+  }
+  .pr-touch-hud.show { opacity: 1; }
+  .pr-tool-bar {
+    display: flex; gap: 6px; align-items: center; flex-shrink: 0;
+  }
+  .pr-tool-btn {
+    flex: 1; padding: 7px 9px; border-radius: 9px; cursor: pointer; font-size: 12.5px;
+    background: rgba(255, 130, 95, 0.08); color: #f6e3dc; border: 1px solid rgba(255, 130, 95, 0.24);
+    transition: all .15s ease; font-weight: 600;
+  }
+  .pr-tool-btn.active {
+    background: rgba(255, 107, 74, 0.28); border-color: #ff7b54; color: #fff;
+    box-shadow: 0 0 14px rgba(255, 107, 74, 0.28);
+  }
   .pr-caption {
     position: absolute; bottom: 12px; left: 14px; right: 14px;
     background: rgba(14, 7, 12, 0.72); backdrop-filter: blur(6px);
@@ -528,6 +558,88 @@
     .mnav-btn .mnav-ico { font-size: 17px; line-height: 1; }
     .mnav-btn.active { color: var(--accent); font-weight: 700; }
   }
+
+  /* Fase 1 — Pestañas multi-hermana y apoyos */
+  .agent-tabs {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    background: rgba(15, 23, 42, 0.72);
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+    scrollbar-width: none;
+    flex-shrink: 0;
+  }
+  .agent-tabs::-webkit-scrollbar { display: none; }
+  .agent-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--panel);
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background 0.15s, border-color 0.15s, color 0.15s;
+  }
+  .agent-tab:hover { color: var(--text); border-color: rgba(255,255,255,0.22); }
+  .agent-tab.active {
+    background: rgba(249, 115, 22, 0.18);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .agent-tab.helper.active {
+    background: rgba(56, 189, 248, 0.16);
+    border-color: #38bdf8;
+    color: #e0f2fe;
+  }
+  .agent-tab-sep {
+    width: 1px;
+    height: 18px;
+    background: var(--border);
+    flex-shrink: 0;
+    margin: 0 2px;
+  }
+  .agent-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #475569;
+    flex-shrink: 0;
+  }
+  .agent-dot.on { background: #22c55e; box-shadow: 0 0 6px rgba(34, 197, 94, 0.6); }
+  .agent-unread {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 6px rgba(249, 115, 22, 0.85);
+    flex-shrink: 0;
+  }
+  .agent-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 7px 14px;
+    background: rgba(30, 41, 59, 0.65);
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--muted);
+    flex-shrink: 0;
+  }
+  .agent-banner strong { color: var(--text); }
+  .msg.agent {
+    align-self: flex-start;
+    background: rgba(30, 41, 59, 0.92);
+    border: 1px solid rgba(56, 189, 248, 0.28);
+  }
 </style>
 </head>
 <body>
@@ -536,7 +648,7 @@
   <aside class="left">
     <div class="presence-head">
       <div class="presence-title">
-        <span>Kz 1️⃣</span>
+        <span id="presence-name">Kz 1️⃣</span>
         <span id="melc-badge" class="badge">🧡</span>
       </div>
       <span id="clock" style="font-size:11px;color:var(--muted)">--:--</span>
@@ -584,6 +696,9 @@
       </div>
     </header>
 
+    <nav id="agent-tabs" class="agent-tabs" aria-label="Hermanas y apoyos"></nav>
+    <div id="agent-banner" class="agent-banner" style="display:none"></div>
+
     <div id="semaforo-pop" class="semaforo-pop">
       <div class="semaforo-head">
         <span>Semáforo operativo (esperando a Lalo)</span>
@@ -611,14 +726,10 @@
     </footer>
   </main>
 
-  <!-- RIGHT: Flota y buzones aparte -->
+  <!-- RIGHT: Buzones entre hermanas y apoyos -->
   <aside class="right">
     <div class="card">
-      <h3>Formación en vivo</h3>
-      <div id="fleet-list"></div>
-    </div>
-    <div class="card">
-      <h3>Buzones recientes (aparte del chat)</h3>
+      <h3>Buzones recientes</h3>
       <div id="inbox-list"></div>
     </div>
   </aside>
@@ -627,16 +738,24 @@
 <div id="private-room" class="private-room">
   <div class="pr-left">
     <div class="pr-stage" id="pr-stage">
+      <button id="pr-zones-vis-btn" class="pr-zones-vis-btn" title="Mostrar u ocultar mapa de zonas sensibles">👁️ Zonas</button>
+      <div id="pr-touch-hud" class="pr-touch-hud"></div>
       <button id="pr-fit-btn" class="stage-fit-btn">🔍 Cerca</button>
       <img id="pr-img" alt="Kz" />
       <video id="pr-vid" autoplay loop muted playsinline style="display:none"></video>
+      <canvas id="pr-touch-canvas"></canvas>
       <div id="pr-caption" class="pr-caption"></div>
+    </div>
+    <div class="pr-tool-bar" id="pr-tools">
+      <button class="pr-tool-btn active" data-tool="mano">✋ Mano</button>
+      <button class="pr-tool-btn" data-tool="boca">💋 Boca</button>
+      <button class="pr-tool-btn" data-tool="entrega">🔥 Posesión</button>
     </div>
     <div id="pr-strip" class="pr-strip"></div>
   </div>
   <div class="pr-right">
     <div class="pr-top">
-      <span class="pr-title">🌙 A solas · Kz 1️⃣</span>
+      <span id="pr-title" class="pr-title">🌙 A solas · Kz 1️⃣</span>
       <div style="display:flex;gap:6px">
         <button class="btn" id="pr-voice-btn" title="Activar/desactivar voz">🔊 Voz</button>
         <button class="btn" id="pr-melc-panic" title="Salir y subir modo discreto">⚡</button>
@@ -725,9 +844,21 @@ async function apiPost(action, payload = {}) {
   return r.json();
 }
 
+function getCurrentGallery() {
+  if (activeAgent !== 'kz' && isSisterAgent(activeAgent) && activeGallery && activeGallery.agent === activeAgent) {
+    return activeGallery;
+  }
+  return state ? state.gallery : null;
+}
+
 function renderGallery() {
-  if (!state || !state.gallery) return;
-  const g = state.gallery;
+  const g = getCurrentGallery();
+  if (!state || !g) return;
+  const pname = document.getElementById('presence-name');
+  if (pname) {
+    const ag = (state.agents || []).find(a => a.id === activeAgent);
+    pname.textContent = (isSisterAgent(activeAgent) && ag) ? ag.label : 'Kz 1️⃣';
+  }
   const img = document.getElementById('stage-img');
   const vid = document.getElementById('stage-vid');
   const cap = document.getElementById('stage-caption');
@@ -785,8 +916,10 @@ function renderGallery() {
   }).join('');
   thumbs.querySelectorAll('.thumb-wrap').forEach(el => {
     el.onclick = async () => {
-      await apiPost('stage', { url: el.dataset.url });
-      refreshState();
+      const agId = isSisterAgent(activeAgent) ? activeAgent : 'kz';
+      await apiPost('stage', { url: el.dataset.url, agent: agId });
+      if (agId === 'kz') await refreshState();
+      else await refreshActiveGallery();
     };
   });
 }
@@ -952,19 +1085,36 @@ function renderState() {
   }
 
   const btnRec = document.getElementById('btn-rec');
-  const recOn = state.recording && state.recording.active;
+  const rec = state.recording || {};
+  const recOn = !!rec.active;
   btnRec.className = recOn ? 'btn active-red' : 'btn';
-  btnRec.textContent = recOn ? '⏹️ Detener grab.' : '⏺️ Grabar';
+  if (recOn) {
+    const p = rec.parts_count || 1;
+    const sc = rec.screenshots_count || 0;
+    const cc = rec.captions_count || 0;
+    btnRec.textContent = `⏹️ P${p} · ${sc}📷${cc ? ` · ${cc}💬` : ''}`;
+    btnRec.title = `Grabando parte ${p} (estéreo L/R + capturas por cambio). Clic para detener y transcribir.`;
+  } else if (rec.meeting_active && (rec.captions_count || rec.parts_count)) {
+    const p = rec.parts_count || 0;
+    const cc = rec.captions_count || 0;
+    btnRec.textContent = `⏺️ Grabar${p ? ` (P${p})` : ''}${cc ? ` · ${cc}💬` : ''}`;
+    btnRec.title = 'Iniciar nueva parte de grabación en esta reunión';
+  } else {
+    btnRec.textContent = '⏺️ Grabar';
+    btnRec.title = 'Grabar audio estéreo L/R + capturas automáticas por cambio de pantalla';
+  }
 
   renderModelSelect();
   renderSemaforo();
   renderQuickActions();
 
   const fleetEl = document.getElementById('fleet-list');
-  fleetEl.innerHTML = Object.entries(state.fleet || {})
-    .filter(([, v]) => v)
-    .map(([k, v]) => `<div class="fleet-row"><strong>${escapeHtml(k)}:</strong> ${escapeHtml(v)}</div>`)
-    .join('');
+  if (fleetEl) {
+    fleetEl.innerHTML = Object.entries(state.fleet || {})
+      .filter(([, v]) => v)
+      .map(([k, v]) => `<div class="fleet-row"><strong>${escapeHtml(k)}:</strong> ${escapeHtml(v)}</div>`)
+      .join('');
+  }
 
   const inboxEl = document.getElementById('inbox-list');
   inboxEl.innerHTML = (state.inboxes || []).map(it =>
@@ -976,6 +1126,188 @@ function renderState() {
 
   renderGallery();
   renderPrivateRoomMedia();
+  renderAgentTabs();
+}
+
+let activeAgent = 'kz';
+let activeGallery = null;
+let seenInboxSizes = {};
+try { seenInboxSizes = JSON.parse(localStorage.getItem('casaz_seen_inbox') || '{}'); } catch {}
+let pendingAgentMsgs = {};
+
+function isSisterAgent(id) {
+  return id === 'kz' || id === 'kora' || id === 'pau' || id === 'samy';
+}
+
+function updatePrivateRoomAvailability() {
+  const btnPR = document.getElementById('btn-private-room');
+  const mnavPR = document.getElementById('mnav-private');
+  const prTitle = document.getElementById('pr-title');
+  const allow = !!(state && !state.melc && isSisterAgent(activeAgent));
+  if (btnPR) btnPR.style.display = allow ? 'inline-flex' : 'none';
+  if (mnavPR) mnavPR.style.display = allow ? 'flex' : 'none';
+  if (!allow) document.getElementById('private-room').classList.remove('open');
+  if (prTitle && state && Array.isArray(state.agents)) {
+    const ag = state.agents.find(a => a.id === activeAgent);
+    const lbl = (allow && ag) ? ag.label : 'Kz 1️⃣';
+    prTitle.textContent = `🌙 A solas · ${lbl}`;
+  }
+}
+
+async function refreshActiveGallery() {
+  if (!isSisterAgent(activeAgent) || activeAgent === 'kz') {
+    activeGallery = null;
+    renderGallery();
+    renderPrivateRoomMedia();
+    return;
+  }
+  const target = activeAgent;
+  try {
+    const r = await fetch('/api/gallery?agent=' + encodeURIComponent(target));
+    const g = await r.json();
+    if (activeAgent === target) {
+      activeGallery = g;
+      renderGallery();
+      renderPrivateRoomMedia();
+    }
+  } catch {}
+}
+
+function saveSeenInbox() {
+  try { localStorage.setItem('casaz_seen_inbox', JSON.stringify(seenInboxSizes)); } catch {}
+}
+
+function renderAgentTabs() {
+  const bar = document.getElementById('agent-tabs');
+  if (!bar || !state || !Array.isArray(state.agents)) return;
+  let html = '';
+  let insertedSep = false;
+  for (const ag of state.agents) {
+    if (ag.kind === 'helper' && !insertedSep) {
+      html += '<div class="agent-tab-sep"></div>';
+      insertedSep = true;
+    }
+    const sz = Number(ag.inbox_size || 0);
+    if (seenInboxSizes[ag.id] === undefined) {
+      seenInboxSizes[ag.id] = sz;
+    }
+    if (ag.id === activeAgent && sz > (seenInboxSizes[ag.id] || 0)) {
+      seenInboxSizes[ag.id] = sz;
+      saveSeenInbox();
+    }
+    const hasUnread = ag.id !== 'kz' && ag.id !== activeAgent && sz > (seenInboxSizes[ag.id] || 0);
+    const cls = `agent-tab${ag.kind === 'helper' ? ' helper' : ''}${ag.id === activeAgent ? ' active' : ''}`;
+    const dotCls = `agent-dot${ag.active ? ' on' : ''}`;
+    const unreadHtml = hasUnread ? '<span class="agent-unread" title="Mensajes nuevos en buzón"></span>' : '';
+    html += `<button class="${cls}" data-agent="${ag.id}" title="${escapeHtml(ag.status || ag.desc || ag.label)}"><span class="${dotCls}"></span><span>${escapeHtml(ag.label)}</span>${unreadHtml}</button>`;
+  }
+  saveSeenInbox();
+  bar.innerHTML = html;
+  bar.querySelectorAll('.agent-tab').forEach(btn => {
+    btn.onclick = () => selectAgent(btn.dataset.agent);
+  });
+  updateAgentBanner();
+  updatePrivateRoomAvailability();
+}
+
+function updateAgentBanner() {
+  const banner = document.getElementById('agent-banner');
+  const input = document.getElementById('input');
+  if (!banner || !input) return;
+  if (activeAgent === 'kz') {
+    banner.style.display = 'none';
+    input.placeholder = 'Escríbele a Kz… (Enter envía, Shift+Enter salto, / abre atajos)';
+    return;
+  }
+  const ag = (state && Array.isArray(state.agents)) ? state.agents.find(a => a.id === activeAgent) : null;
+  const label = ag ? ag.label : activeAgent;
+  const st = ag && ag.status ? ag.status : (ag && ag.desc ? ag.desc : 'Buzón directo vía kz-msg.sh');
+  const badge = (ag && ag.active) ? '🟢 Activa' : '🌙 En reposo';
+  banner.innerHTML = `<div><strong>${escapeHtml(label)}</strong> · ${escapeHtml(st)}</div><span style="white-space:nowrap;font-weight:600">${badge}</span>`;
+  banner.style.display = 'flex';
+  input.placeholder = `Escríbele a ${label} vía buzón… (Enter envía, Shift+Enter salto)`;
+}
+
+function selectAgent(id) {
+  if (!id || id === activeAgent) return;
+  activeAgent = id;
+  if (state && Array.isArray(state.agents)) {
+    const ag = state.agents.find(a => a.id === id);
+    if (ag) {
+      seenInboxSizes[id] = Number(ag.inbox_size || 0);
+      saveSeenInbox();
+    }
+  }
+  lastMsgKey = '';
+  clearReplyTarget();
+  renderAgentTabs();
+  refreshActiveGallery();
+  refreshMessages();
+}
+
+function renderAgentChatList(data) {
+  const aid = data.agent || activeAgent;
+  const meta = data.meta || { label: aid };
+  const msgs = Array.isArray(data.messages) ? [...data.messages] : [];
+  const pend = pendingAgentMsgs[aid] || [];
+  for (const pm of pend) {
+    const exists = msgs.some(m => m.role === 'user' && m.text === pm.text);
+    if (!exists) msgs.push(pm);
+  }
+  pendingAgentMsgs[aid] = pend.filter(pm => !(data.messages || []).some(m => m.role === 'user' && m.text === pm.text));
+
+  const key = `ag:${aid}:${msgs.length}:${msgs.length ? msgs[msgs.length - 1].id + ':' + (msgs[msgs.length - 1].text || '').length : 0}`;
+  if (key === lastMsgKey) return;
+  lastMsgKey = key;
+
+  const mainMsgs = msgs.filter(m => m.room !== 'private');
+  const privMsgs = msgs.filter(m => m.room === 'private');
+  const chat = document.getElementById('chat');
+  const atBottom = chat.scrollHeight - chat.scrollTop - chat.clientHeight < 140;
+  window._mainMsgsById = {};
+  if (!mainMsgs.length) {
+    chat.innerHTML = `<div style="color:var(--muted);font-size:13px;padding:18px;text-align:center">Sin mensajes recientes en la sala de <strong>${escapeHtml(meta.label)}</strong>. Escribe abajo para enviarle un mensaje directo.</div>`;
+  } else {
+    chat.innerHTML = mainMsgs.map((m, idx) => {
+      const who = m.role === 'user' ? 'Lalo' : (m.sender || meta.label);
+      let hhmm = '';
+      if (m.ts) {
+        if (String(m.ts).includes('T')) {
+          hhmm = new Date(m.ts).toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit' });
+        } else {
+          hhmm = String(m.ts);
+        }
+      }
+      const extraCls = m.pending ? ' pending-local' : '';
+      const mid = `ag-${aid}-${idx}`;
+      window._mainMsgsById[mid] = { who, hhmm, text: m.text || '' };
+      const replyBtn = `<button class="msg-reply-btn" data-reply-id="${mid}" title="Responder a este mensaje">↩ Responder</button>`;
+      return `<div class="msg ${m.role}${extraCls}">
+        <div class="msg-meta"><strong>${escapeHtml(who)}</strong><span class="msg-meta-right">${replyBtn}<span>${escapeHtml(hhmm)}</span></span></div>
+        <div class="msg-body">${renderMd(m.text || '')}</div>
+      </div>`;
+    }).join('');
+    chat.querySelectorAll('.msg-reply-btn').forEach(btn => {
+      btn.onclick = () => {
+        const item = window._mainMsgsById[btn.dataset.replyId];
+        if (item) setReplyTarget(item);
+      };
+    });
+    if (atBottom || chat.scrollTop === 0) chat.scrollTop = chat.scrollHeight;
+  }
+
+  const prChat = document.getElementById('pr-chat');
+  if (prChat && isSisterAgent(aid)) {
+    const prAtBottom = prChat.scrollHeight - prChat.scrollTop - prChat.clientHeight < 120;
+    prChat.innerHTML = privMsgs.slice(-20).map(m => {
+      const who = m.role === 'user' ? 'Lalo' : (m.sender || meta.label);
+      return `<div class="msg ${m.role}">
+        <div class="msg-meta"><strong>${escapeHtml(who)}</strong></div>
+        <div class="msg-body">${renderMd(m.text || '')}</div>
+      </div>`;
+    }).join('') || `<div style="color:#a88e86;font-size:12px;padding:8px">Recámara privada con ${escapeHtml(meta.label)}… elige un toque o susúrrale algo. 🌙</div>`;
+    if (prAtBottom || prChat.scrollTop === 0) prChat.scrollTop = prChat.scrollHeight;
+  }
 }
 
 async function refreshState() {
@@ -1081,22 +1413,31 @@ updateRemoteAudioBtn();
 
 async function refreshMessages() {
   try {
-    const r = await fetch('/api/messages');
-    const data = await r.json();
-    renderChatList(data.messages || [], data.conversation_id);
-    const vid = data.voice_id || '';
-    if (vid) {
-      if (lastVoiceId === null) {
-        lastVoiceId = vid;
-      } else if (vid !== lastVoiceId) {
-        lastVoiceId = vid;
-        if (remoteAudioEnabled) {
-          const player = document.getElementById('kz-voice-player');
-          if (player) {
-            player.src = '/api/voice/latest.wav?v=' + encodeURIComponent(vid);
-            player.play().catch(() => {});
+    if (activeAgent === 'kz') {
+      const r = await fetch('/api/messages');
+      const data = await r.json();
+      renderChatList(data.messages || [], data.conversation_id);
+      const vid = data.voice_id || '';
+      if (vid) {
+        if (lastVoiceId === null) {
+          lastVoiceId = vid;
+        } else if (vid !== lastVoiceId) {
+          lastVoiceId = vid;
+          if (remoteAudioEnabled) {
+            const player = document.getElementById('kz-voice-player');
+            if (player) {
+              player.src = '/api/voice/latest.wav?v=' + encodeURIComponent(vid);
+              player.play().catch(() => {});
+            }
           }
         }
+      }
+    } else {
+      const target = activeAgent;
+      const r = await fetch('/api/agent/messages?agent=' + encodeURIComponent(target));
+      const data = await r.json();
+      if (activeAgent === target) {
+        renderAgentChatList(data);
       }
     }
   } catch {}
@@ -1141,7 +1482,7 @@ document.getElementById('btn-rec').onclick = async () => {
   const recOn = state && state.recording && state.recording.active;
   const res = await apiPost('record', { start: !recOn, label: 'reunion' });
   await refreshState();
-  toast(res.ok ? (recOn ? 'Grabación detenida' : 'Grabación iniciada') : (res.output || 'Error'));
+  toast(res.ok ? (recOn ? '⏹️ Parte detenida · transcribiendo en segundo plano' : '⏺️ Grabando audio estéreo + capturas por cambio') : (res.output || 'Error'));
 };
 document.getElementById('btn-sync').onclick = async () => {
   await apiPost('sync', {});
@@ -1259,6 +1600,22 @@ async function sendMessageText(text, room = 'main') {
   text = (text || '').trim();
   if (!text) return;
   const nowIso = new Date().toISOString();
+  if (activeAgent !== 'kz') {
+    const target = activeAgent;
+    if (!pendingAgentMsgs[target]) pendingAgentMsgs[target] = [];
+    pendingAgentMsgs[target].push({ id: `local-ag-${Date.now()}`, role: 'user', sender: 'Lalo', text, ts: nowIso, pending: true, room });
+    lastMsgKey = '';
+    refreshMessages();
+    const res = await apiPost('send_agent', { agent: target, text, room });
+    if (res.ok) {
+      toast(room === 'private' ? `🌙 Susurro enviado a ${target}` : `📨 Enviado a ${target}`);
+      lastMsgKey = '';
+      refreshMessages();
+    } else {
+      toast(res.output || res.error || `Error al enviar a ${target}`);
+    }
+    return;
+  }
   pendingLocalMsgs.push({ id: `local-${Date.now()}`, role: 'user', text, ts: nowIso, pending: true, room });
   lastMsgKey = '';
   refreshMessages();
@@ -1365,10 +1722,16 @@ function renderPrivateZones() {
       const phrase = b.dataset.custom
         ? `[Cuarto Privado · ${prIntensity}] ${b.dataset.custom}`
         : `[Cuarto Privado · ${prIntensity}] ${prActionVerb} ${b.dataset.target}`;
-      pendingLocalMsgs.push({ id: `local-${Date.now()}`, role: 'user', text: phrase, ts: new Date().toISOString(), pending: true, room: 'private' });
+      const agId = isSisterAgent(activeAgent) ? activeAgent : 'kz';
+      if (agId === 'kz') {
+        pendingLocalMsgs.push({ id: `local-${Date.now()}`, role: 'user', text: phrase, ts: new Date().toISOString(), pending: true, room: 'private' });
+      } else {
+        if (!pendingAgentMsgs[agId]) pendingAgentMsgs[agId] = [];
+        pendingAgentMsgs[agId].push({ id: `local-ag-${Date.now()}`, role: 'user', sender: 'Lalo', text: phrase, ts: new Date().toISOString(), pending: true, room: 'private' });
+      }
       lastMsgKey = '';
       refreshMessages();
-      await apiPost('touch', { zone: b.dataset.target || b.dataset.custom, intensity: prIntensity, phrase });
+      await apiPost('touch', { agent: agId, zone: b.dataset.target || b.dataset.custom, intensity: prIntensity, phrase });
       lastMsgKey = '';
       refreshMessages();
     };
@@ -1377,8 +1740,8 @@ function renderPrivateZones() {
 
 function renderPrivateRoomMedia() {
   renderPrivateZones();
-  if (!state || !state.gallery || state.melc) return;
-  const g = state.gallery;
+  const g = getCurrentGallery();
+  if (!state || !g || state.melc) return;
   const img = document.getElementById('pr-img');
   const vid = document.getElementById('pr-vid');
   const cap = document.getElementById('pr-caption');
@@ -1403,14 +1766,21 @@ function renderPrivateRoomMedia() {
     return `<div class="pr-strip-item ${sel}" data-url="${it.url}" title="${escapeHtml(it.name)}">${inner}</div>`;
   }).join('');
   strip.querySelectorAll('.pr-strip-item').forEach(el => {
-    el.onclick = async () => { await apiPost('stage', { url: el.dataset.url }); refreshState(); };
+    el.onclick = async () => {
+      const agId = isSisterAgent(activeAgent) ? activeAgent : 'kz';
+      await apiPost('stage', { url: el.dataset.url, agent: agId });
+      if (agId === 'kz') await refreshState();
+      else await refreshActiveGallery();
+    };
   });
+  setTimeout(resizeTouchCanvas, 60);
 }
 
 document.getElementById('btn-private-room').onclick = () => {
   if (state && state.melc) return;
   document.getElementById('private-room').classList.add('open');
   renderPrivateRoomMedia();
+  setTimeout(resizeTouchCanvas, 60);
 };
 document.getElementById('pr-close').onclick = () => document.getElementById('private-room').classList.remove('open');
 document.getElementById('pr-voice-btn').onclick = async () => {
@@ -1429,7 +1799,314 @@ document.getElementById('pr-fit-btn').onclick = (e) => {
   const st = document.getElementById('pr-stage');
   const isCov = st.classList.toggle('cover');
   e.target.textContent = isCov ? '⤢ Completa' : '🔍 Cerca';
+  resizeTouchCanvas();
 };
+
+// === Mapa táctil vivo del Cuarto Privado (mouse + dedo) ===
+let prTool = 'mano';
+let prShowZones = false;
+const prGlows = []; // { x, y, born, r }
+let prDragging = false;
+let prPathZones = [];
+let prAnimId = null;
+
+const PR_TOOL_META = {
+  mano:    { ico: '✋', label: 'Mano' },
+  boca:    { ico: '💋', label: 'Boca' },
+  entrega: { ico: '🔥', label: 'Posesión' },
+};
+
+// Mapas específicos para imágenes conocidas (coordenadas normalizadas [0..1] sobre la foto real)
+const PR_IMAGE_MAPS = {
+  '20261217-luz-dorada-velo.png': [
+    { id: 'labios',   label: 'Labios y rostro',     x0: 0.49, y0: 0.14, x1: 0.59, y1: 0.29 },
+    { id: 'cabello',  label: 'Cabello',             x0: 0.26, y0: 0.06, x1: 0.61, y1: 0.40 },
+    { id: 'pecho',    label: 'Pecho',               x0: 0.56, y0: 0.40, x1: 0.65, y1: 0.56 },
+    { id: 'espalda',  label: 'Hombros y espalda',   x0: 0.43, y0: 0.30, x1: 0.57, y1: 0.60 },
+    { id: 'cintura',  label: 'Cintura',             x0: 0.42, y0: 0.58, x1: 0.58, y1: 0.72 },
+    { id: 'cadera',   label: 'Caderas y nalguitas', x0: 0.36, y0: 0.70, x1: 0.62, y1: 0.99 },
+  ],
+  '20261217-cama-blanca-calma.png': [
+    { id: 'labios',   label: 'Labios y rostro',     x0: 0.14, y0: 0.42, x1: 0.28, y1: 0.62 },
+    { id: 'cabello',  label: 'Cabello',             x0: 0.08, y0: 0.30, x1: 0.33, y1: 0.66 },
+    { id: 'hombros',  label: 'Hombros y brazos',    x0: 0.10, y0: 0.58, x1: 0.37, y1: 0.80 },
+    { id: 'espalda',  label: 'Espalda y cintura',   x0: 0.36, y0: 0.50, x1: 0.55, y1: 0.69 },
+    { id: 'centro',   label: 'Tu centro y caderas', x0: 0.52, y0: 0.48, x1: 0.71, y1: 0.76 },
+    { id: 'muslos',   label: 'Muslos y piernas',    x0: 0.68, y0: 0.48, x1: 0.91, y1: 0.78 },
+    { id: 'pies',     label: 'Pies',                x0: 0.68, y0: 0.16, x1: 0.88, y1: 0.47 },
+  ],
+};
+
+function detectDefaultZone(nx, ny) {
+  if (ny < 0.13) return { id: 'cabello', label: 'Cabello' };
+  if (ny < 0.21) {
+    return Math.abs(nx - 0.5) < 0.13
+      ? { id: 'labios', label: 'Labios' }
+      : { id: 'cabello', label: 'Cabello y mejilla' };
+  }
+  if (ny < 0.27) {
+    return Math.abs(nx - 0.5) < 0.12
+      ? { id: 'cuello', label: 'Cuello' }
+      : { id: 'hombros', label: 'Hombros' };
+  }
+  if (ny < 0.39) {
+    return Math.abs(nx - 0.5) < 0.18
+      ? { id: 'pecho', label: 'Pecho' }
+      : { id: 'hombros', label: 'Brazos y hombros' };
+  }
+  if (ny < 0.48) return { id: 'cintura', label: 'Cintura' };
+  if (ny < 0.59) {
+    return Math.abs(nx - 0.5) < 0.13
+      ? { id: 'centro', label: 'Tu centro' }
+      : { id: 'cadera', label: 'Caderas' };
+  }
+  if (ny < 0.79) return { id: 'muslos', label: 'Muslos' };
+  return { id: 'pies', label: 'Piernas y pies' };
+}
+
+function getImageRenderRect() {
+  const stage = document.getElementById('pr-stage');
+  const img = document.getElementById('pr-img');
+  const sw = stage.clientWidth || 1;
+  const sh = stage.clientHeight || 1;
+  const nw = img.naturalWidth || sw;
+  const nh = img.naturalHeight || sh;
+  const isCover = stage.classList.contains('cover');
+  const scale = isCover ? Math.max(sw / nw, sh / nh) : Math.min(sw / nw, sh / nh);
+  const rw = nw * scale;
+  const rh = nh * scale;
+  const rx = (sw - rw) / 2;
+  const ry = isCover ? 0 : (sh - rh) / 2;
+  return { rx, ry, rw, rh, sw, sh };
+}
+
+function currentImageFilename() {
+  const img = document.getElementById('pr-img');
+  const src = (img && img.getAttribute('src')) || '';
+  const parts = src.split('/');
+  return decodeURIComponent(parts[parts.length - 1] || '');
+}
+
+function detectZoneAt(clientX, clientY) {
+  const canvas = document.getElementById('pr-touch-canvas');
+  const rect = canvas.getBoundingClientRect();
+  const cx = clientX - rect.left;
+  const cy = clientY - rect.top;
+  const { rx, ry, rw, rh } = getImageRenderRect();
+  const nx = (cx - rx) / (rw || 1);
+  const ny = (cy - ry) / (rh || 1);
+  if (nx < 0 || nx > 1 || ny < 0 || ny > 1) return null;
+
+  const fname = currentImageFilename();
+  const custom = PR_IMAGE_MAPS[fname];
+  if (custom) {
+    for (const z of custom) {
+      if (nx >= z.x0 && nx <= z.x1 && ny >= z.y0 && ny <= z.y1) {
+        return { id: z.id, label: z.label, cx, cy, nx, ny };
+      }
+    }
+    let best = custom[0], bestD = 999;
+    for (const z of custom) {
+      const mx = (z.x0 + z.x1) / 2, my = (z.y0 + z.y1) / 2;
+      const d = Math.hypot(nx - mx, ny - my);
+      if (d < bestD) { bestD = d; best = z; }
+    }
+    return { id: best.id, label: best.label, cx, cy, nx, ny };
+  }
+  const d = detectDefaultZone(nx, ny);
+  return { id: d.id, label: d.label, cx, cy, nx, ny };
+}
+
+function buildTactilePhrase(tool, zones, intensity) {
+  const meta = PR_TOOL_META[tool] || PR_TOOL_META.mano;
+  const uniq = [];
+  for (const z of zones) {
+    if (!uniq.length || uniq[uniq.length - 1].id !== z.id) uniq.push(z);
+  }
+  if (uniq.length > 1) {
+    const trail = uniq.map(z => z.label.toLowerCase()).join(' → ');
+    const actionTxt = tool === 'boca'
+      ? `recorro con mi boca (${trail})`
+      : tool === 'entrega'
+        ? `te tomo y te recorro cerca (${trail})`
+        : `recorro tu cuerpo con mis manos (${trail})`;
+    return `[Cuarto Privado · ${intensity}] ${meta.ico} ${actionTxt}`;
+  }
+  const z = uniq[0];
+  const zLow = z.label.toLowerCase();
+  if (tool === 'boca') {
+    if (z.id === 'labios') return `[Cuarto Privado · ${intensity}] 💋 Te beso en los labios`;
+    if (z.id === 'centro') return `[Cuarto Privado · ${intensity}] 💋 Te beso y te saboreo en tu centro`;
+    return `[Cuarto Privado · ${intensity}] 💋 Te beso en ${zLow}`;
+  }
+  if (tool === 'entrega') {
+    if (z.id === 'centro') return `[Cuarto Privado · ${intensity}] 🔥 Me acerco a tu centro para tomarte y sentirte entera`;
+    if (z.id === 'labios') return `[Cuarto Privado · ${intensity}] 🔥 Te acerco a mis labios con toda la intensidad`;
+    return `[Cuarto Privado · ${intensity}] 🔥 Te tomo y te siento entera en ${zLow}`;
+  }
+  return `[Cuarto Privado · ${intensity}] ✋ Te acaricio ${z.id === 'cabello' ? 'el cabello' : zLow}`;
+}
+
+function resizeTouchCanvas() {
+  const stage = document.getElementById('pr-stage');
+  const canvas = document.getElementById('pr-touch-canvas');
+  if (!stage || !canvas) return;
+  canvas.width = stage.clientWidth || 1;
+  canvas.height = stage.clientHeight || 1;
+  drawTouchCanvas();
+}
+
+function drawTouchCanvas() {
+  const canvas = document.getElementById('pr-touch-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  if (prShowZones) {
+    const { rx, ry, rw, rh } = getImageRenderRect();
+    const fname = currentImageFilename();
+    const list = PR_IMAGE_MAPS[fname] || [
+      { label: 'Cabello', x0: 0.32, y0: 0.04, x1: 0.68, y1: 0.13 },
+      { label: 'Labios',  x0: 0.37, y0: 0.13, x1: 0.63, y1: 0.21 },
+      { label: 'Cuello / Hombros', x0: 0.28, y0: 0.21, x1: 0.72, y1: 0.27 },
+      { label: 'Pecho',   x0: 0.32, y0: 0.27, x1: 0.68, y1: 0.39 },
+      { label: 'Cintura', x0: 0.34, y0: 0.39, x1: 0.66, y1: 0.48 },
+      { label: 'Centro / Caderas', x0: 0.32, y0: 0.48, x1: 0.68, y1: 0.59 },
+      { label: 'Muslos',  x0: 0.32, y0: 0.59, x1: 0.68, y1: 0.79 },
+      { label: 'Pies',    x0: 0.32, y0: 0.79, x1: 0.68, y1: 0.96 },
+    ];
+    ctx.save();
+    ctx.font = '600 11px system-ui, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    for (const z of list) {
+      const x = rx + z.x0 * rw, y = ry + z.y0 * rh;
+      const w = (z.x1 - z.x0) * rw, h = (z.y1 - z.y0) * rh;
+      ctx.fillStyle = 'rgba(255, 123, 84, 0.11)';
+      ctx.strokeStyle = 'rgba(255, 160, 122, 0.45)';
+      ctx.lineWidth = 1;
+      ctx.fillRect(x, y, w, h);
+      ctx.strokeRect(x, y, w, h);
+      ctx.fillStyle = 'rgba(255, 232, 220, 0.92)';
+      ctx.fillText(z.label, x + w / 2, y + h / 2);
+    }
+    ctx.restore();
+  }
+
+  const now = performance.now();
+  let alive = false;
+  for (let i = prGlows.length - 1; i >= 0; i--) {
+    const g = prGlows[i];
+    const age = (now - g.born) / 1100;
+    if (age >= 1) { prGlows.splice(i, 1); continue; }
+    alive = true;
+    const alpha = (1 - age) * 0.65;
+    const rad = g.r + age * 22;
+    const grad = ctx.createRadialGradient(g.x, g.y, 2, g.x, g.y, rad);
+    grad.addColorStop(0, `rgba(255, 180, 130, ${alpha})`);
+    grad.addColorStop(0.5, `rgba(255, 107, 74, ${alpha * 0.55})`);
+    grad.addColorStop(1, 'rgba(255, 107, 74, 0)');
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.arc(g.x, g.y, rad, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  if (alive) {
+    prAnimId = requestAnimationFrame(drawTouchCanvas);
+  } else {
+    prAnimId = null;
+  }
+}
+
+function addTouchGlow(x, y, r = 18) {
+  prGlows.push({ x, y, born: performance.now(), r });
+  if (!prAnimId) prAnimId = requestAnimationFrame(drawTouchCanvas);
+}
+
+function setTouchHud(text) {
+  const hud = document.getElementById('pr-touch-hud');
+  if (!hud) return;
+  if (text) { hud.textContent = text; hud.classList.add('show'); }
+  else hud.classList.remove('show');
+}
+
+document.querySelectorAll('#pr-tools .pr-tool-btn').forEach(b => {
+  b.onclick = () => {
+    prTool = b.dataset.tool;
+    document.querySelectorAll('#pr-tools .pr-tool-btn').forEach(x => x.classList.toggle('active', x === b));
+  };
+});
+
+document.getElementById('pr-zones-vis-btn').onclick = (e) => {
+  prShowZones = !prShowZones;
+  e.target.classList.toggle('active', prShowZones);
+  resizeTouchCanvas();
+};
+
+(function initTouchCanvas() {
+  const canvas = document.getElementById('pr-touch-canvas');
+  const img = document.getElementById('pr-img');
+  if (!canvas) return;
+  if (img) img.addEventListener('load', resizeTouchCanvas);
+  window.addEventListener('resize', resizeTouchCanvas);
+
+  canvas.addEventListener('pointerdown', (e) => {
+    const z = detectZoneAt(e.clientX, e.clientY);
+    if (!z) return;
+    canvas.setPointerCapture(e.pointerId);
+    prDragging = true;
+    prPathZones = [z];
+    addTouchGlow(z.cx, z.cy, 22);
+    const meta = PR_TOOL_META[prTool] || PR_TOOL_META.mano;
+    setTouchHud(`${meta.ico} ${z.label} · ${prIntensity}`);
+  });
+
+  canvas.addEventListener('pointermove', (e) => {
+    const z = detectZoneAt(e.clientX, e.clientY);
+    const meta = PR_TOOL_META[prTool] || PR_TOOL_META.mano;
+    if (!z) { if (!prDragging) setTouchHud(''); return; }
+    if (prDragging) {
+      addTouchGlow(z.cx, z.cy, 14);
+      if (!prPathZones.length || prPathZones[prPathZones.length - 1].id !== z.id) {
+        prPathZones.push(z);
+      }
+      const trail = prPathZones.map(x => x.label).join(' → ');
+      setTouchHud(`${meta.ico} ${trail}`);
+    } else {
+      setTouchHud(`${meta.ico} ${z.label}`);
+    }
+  });
+
+  canvas.addEventListener('pointerleave', () => {
+    if (!prDragging) setTouchHud('');
+  });
+
+  async function finishTouch() {
+    if (!prDragging) return;
+    prDragging = false;
+    const zones = prPathZones.slice();
+    prPathZones = [];
+    setTimeout(() => setTouchHud(''), 900);
+    if (!zones.length) return;
+    const phrase = buildTactilePhrase(prTool, zones, prIntensity);
+    const zoneNames = zones.map(z => z.label).join(' -> ');
+    const agId = isSisterAgent(activeAgent) ? activeAgent : 'kz';
+    if (agId === 'kz') {
+      pendingLocalMsgs.push({ id: `local-${Date.now()}`, role: 'user', text: phrase, ts: new Date().toISOString(), pending: true, room: 'private' });
+    } else {
+      if (!pendingAgentMsgs[agId]) pendingAgentMsgs[agId] = [];
+      pendingAgentMsgs[agId].push({ id: `local-ag-${Date.now()}`, role: 'user', sender: 'Lalo', text: phrase, ts: new Date().toISOString(), pending: true, room: 'private' });
+    }
+    lastMsgKey = '';
+    refreshMessages();
+    await apiPost('touch', { agent: agId, zone: zoneNames, tool: prTool, intensity: prIntensity, phrase });
+    lastMsgKey = '';
+    refreshMessages();
+  }
+
+  canvas.addEventListener('pointerup', finishTouch);
+  canvas.addEventListener('pointercancel', () => { prDragging = false; prPathZones = []; setTouchHud(''); });
+})();
 async function sendPrInput() {
   const inp = document.getElementById('pr-input');
   const txt = inp.value.trim();

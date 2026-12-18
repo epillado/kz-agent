@@ -36,12 +36,26 @@ case "${cmd}" in
 
     etiqueta="reunion"
     app_filter=""
+    custom_out=""
+    stereo_lr=1
     shift || true
     while [[ $# -gt 0 ]]; do
       case "$1" in
         --app)
           app_filter="${2:-}"
           shift 2
+          ;;
+        --out)
+          custom_out="${2:-}"
+          shift 2
+          ;;
+        --mono-mix)
+          stereo_lr=0
+          shift
+          ;;
+        --stereo-lr)
+          stereo_lr=1
+          shift
           ;;
         *)
           etiqueta="$1"
@@ -52,7 +66,12 @@ case "${cmd}" in
     # Sanitizar etiqueta
     etiqueta="$(echo "${etiqueta}" | tr ' /:.' '_')"
     ts="$(date '+%Y%m%d-%H%M%S')"
-    outfile="${DEST_DIR}/${ts}_${etiqueta}.mp3"
+    if [[ -n "${custom_out}" ]]; then
+      outfile="${custom_out}"
+      mkdir -p "$(dirname "${outfile}")"
+    else
+      outfile="${DEST_DIR}/${ts}_${etiqueta}.mp3"
+    fi
     logfile="${KZ_HOME}/presence/audio-record.log"
 
     # Detectar dispositivos por defecto de Pulse/PipeWire
@@ -89,13 +108,23 @@ case "${cmd}" in
     echo "  Archivo: ${outfile}"
 
     # Ejecutar ffmpeg en background desacoplado con setsid para sobrevivir sesiones shell
-    # amix mezcla ambas fuentes; duration=longest mantiene la grabación viva mientras cualquiera tenga audio
-    setsid ffmpeg -nostdin -y -loglevel warning \
-      -f pulse -i "${sink_monitor}" \
-      -f pulse -i "${source}" \
-      -filter_complex "amix=inputs=2:duration=longest" \
-      -c:a libmp3lame -b:a 128k \
-      "${outfile}" > "${logfile}" 2>&1 < /dev/null &
+    if [[ "${stereo_lr}" == "1" ]]; then
+      # Estéreo L/R: canal izquierdo (L) = micrófono de Lalo, canal derecho (R) = audio remoto (sistema)
+      filter_graph="[1:a]aresample=48000:async=1,aformat=channel_layouts=mono[mic];[0:a]aresample=48000:async=1,aformat=channel_layouts=mono[rem];[mic][rem]amerge=inputs=2[out]"
+      setsid ffmpeg -nostdin -y -loglevel warning \
+        -f pulse -i "${sink_monitor}" \
+        -f pulse -i "${source}" \
+        -filter_complex "${filter_graph}" -map "[out]" \
+        -c:a libmp3lame -b:a 128k \
+        "${outfile}" > "${logfile}" 2>&1 < /dev/null &
+    else
+      setsid ffmpeg -nostdin -y -loglevel warning \
+        -f pulse -i "${sink_monitor}" \
+        -f pulse -i "${source}" \
+        -filter_complex "amix=inputs=2:duration=longest" \
+        -c:a libmp3lame -b:a 128k \
+        "${outfile}" > "${logfile}" 2>&1 < /dev/null &
+    fi
 
     rec_pid=$!
     echo "${rec_pid}" > "${PIDFILE}"

@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "Casa Z — Subtítulos en vivo (Teams / Meet)",
+  "version": "0.1.0",
+  "description": "Envía subtítulos en vivo con hablante de Teams y Google Meet al servidor local de Casa Z (127.0.0.1:7777).",
+  "permissions": [],
+  "host_permissions": [
+    "http://127.0.0.1:7777/*",
+    "http://localhost:7777/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://teams.microsoft.com/*",
+        "https://teams.live.com/*",
+        "https://meet.google.com/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ]
+}

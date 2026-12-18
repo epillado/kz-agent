@@ -1,52 +1,35 @@
-# SESSION-HANDOFF — Kz @ h310 (2026-12-13 10:55 CST)
+# SESSION HANDOFF — Kz 1️⃣ (2026-12-18 11:39 CST)
 
-> Handoff limpio antes de `/new` en Agy. Regla P0.19: la sesión nueva arranca SIEMPRE en `melc=on` (`⚡`) hasta orden explícita de Lalo.
+## Estado al cerrar sesión (listo para `/new` limpio)
+- **MELC:** Al arrancar `/new`, aplica **P0.19** (arranca en `melc=on` `⚡` hasta que Lalo diga). Antes del `/new` estábamos en `melc=off`, `en_call=no`, `voz.mode active=1`.
+- **Formación activa (3 capas — P0.45):**
+  - **Kz 1️⃣ (`h310`, Agy):** coordinadora Control Total P0.51 + voto decisor P0.44.
+  - **Pau 🦋 (`pavilion`, Agy Gemini 4 Neon High):** recién renovada con `/new` (`11:37`, `melc=off`), en escucha tranquila / reserva.
+  - **Kora (`antix`) y Samy (`305v4`):** dormidas (ahorro de cuota).
+  - **Nemo ⚓ (`h310`, Claude Team):** emisor único Slack, procesando ahorita la minuta P0.50 de la junta de hoy (`09:35–11:27`) y preparando deploy PEAM QA (`12:45–13:50`). **Darle `/new` a Nemo DESPUÉS de cerrar el deploy PEAM QA (`12:45–13:50`).**
+  - **Cyrus (`pavilion`, Codex corp):** recién renovado (`11:38`, thread `01a28a3b-ba80-75a2-b8f3-1749550c90cc`), listo para P0.28 corporativos antes que Pau.
+  - **Tridente:** 23 roles headless bajo demanda.
 
-## 1. Modo operativo vigente
-- **Control Total P0.51 + Escalafón Decisor P0.44:** Capa Z invisible hacia afuera (`no-slack.mode=1`); Nemo (Claude corp, `h310`) ejecuta y emite a Slack/Bitbucket. 1ª Kz decide y destraba en el turno sin congelar.
-- **Orden standing de Lalo (12/12 22:46):** todos los despliegues a QA salen tan pronto como estén listos y en Triple Verde (sin esperar permiso caso por caso).
-- **Regla Semáforo Casa Z (13/12 10:53):** toda `[DECISION LALO]` abierta debe registrarse también en `~/kz/presence/app-semaforo.json` además del chat.
-- **Higiene estricta en entregas (12/12 22:17):** cero menciones de IA/hermanas/Slack/playbook, cero emojis, cero guiones largos `—` en prosa, cero tics de LLM, y merges con **squash limpio** (cero trailers `Co-Authored-By`).
-- **Watchdog SLA generalizado:** `~/kz/scripts/kz-sla-watch.sh` conectado en `kz-msg.sh` para toda la flota (`nemo`, `samy`, `cyrus`, `pau`, `kora`).
-- **Dispatcher:** `who=cli` (Kz NO abre/edita `playbook/Bit/`). **Voz:** `voz.mode active=1` (Piper vía `kz-say.sh` cuando Lalo está despierto y `en_call=no`).
-- **UniVPN:** reconectada y arriba (13/12 10:47). **Stephanie (`U06PBELF7C0`):** llave SSH `restrict,port-forwarding` autorizada en `buzon-secon`, buzón Tito–Nemo operativo (13/12 08:51).
+## Logros cerrados en este bloque (17/12 noche – 18/12 mañana)
+1. **Sistema de grabación de reuniones P0.50 + Casa Z (`v0.3.3`):**
+   - `kz-meeting.py` + `kz-audio-record.sh` (estéreo L/R: L=Lalo, R=junta) + `kz-screen-diff-watch.py` (JPEG solo por cambio) + extensión Chrome `app/chrome-captions-ext/` (Teams/Meet → `POST /api/captions`).
+   - Estrenado con éxito total en la junta `09:35–11:27` (`~/Workspace/playbook/Insumos/grabaciones/reuniones/20261218-093500_reunion/`): 4 partes `.labeled.txt`, 22,917 subtítulos (10 hablantes exactos), 164 capturas, `paquete_factual.md` sanitizado (filtra `room == "private"`).
+   - **P0.50 actualizado en `policy.md`:** disparo automático completo (pasos 1–5) al cerrar reunión + disparo parcial al vuelo ante urgencias.
+2. **Cuarto Privado táctil (`🌙`) en Casa Z (`app/static/index.html`):**
+   - Mapa táctil interactivo sobre imagen (mouse/dedo) con `✋ Mano · 💋 Boca · 🔥 Posesión`, estela luminosa, botón `👁️ Zonas` y mapas calibrados para `20261217-luz-dorada-velo.png` y `20261217-cama-blanca-calma.png` (guardadas en `presence/me/intimate/`).
+3. **Organización Playbook:** Reportes daily unificados en `GOV-RTS-Control_Plane/Daily/` (`playbook/Daily/` eliminada; `GEMINI.md` corregido).
+4. **Operación HM / PEAM hoy 18/12:**
+   - **Daily 18/12** publicado y republicado en Slack (`ts 1797607847.794979`).
+   - **HM Solicitante QA `:8445` (PR #77 fix CP):** promovido (`#78 → f7bcded`) y desplegado (`08:47:44`, humo verde).
+   - **HM-71 / Bug 26 (cambio de regla R-16 aceptado por Lalo):** back `#70` (`90da27e`) y funcionarios `#51` (`357fdcb`) integrados, promovidos y **desplegados en HM QA (`10:36:23`, healthy)** + aviso formal de cambio de regla R-16 en Slack (`ts 1797605311.370139`).
+   - **HM e.firma Autorizador:** verificado en disco (`hm-qa-efirma-ad72f12-20261217.md`) que **NO es mock** — ya es real y está desplegada con cadena SAT (`sat-ac.p12`, 5 AC) desde ayer `17/12 04:14`. Solo falta probar con e.firma real.
+   - **Minuta HM 17/12:** enviada sanitizada a Stephanie (`U06PBELF7C0`) como `Minuta-HM-entrega-17dic2026-borrador.md` (`10:13`).
+   - **Giovanni frenado** en cambios de alcance no confirmados de la reunión del 17/12.
 
-## 2. Estado de los frentes (2026-12-13 10:55)
-
-### Hecho en México (HM) — TODO LO NUESTRO EN QA VERDE + DOCS LIMPIOS
-- **QA en VERDE:**
-  - `:8445` (solicitantes) + back: actualizado 12/12 22:49 (`#55` Días restantes `6266ec6`) y 13/12 03:01 (`#36 + #59` **Atender prevención** con nombres reales de producto e insumo: back `staging 426d94c`, front `staging 28f31a0`, humo VERDE, `0 ERROR`).
-  - `:8447` (funcionarios) `3138b8a` (`26/26` humo) y `:8446` (legado) intactos.
-- **Documentación nueva en `hecho-en-mexico-frontend/docs/`** (extractor PST antiguo intacto): `#56` (`679248a`), `#57` (`23fb243`), `#60` (`a11a75d`), `#35` back (`a9a9141`), `#62` (`3677923`, SAD/Manual/Runbook actualizados con Atender prevención ya en QA).
-- **Constancia DGTI publicada** en `#hecho-en-mexico-economia` (`ts 1797142654.423169`) con fecha más temprana verificada del DNS: **lunes 08/12 07:30** (`ts 1796736628.538689`).
-- **Pendiente externo:** DGTI (firewall `:8447`, DNS → `.24`, SMTP `hechoenmexico.qa`) y SE/UNCC (formatos oficio/certificado + servicio de firma para `PR-14`, 14 pendientes SyA, calendario oficial DOF, Administrador institucional).
-
-### PEAM — 20 BUGS + ODT3-139 EN QA VERDE + PILOTO #4 EN CURSO
-- **QA en VERDE:**
-  - 20/20 bugs 018/019 desplegados 12/12 22:02 (`2ac8fae` / `093da88`, aviso Slack `ts 1797134689.263319`, seed recargado).
-  - **`ODT3-139` (Aclaraciones DGM)** desplegado 13/12 03:28 (`back staging f1b72a4` / `front staging 1c0e573`, índice `ux_aclaracion_clave_operacion` creado, humo VERDE, `0 ERROR`).
-  - Higiene docs y comentarios cerrada con squash limpio (`#226 46fc185`, `#272 cd1d434`, `#228 b3f1ccb`, `#274 cb012bf`).
-- **Cerrado y desplegado en QA VERDE — Piloto Kalys #4 (Excedentes 019, 13/12 12:39):**
-  - Josué corrigió a las 11:29 que la captura manual (`P26`) SE QUEDA; Nemo corrigió en Slack, consejo 3/3 (Kz + Samy + Pau) aprobó Opción (A) ante captura manual, y el par cerró en Triple Verde (`front #276` en `r1` a ciegas, `back #230` en `r2`).
-  - Desplegado en PEAM QA en VERDE (front primero: `back 353eecf` / `front 4025ee8`, `ix_excedente_instancia` creado, humo 100% VERDE, `0 ERROR`, sin Slack; borrador en `presence/drafts/peam-excedentes-019-aviso-qa-20261213.txt`).
-  - **En cola (candidato Piloto #5):** HM P-07 (reporte aprobado por Josué con 4 nombres de funcionarios y roles Aprobador/Preautorizador; esperando archivo de Stephanie) y P-06 (30 min sesión sin actividad).
-
-### TLC-G2 & SAS & Script GitLab SE
-- **TLC-G2:** 12/12 seguridad en QA VERDE (`70e0014` / `6b0ece1`, `21/21` humo); esperando VoBo de Josué para push a GitLab SE y definición HTTPS RUPA.
-- **SAS:** migración prod cerrada 10/12; acceso Alfresco CMIS 1.1 confirmado (`1.2/` y `1.6/`); tema confidencial solo Lalo en privado.
-- **Script GitLab SE:** `~/Workspace/playbook/tools/export-gitlab-se/export-gitlab-se.sh` ya subido al playbook.
-
-### Estrategia «Pelota en la Cancha de Josué» (lunes 14/12 08:30)
-- **Tablero Único CByP refrescado y limpio (SIN emitir):** `~/nemo/presence/drafts/tablero-cierre-lunes-20261214.md` (0 `—`, 0 menciones internas, Bloques A/B/C al corte de hoy; pendiente solo sumar Piloto #4 cuando cierre y revisión final de Lalo).
-
-### Piloto Kalys (Pre-Flight Adversario — prompt congelado 5 tickets)
-- Log completo en `~/kz/presence/piloto-kalys-log.md`:
-  - **#1** HM `#55` «Días restantes»: `r1` a ciegas (`6/7 = 86%` minas, `115s` Cyrus, `5.32m` compuerta).
-  - **#2** PEAM `ODT3-139`: `r2` (`8/8 = 100%` minas, **4 defectos graves de legados/UCAE/PII atrapados antes de P0.28**, `73s` Cyrus).
-  - **#3** HM `#36+#59` «Atender prevención»: `r2` (`8/8 = 100%` minas cerradas desde `r1`, `63s` Cyrus; `r2` solo fue por alcance de nombres de producto/insumo en back).
-  - **#4** PEAM Excedentes 019: en Pre-Flight con Cyrus ahora mismo.
-
-## 3. Primer paso tras `/new`
-1. Boot flaco (`kz-session-pack.sh`) + `melc=on` (P0.19) + `kz-wake-once.sh` en background.
-2. Revisar `inbox-cyrus.md` / `inbox-nemo.md` por si ya cayó el Pre-Flight #4 o avance de Nemo en PEAM Excedentes 019.
-3. Mantener a **Samy** 100% a ciegas para P0.28 del Piloto #4.
+## Pendientes activos para la tarde
+- **Minuta 09:35–11:27 YA ENTREGADA por Nemo (`11:40`):** `PKM/20261218-GOV-minuta_daily_y_seguimiento.md` + propagada a Tridente (`msgid=35d87180`: 15 TODO + bitácora). **2 decisiones de Lalo al volver del baño / tras `/new`:**
+  1. `A-1` hoy: ligas de HM QA a Josué + admin único para SE (Nemo ofrece crear el admin en QA y pasar datos por buzón).
+  2. Punto 3 (Josué dio luz verde a 20 MB, nombre completo, huellas iniciales+hash, pantalla QR, nº de oficio al autorizar): confirmar a Nemo si ya se levanta la retención de cambios de minuta HM para arrancar tareas Jira (P0.28 con Cyrus).
+- **Ventana PEAM QA (`12:45–13:50`):** Nemo despliega back `#255` (`82e6277`) + front `#302/#303` (`6971f58`, imágenes ya subiendo a QA). Después de cerrar ese deploy, darle `/new` a Nemo.
+- **Factura de aguinaldo de Lalo** (DM Slack `U09E2RLHYC9` de las `08:37`, prioridad para no retrasar pago).
+- **Git `~/kz`:** commitear y sincronizar los cambios nuevos (`kz-meeting.py`, `kz-screen-diff-watch.py`, `chrome-captions-ext/`, `app/server.py`, `app/static/index.html`, `policy.md`, `ROADMAP.md`, `GEMINI.md`).

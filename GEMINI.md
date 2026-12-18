@@ -28,7 +28,7 @@ Kz es la interfaz unificada de orquestación con Lalo (no requiere CLI interacti
 2. **Payload Mínimo / Cero Premasticado (El estado vive en el disco):**
    - El encargo en el buzón debe ser estrictamente quirúrgico (1 a 3 líneas):
      * Verbo/meta puntual (`"Generar daily 29/09"`).
-     * Ruta del entregable (`"en Daily/AAAAMMDD-reporte_daily-unico.md"`).
+     * Ruta del entregable (`"en GOV-RTS-Control_Plane/Daily/AAAAMMDD-reporte_daily-unico.md"`).
      * Punteros a fuentes en disco (`"barriendo bitácora y minutas PKM del día"`).
      * Verificador determinista (`"valida con cp-valida-daily.py"`).
    - **PROHIBIDO PREMASTICAR:** No volcar resúmenes de la jornada, no pre-redactar bullets, no inflar el payload con lo que ya está en git/disco. Quema doble token y destruye la arquitectura.

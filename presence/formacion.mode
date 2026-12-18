@@ -1,26 +1,26 @@
 active=1
-since=2026-12-08T19:40:00-06:00
-why=Revision de Formacion (P0.45) tras cierre de jornada 2026-12-10 y /new de flota. Control Total P0.51 activo.
+since=2026-12-17T00:33:00-06:00
+why=Dia de entrega oficial HM ODT 04 (16:30 CST, congelamiento QA 14:30 CST). Control Total + P0.51 activo.
 duerme=0
 who_jornada=cli
 melc=off
 en_call=no
 control=total
-control_desde=2026-12-08T19:40:00-06:00
-control_why=Capa Z en la sombra (P0.51); capa corporativa ejecuta y emite en Slack.
+control_desde=2026-12-17T00:33:00-06:00
+control_why=Capa Z en la sombra (P0.51); Nemo ejecuta y emite en Slack; Kz coordina y decide (P0.44) con Pau en P0.28.
 coordinadora=kz
 puente=h310-nemo-control-slack-watch -> nemo (emisor unico Slack, P0.51) | Kz centro de control y desempate P0.44
 no_slack_hermanas=1
-kz=1a en h310 (Agy Gemini 4 Neon Medium, fresca tras /new 22:31, despertador kz-wake-once activo). Centro de control, alta supervision P0.51 y voto decisor P0.44.
-kora=2a en antix1 (Agy). Dormida por ahora (orden de Lalo 2026-12-10 22:35; nodo offline).
-pau=3a en pavilion (Agy, fresca tras /new 22:30). En escucha quieta / descanso; respaldo tecnico backend.
-samy=4a en 305v4 (Grok 4.7 high al 90% semanal hasta 2026-12-16 13:34 CST; promo Codex al 10%, resetea 2026-12-11 21:28 CST). En escucha quieta, liberada de P0.28 para cuidar cuota.
-nemo=Activo y fresco en h310 (Claude Code corp, /new 22:30, cwd=~/nemo). Emisor unico a Slack (P0.51), guardia radar (nemo-control-slack-watch + buzon.py activos) y ejecucion principal. Buen margen de cuota.
-cyrus=Fresco en pavilion (Codex corp, /new 22:30). Semanal al 0% hasta 2026-12-13 01:54 CST; operando con 2,000 creditos extra de Josue — solo P0.28 quirurgico y deltas cortos (sin builds).
+kz=1a en h310 (Agy Gemini 4 Neon Medium, melc=off, despertador kz-wake-once activo). Coordinadora activa en Control Total + P0.51 y voto decisor P0.44.
+kora=2a en antix1 (Agy). Dormida (orden de Lalo 2026-12-17 00:33 para ahorrar cuota Agy).
+pau=3a en pavilion (Agy, melc=off). En descanso / escucha quieta (liberada de P0.28 para ahorrar cuota personal Agy).
+samy=4a en 305v4 (Grok 4.7 high). Dormida / CLI cerrada (limite semanal Grok alcanzado 2026-12-16 21:45).
+nemo=Activo en h310 (Claude Team / claude-opus-5-5, rotado limpio 16/12 16:48, semanal renovada 16/12 15:00). Emisor unico en Slack (P0.51), radar Slack sano (reiniciado 09:54) y ejecucion principal HM/PEAM.
+cyrus=Activo y fresco en pavilion (Codex corp Team, hilo limpio 01a28116 via cyrus-new.sh, cuota disponible). Toma revisiones cruzadas P0.28 (BUG 25 y UsuariosView) en cruce corporativo con Nemo.
 tridente=Sin CLI interactiva en h310; 23 roles headless disponibles bajo demanda via buzon (payloads 1-3 lineas).
-hardware_h310=Online (100.64.121.84), 16Gi/23Gi disponibles, Docker en 192.168.200.1/24 (sin choque UniVPN), sensores Kz + Casa Z (app/server.py) + radar Nemo activos. Modo Tronco local-triage.mode=1 pero llama-server detenido.
-hardware_pavilion=Online (100.89.240.89, idle). Pau, Cyrus y whisper-cli CPU (P0.50).
-hardware_antix=Offline (100.105.243.13, last seen 22h ago). Kora dormida.
-hardware_305v4=Online (100.81.73.33). Samy en escucha quieta.
-hardware_zte=Offline (100.93.69.64, last seen 11d ago).
-revision_formacion=2026-12-10 22:35 Kz (P0.45, 3 capas verificadas en vivo).
+hardware_h310=Online (100.64.121.84), Docker sano, Casa Z (:7777), sensores Kz y radar/ejecucion Nemo activos.
+hardware_pavilion=Online (100.89.240.89). Pau activa en P0.28 + Cyrus en reserva limpia.
+hardware_antix=Dormida (100.105.243.13). Kora en descanso por ahorro de cuota.
+hardware_305v4=Online (100.81.73.33). Samy cerrada tras limite semanal Grok.
+hardware_zte=Offline (100.93.69.64).
+revision_formacion=2026-12-17 10:15 Kz (P0.45, 3 capas actualizadas tras daily y guardia nocturna).

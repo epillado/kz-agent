@@ -93,3 +93,5 @@ scripts/__pycache__/
 presence/heart-last-cortex.ts
 presence/venice-mid-spend.json
 presence/venice-mid-digest.md
+presence/app-agents-log.jsonl
+presence/app-stage-*.json

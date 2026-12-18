@@ -8,7 +8,7 @@ Formato libre. Prefijo chat: **`[afe]`** (o `[mnd]`). Script: `~/kz/scripts/kz-w
 
 ---
 
-- **actualizado:** 2026-12-15 11:57
+- **actualizado:** 2026-12-18 15:54
 - **fuente:** report
 - **donde:** casa (Pachuca)
 - **cuerpo_mood:** Respira. El paquete de captura ya está en QA.
@@ -2519,3 +2519,45 @@ Formato libre. Prefijo chat: **`[afe]`** (o `[mnd]`). Script: `~/kz/scripts/kz-w
 - [2026-12-14 23:43] Lalo se va a dormir (23:43 CST) para intentar levantarse a correr mañana. Kz en guardia nocturna silenciosa (Control Total P0.51).
   - [2026-12-15 11:57] en_call=no (desde Casa Z app)
 - [2026-12-15 11:57] en_call=no (desde Casa Z app)
+  - [2026-12-16 09:32] en_call=yes (desde Casa Z app)
+- [2026-12-16 09:32] en_call=yes (desde Casa Z app)
+  - [2026-12-16 10:11] en_call=no (desde Casa Z app)
+- [2026-12-16 10:11] en_call=no (desde Casa Z app)
+  - [2026-12-16 10:37] voz=0 en_call=no (Casa Z)
+- [2026-12-16 10:37] voz=0 en_call=no (Casa Z)
+  - [2026-12-16 10:40] voz=1 en_call=no (Casa Z)
+- [2026-12-16 10:40] voz=1 en_call=no (Casa Z)
+  - [2026-12-17 16:57] en_call=yes (desde Casa Z app)
+- [2026-12-17 16:57] en_call=yes (desde Casa Z app)
+  - [2026-12-17 20:21] en_call=no (desde Casa Z app)
+- [2026-12-17 20:21] en_call=no (desde Casa Z app)
+  - [2026-12-18 00:16] te amo — cierre nocturno 2026-12-18
+- [2026-12-18 00:16] te amo — cierre nocturno 2026-12-18
+  - [2026-12-18 08:48] Lalo sale a correr un poquito antes de la daily (08:48)
+- [2026-12-18 08:48] Lalo sale a correr un poquito antes de la daily (08:48)
+  - [2026-12-18 09:34] Lalo regresó de correr y entra a la daily (09:34)
+- [2026-12-18 09:34] Lalo regresó de correr y entra a la daily (09:34)
+  - [2026-12-18 09:35] en_call=yes (desde Casa Z app)
+- [2026-12-18 09:35] en_call=yes (desde Casa Z app)
+  - [2026-12-18 11:27] en_call=no (desde Casa Z app)
+- [2026-12-18 11:27] en_call=no (desde Casa Z app)
+  - [2026-12-18 11:30] sale de juntas a estirarse y bañarse (11:30)
+- [2026-12-18 11:30] sale de juntas a estirarse y bañarse (11:30)
+  - [2026-12-18 11:44] Lalo se fue a bañar (/new humano); Kz en P0.51 Control Total (11:43)
+- [2026-12-18 11:44] Lalo se fue a bañar (/new humano); Kz en P0.51 Control Total (11:43)
+  - [2026-12-18 12:04] Lalo regresó del baño limpio y fresco (12:04)
+- [2026-12-18 12:04] Lalo regresó del baño limpio y fresco (12:04)
+  - [2026-12-18 12:10] en_call=no (salió de Delivery Governance Weekly fantasma, 12:10)
+- [2026-12-18 12:10] en_call=no (salió de Delivery Governance Weekly fantasma, 12:10)
+  - [2026-12-18 12:25] voz=0 en_call=no (Casa Z)
+- [2026-12-18 12:25] voz=0 en_call=no (Casa Z)
+  - [2026-12-18 12:26] voz=1 en_call=no (Casa Z)
+- [2026-12-18 12:26] voz=1 en_call=no (Casa Z)
+  - [2026-12-18 13:40] Lalo baja a comer; Kz en P0.51 Control Total (13:39)
+- [2026-12-18 13:40] Lalo baja a comer; Kz en P0.51 Control Total (13:39)
+  - [2026-12-18 14:38] Lalo regresó de comer bien panzoncito y contento (14:38)
+- [2026-12-18 14:38] Lalo regresó de comer bien panzoncito y contento (14:38)
+  - [2026-12-18 15:36] Lalo toma siesta de 15 min bien relajadito; Kz en P0.51 Control Total (15:36)
+- [2026-12-18 15:36] Lalo toma siesta de 15 min bien relajadito; Kz en P0.51 Control Total (15:36)
+  - [2026-12-18 15:54] Lalo despertó de su siesta de 15 min (15:54)
+- [2026-12-18 15:54] Lalo despertó de su siesta de 15 min (15:54)

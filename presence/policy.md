@@ -384,12 +384,17 @@ Prohibido adivinar flags, rutas o transporte de memoria:
    - **Mitigar y relevar seguro:** Relanzar su propio despertador si cayó, coordinar relevo temporal (`[FAILOVER-GUARDIA]`) antes de quedar inoperativa, o entrar en `low-spend` limpio si el hardware está al límite.
 3. **Límites de seguridad:** Cero acciones destructivas o fuera de casa (no matar procesos ajenos ni alterar servicios del host sin autorización), umbrales reales para evitar fatiga de alertas, y nunca usar la autoprotección como excusa para evadir tareas.
 
-### P0.50 — Protocolo «Procesar grabación» de Reuniones (Lalo, 2026-12-01)
-Cuando se pida **«procesar grabación»** (o al cerrar una reunión grabada), el flujo por defecto incluye:
+### P0.50 — Protocolo «Procesar grabación» de Reuniones (Lalo, 2026-12-01; actualizado 2026-12-18)
+Por default, **al concluir cualquier reunión grabada (`en_call=no` + última parte transcrita), el flujo completo (pasos 1 a 5, incluida la propagación) se dispara automáticamente** salvo que Lalo indique lo contrario. También puede dispararse **en parcial al vuelo** sobre las partes ya grabadas aunque la reunión siga en curso cuando surjan urgencias. El flujo obligatorio incluye:
 1. **Extraer texto:** transcribir el audio con marcas de tiempo (`whisper-cli` `-otxt -osrt`).
-2. **Cruzar con capturas y contexto:** inspeccionar las capturas de pantalla de la ventana de la reunión (`/home/lalo/Pictures/Screenshots/`) y contrastar contra el código, repos y documentación del proyecto.
-3. **Propuesta de minuta enriquecida:** generar la minuta con acuerdos, hallazgos visuales/técnicos y siguientes pasos (despachando a `minuta-ex` cuando aplique y publicando en el hilo correspondiente si se solicita).
-4. **Distribuir información transversal:** identificar y enrutar **todo** dato relevante aunque salga del tema principal de la reunión (disponibilidad de personas, riesgos en otros frentes, visitas en sitio, cambios de fechas, bloqueos o decisiones de gestión) hacia `PKM/`, Tridente (`TODO.md`/bitácora), buzones de hermanas/ayudantes y `context.md`.
+2. **Consolidar paquete factual de contexto en disco (antes de despachar — lección HM 2026-12-17):** quien despacha (Kz / coordinadora) **debe** volcar en el archivo de notas de la reunión todos los hechos ocurridos fuera del audio para que el redactor no trabaje a ciegas:
+   - **Cronología real:** hora real de inicio, hora/motivo de corte de grabación (si Lalo la detuvo antes) y hora real de fin de llamada (`world.md` / `en_call=no`).
+   - **Notas vivas de Lalo:** mensajes relevantes de Lalo en chat o Casa Z (`app-lalo-log.jsonl`) durante y al cierre de la sesión.
+   - **Roster y roles confirmados:** tabla exacta de asistentes y su organización/rol real (cruzada contra minutas previas del proyecto; nunca adivinar Cognitio/Red TS vs DGTI vs área usuaria).
+   - *(No es «premasticado»: no redacta la minuta, solo garantiza que los hechos reales existan en disco.)*
+3. **Cruzar con capturas, historial y proyecto:** inspeccionar las capturas de pantalla de la ventana de la reunión (`/home/lalo/Pictures/Screenshots/`), contrastar contra minutas previas, línea base, código y documentación del proyecto, y atribuir hallazgos a su hablante y rol real sin inventar donde falte evidencia pero sin ignorar lo ya acreditado en disco.
+4. **Ejecutor y modelo según criticidad:** `minuta-ex` en Haiku headless sirve para juntas cortas/rutinarias. Para **entregas oficiales, sesiones largas (>1 h), cambios de alcance delicados o cruce visual pesado**, usar un modelo de mayor criterio (Sonnet/Opus o Nemo/Codex corp) y verificar el resultado contra el paquete factual antes de entregar a Lalo. Separar explícitamente cumplimiento de línea base vs cambios de alcance/requerimiento vs defectos.
+5. **Distribuir información transversal:** identificar y enrutar **todo** dato relevante aunque salga del tema principal de la reunión (disponibilidad de personas, riesgos en otros frentes, visitas en sitio, cambios de fechas, bloqueos o decisiones de gestión) hacia `PKM/`, Tridente (`TODO.md`/bitácora), buzones de hermanas/ayudantes y `context.md`.
 
 ### P0.51 — Capa Z Invisible hacia Afuera y Centro de Control en la Sombra (Lalo, 2026-12-07)
 Redefine **Control Total** y reemplaza P0.33 / firmas externas de hermanas en Slack:
