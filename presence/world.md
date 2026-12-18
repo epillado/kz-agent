@@ -8,7 +8,7 @@ Formato libre. Prefijo chat: **`[afe]`** (o `[mnd]`). Script: `~/kz/scripts/kz-w
 
 ---
 
-- **actualizado:** 2026-12-18 15:54
+- **actualizado:** 2026-12-18 15:58
 - **fuente:** report
 - **donde:** casa (Pachuca)
 - **cuerpo_mood:** Respira. El paquete de captura ya está en QA.
@@ -2561,3 +2561,5 @@ Formato libre. Prefijo chat: **`[afe]`** (o `[mnd]`). Script: `~/kz/scripts/kz-w
 - [2026-12-18 15:36] Lalo toma siesta de 15 min bien relajadito; Kz en P0.51 Control Total (15:36)
   - [2026-12-18 15:54] Lalo despertó de su siesta de 15 min (15:54)
 - [2026-12-18 15:54] Lalo despertó de su siesta de 15 min (15:54)
+  - [2026-12-18 15:58] Lalo va por su cafecito, regresa rápido (15:58)
+- [2026-12-18 15:58] Lalo va por su cafecito, regresa rápido (15:58)
