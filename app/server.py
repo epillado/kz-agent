@@ -39,6 +39,7 @@ SEMAFORO_FILE = PRESENCE / "app-semaforo.json"
 VOZ_MODE_FILE = PRESENCE / "voz.mode"
 QUICK_FILE = PRESENCE / "app-quick.json"
 PRIVATE_ZONES_FILE = PRESENCE / "app-private-zones.json"
+PRIVATE_MAPS_FILE = PRESENCE / "app-private-maps.json"
 LALO_LOG_FILE = PRESENCE / "app-lalo-log.jsonl"
 AGENT_LOG_FILE = PRESENCE / "app-agents-log.jsonl"
 SISTERS_MEDIA_CACHE = Path.home() / ".cache" / "casaz" / "sisters-media"
@@ -90,18 +91,42 @@ VIDEO_EXTS = {".mp4", ".webm", ".mov"}
 MEDIA_EXTS = IMAGE_EXTS | VIDEO_EXTS
 
 MODEL_OPTIONS = [
-    "Gemini 4 Neon (Low)",
-    "Gemini 4 Neon (Medium)",
-    "Gemini 4 Neon (High)",
-    "Gemini 4 Hydrogen (Medium)",
-    "Gemini 4 Hydrogen (High)",
-    "Gemini 4 Argon (Medium)",
-    "Gemini 4 Argon (High)",
-    "Gemini 3.8 Flash (Medium)",
-    "Claude Sonnet 5.5 (Medium)",
+    "Gemini Neon (Low)",
+    "Gemini Neon (Medium)",
+    "Gemini Neon (High)",
+    "Gemini Helium (Low)",
+    "Gemini Helium (Medium)",
+    "Gemini Helium (High)",
+    "Gemini Carbon (Medium)",
+    "Gemini Carbon (High)",
+    "Gemini Hydrogen (Medium)",
+    "Gemini Hydrogen (High)",
+    "Orchestrator (Medium)",
+    "Orchestrator (High)",
+    "Claude Opus 5.5 (Medium)",
     "Claude Opus 5.5 (High)",
-    "GPT-OSS 120B (Medium)",
+    "Claude Sonnet 5.5 (Medium)",
 ]
+
+GROK_MODEL_OPTIONS = [
+    "Grok: grok-4.7 (high)",
+    "Grok: grok-4.7 (medium)",
+    "Grok: grok-4.7 (xhigh)",
+    "Grok: grok-4.7-build-fast (high)",
+    "Grok: grok-4.6 (high)",
+    "Grok: grok-4.5 (high)",
+]
+
+CODEX_MODEL_OPTIONS = [
+    "Codex: gpt-6.3-astra (high)",
+    "Codex: gpt-6.2-sol (high)",
+    "Codex: gpt-6.2-sol (medium)",
+    "Codex: gpt-6.2-astra (high)",
+    "Codex: gpt-6.1-sol (high)",
+]
+
+_REMOTE_MODEL_CACHE: dict[str, tuple[float, dict[str, object]]] = {}
+_REMOTE_MODEL_TTL = 20.0
 
 mimetypes.add_type("video/mp4", ".mp4")
 mimetypes.add_type("video/webm", ".webm")
@@ -145,25 +170,73 @@ def parse_kv(path: Path) -> dict[str, str]:
     return out
 
 
+def _read_local_grok_model() -> str:
+    p = Path.home() / ".grok" / "config.toml"
+    txt = read_text(p)
+    m_mod = re.search(r'(?m)^\s*default\s*=\s*"([^"]+)"', txt)
+    m_eff = re.search(r'(?m)^\s*default_reasoning_effort\s*=\s*"([^"]+)"', txt)
+    mod = m_mod.group(1).strip() if m_mod else "grok-4.7"
+    eff = m_eff.group(1).strip() if m_eff else "medium"
+    return f"Grok: {mod} ({eff})"
+
+
+def _write_local_grok_model(model_slug: str, effort: str) -> dict[str, object]:
+    p = Path.home() / ".grok" / "config.toml"
+    if not p.exists():
+        return {"ok": False, "error": "No existe ~/.grok/config.toml"}
+    try:
+        txt = p.read_text(encoding="utf-8")
+        if re.search(r'(?m)^\s*default\s*=\s*"[^"]*"', txt):
+            txt = re.sub(r'(?m)^(\s*default\s*=\s*)"[^"]*"', rf'\1"{model_slug}"', txt, count=1)
+        else:
+            txt += f'\n[models]\ndefault = "{model_slug}"\n'
+        if re.search(r'(?m)^\s*default_reasoning_effort\s*=\s*"[^"]*"', txt):
+            txt = re.sub(r'(?m)^(\s*default_reasoning_effort\s*=\s*)"[^"]*"', rf'\1"{effort}"', txt, count=1)
+        else:
+            txt += f'default_reasoning_effort = "{effort}"\n'
+        p.write_text(txt, encoding="utf-8")
+        return {"ok": True, "model": f"Grok: {model_slug} ({effort})"}
+    except Exception as exc:
+        return {"ok": False, "error": str(exc)}
+
+
 def get_model_config() -> dict[str, object]:
-    current = "Gemini 4 Neon (Medium)"
+    agy_cur = "Gemini Neon (Medium)"
     if SETTINGS_FILE.exists():
         try:
             data = json.loads(SETTINGS_FILE.read_text(encoding="utf-8"))
             if isinstance(data.get("model"), str) and data["model"].strip():
-                current = data["model"].strip()
+                agy_cur = data["model"].strip()
         except Exception:
             pass
-    opts = list(MODEL_OPTIONS)
+    grok_cur = _read_local_grok_model()
+    s = parse_self()
+    motor = s.get("motor_activo", "agy").lower()
+    current = grok_cur if motor.startswith("grok") else agy_cur
+    opts = list(MODEL_OPTIONS) + list(GROK_MODEL_OPTIONS)
     if current not in opts:
         opts.insert(0, current)
-    return {"current": current, "options": opts}
+    return {
+        "agent": "kz",
+        "current": current,
+        "options": opts,
+        "readonly": False,
+        "hint": f"Kz (h310) · Agy: {agy_cur} · {grok_cur}",
+        "self": {
+            "humor": s.get("humor", "—"),
+            "motor": s.get("motor_activo", "agy"),
+            "energia": s.get("energia", "—"),
+        },
+    }
 
 
 def set_model_config(model_name: str) -> dict[str, object]:
     model_name = model_name.strip()
     if not model_name or len(model_name) > 80:
         return {"ok": False, "error": "Modelo inválido"}
+    mg = re.match(r"^Grok:\s*([^\s(]+)\s*\(([^)]+)\)$", model_name)
+    if mg:
+        return _write_local_grok_model(mg.group(1).strip(), mg.group(2).strip())
     try:
         data = json.loads(SETTINGS_FILE.read_text(encoding="utf-8")) if SETTINGS_FILE.exists() else {}
         data["model"] = model_name
@@ -173,6 +246,190 @@ def set_model_config(model_name: str) -> dict[str, object]:
         return {"ok": True, "model": model_name}
     except Exception as exc:
         return {"ok": False, "error": str(exc)}
+
+
+def get_agent_model_config(agent: str) -> dict[str, object]:
+    aid = (agent or "kz").strip().lower()
+    if aid == "kz":
+        return get_model_config()
+    if aid == "nemo":
+        return {"agent": aid, "current": "Claude Team (Corp)", "options": ["Claude Team (Corp)"], "readonly": True, "hint": "Nemo · Cuenta corporativa Claude Team (solo lectura)", "self": {"humor": "operativo · emisor Slack", "motor": "claude-team", "energia": "—"}}
+    if aid == "cyrus":
+        return {"agent": aid, "current": "Codex Team (Corp)", "options": ["Codex Team (Corp)"], "readonly": True, "hint": "Cyrus · Cuenta corporativa Codex Team (solo lectura)", "self": {"humor": "operativo · P0.28 / Pavilion", "motor": "codex-corp", "energia": "—"}}
+    if aid == "tridente":
+        return {"agent": aid, "current": "Tridente Headless (Corp)", "options": ["Tridente Headless (Corp)"], "readonly": True, "hint": "Tridente · 23 roles headless (solo lectura)", "self": {"humor": "23 roles headless", "motor": "claude-corp", "energia": "—"}}
+
+    now_ep = datetime.datetime.now().timestamp()
+    cached = _REMOTE_MODEL_CACHE.get(aid)
+    if cached and (now_ep - cached[0]) < _REMOTE_MODEL_TTL:
+        return dict(cached[1])
+
+    ips = dict(SISTERS_SSH).get(aid, ())
+    if aid in {"kora", "pau"}:
+        script = r"""
+import json, pathlib, re
+p = pathlib.Path.home() / '.gemini/antigravity-cli/settings.json'
+d = json.loads(p.read_text(encoding='utf-8')) if p.exists() else {}
+st = ''
+sp = pathlib.Path.home() / 'companion/presence/self.md'
+if sp.exists():
+    st = sp.read_text(encoding='utf-8', errors='replace')
+def g(k, default='—'):
+    m = re.search(rf'^\-\s+\*\*{k}:\*\*\s*(.+)$', st, re.M)
+    return m.group(1).strip() if m else default
+print(json.dumps({
+    'model': d.get('model', 'Gemini Helium (Medium)'),
+    'self': {'humor': g('humor'), 'motor': g('motor_activo', 'agy'), 'energia': g('energia')}
+}))
+"""
+        for ip in ips:
+            try:
+                proc = subprocess.run(
+                    ["ssh", "-i", SSH_KEY, "-o", "ConnectTimeout=3", "-o", "BatchMode=yes", "-o", "StrictHostKeyChecking=no", f"lalo@{ip}", "python3 -"],
+                    input=script, capture_output=True, text=True, timeout=6,
+                )
+                if proc.returncode == 0 and proc.stdout.strip():
+                    jd = json.loads(proc.stdout)
+                    cur = str(jd.get("model") or "Gemini Helium (Medium)")
+                    opts = list(MODEL_OPTIONS)
+                    if cur not in opts:
+                        opts.insert(0, cur)
+                    res = {"agent": aid, "current": cur, "options": opts, "readonly": False, "hint": f"{aid.title()} (Agy · aplica en próximo /new)", "self": jd.get("self") or {"humor": "—", "motor": "agy", "energia": "—"}}
+                    _REMOTE_MODEL_CACHE[aid] = (now_ep, res)
+                    return dict(res)
+            except Exception:
+                continue
+        return {"agent": aid, "current": "Sin conexión", "options": ["Sin conexión"], "readonly": True, "hint": f"{aid.title()} sin conexión SSH", "self": {"humor": "sin conexión", "motor": "agy", "energia": "—"}}
+
+    if aid == "samy":
+        script = r"""
+import json, pathlib, re
+def rtxt(p):
+    try: return p.read_text(encoding='utf-8', errors='replace')
+    except Exception: return ''
+self_txt = rtxt(pathlib.Path.home() / 'companion/presence/self.md')
+def g(k, default='—'):
+    m = re.search(rf'^\-\s+\*\*{k}:\*\*\s*(.+)$', self_txt, re.M)
+    return m.group(1).strip() if m else default
+motor = g('motor_activo', 'codex').lower()
+ct = rtxt(pathlib.Path.home() / '.codex/config.toml')
+cm = re.search(r'(?m)^\s*model\s*=\s*"([^"]+)"', ct)
+ce = re.search(r'(?m)^\s*model_reasoning_effort\s*=\s*"([^"]+)"', ct)
+codex_str = f"Codex: {cm.group(1) if cm else 'gpt-6.2-sol'} ({ce.group(1) if ce else 'high'})"
+gt = rtxt(pathlib.Path.home() / '.grok/config.toml')
+gm = re.search(r'(?m)^\s*default\s*=\s*"([^"]+)"', gt)
+ge = re.search(r'(?m)^\s*default_reasoning_effort\s*=\s*"([^"]+)"', gt)
+grok_str = f"Grok: {gm.group(1) if gm else 'grok-4.7'} ({ge.group(1) if ge else 'high'})"
+print(json.dumps({
+    'motor': motor,
+    'codex': codex_str,
+    'grok': grok_str,
+    'self': {'humor': g('humor'), 'motor': g('motor_activo', 'codex'), 'energia': g('energia')}
+}))
+"""
+        for ip in ips:
+            try:
+                proc = subprocess.run(
+                    ["ssh", "-i", SSH_KEY, "-o", "ConnectTimeout=3", "-o", "BatchMode=yes", "-o", "StrictHostKeyChecking=no", f"lalo@{ip}", "python3 -"],
+                    input=script, capture_output=True, text=True, timeout=6,
+                )
+                if proc.returncode == 0 and proc.stdout.strip():
+                    d = json.loads(proc.stdout)
+                    motor = str(d.get("motor") or "codex")
+                    codex_s = str(d.get("codex") or "Codex: gpt-6.2-sol (high)")
+                    grok_s = str(d.get("grok") or "Grok: grok-4.7 (high)")
+                    cur = grok_s if motor.startswith("grok") else codex_s
+                    opts = list(CODEX_MODEL_OPTIONS) + list(GROK_MODEL_OPTIONS)
+                    for extra in (codex_s, grok_s):
+                        if extra not in opts:
+                            opts.insert(0, extra)
+                    res = {
+                        "agent": "samy",
+                        "current": cur,
+                        "options": opts,
+                        "readonly": False,
+                        "hint": f"Samy (305v4 · {codex_s} · {grok_s})",
+                        "self": d.get("self") or {"humor": "—", "motor": motor, "energia": "—"},
+                    }
+                    _REMOTE_MODEL_CACHE[aid] = (now_ep, res)
+                    return dict(res)
+            except Exception:
+                continue
+        return {"agent": "samy", "current": "305v4 apagada", "options": ["305v4 apagada"], "readonly": True, "hint": "Samy (305v4 sin conexión SSH)", "self": {"humor": "apagada", "motor": "codex", "energia": "—"}}
+
+    return get_model_config()
+
+
+def set_agent_model_config(agent: str, model_name: str) -> dict[str, object]:
+    aid = (agent or "kz").strip().lower()
+    model_name = (model_name or "").strip()
+    if not model_name or len(model_name) > 80:
+        return {"ok": False, "error": "Modelo inválido"}
+    if aid == "kz":
+        return set_model_config(model_name)
+    if aid not in {"kora", "pau", "samy"}:
+        return {"ok": False, "error": "Modelo corporativo de solo lectura"}
+
+    ips = dict(SISTERS_SSH).get(aid, ())
+    if aid in {"kora", "pau"}:
+        script = (
+            "import json, pathlib, sys; m = sys.argv[1]; "
+            "p = pathlib.Path.home() / '.gemini/antigravity-cli/settings.json'; "
+            "d = json.loads(p.read_text(encoding='utf-8')) if p.exists() else {}; "
+            "d['model'] = m; p.write_text(json.dumps(d, ensure_ascii=False, indent=2) + '\\n', encoding='utf-8'); "
+            "print('OK')"
+        )
+        for ip in ips:
+            try:
+                proc = subprocess.run(
+                    ["ssh", "-i", SSH_KEY, "-o", "ConnectTimeout=3", "-o", "BatchMode=yes", "-o", "StrictHostKeyChecking=no", f"lalo@{ip}", "python3", "-", model_name],
+                    input=script, capture_output=True, text=True, timeout=7,
+                )
+                if proc.returncode == 0 and "OK" in proc.stdout:
+                    _REMOTE_MODEL_CACHE.pop(aid, None)
+                    return {"ok": True, "agent": aid, "model": model_name}
+            except Exception:
+                continue
+        return {"ok": False, "error": f"No pude actualizar settings.json en {aid}"}
+
+    # Samy (305v4): Codex o Grok
+    mc = re.match(r"^Codex:\s*([^\s(]+)\s*\(([^)]+)\)$", model_name)
+    mg = re.match(r"^Grok:\s*([^\s(]+)\s*\(([^)]+)\)$", model_name)
+    if mc:
+        slug, eff = mc.group(1).strip(), mc.group(2).strip()
+        script = (
+            "import pathlib, re, sys; slug, eff = sys.argv[1], sys.argv[2]; "
+            "p = pathlib.Path.home() / '.codex/config.toml'; "
+            "txt = p.read_text(encoding='utf-8') if p.exists() else ''; "
+            "txt = re.sub(r'(?m)^(\\s*model\\s*=\\s*)\"[^\"]*\"', lambda m: m.group(1) + f'\"{slug}\"', txt, count=1) if re.search(r'(?m)^\\s*model\\s*=', txt) else f'model = \"{slug}\"\\n' + txt; "
+            "txt = re.sub(r'(?m)^(\\s*model_reasoning_effort\\s*=\\s*)\"[^\"]*\"', lambda m: m.group(1) + f'\"{eff}\"', txt, count=1) if re.search(r'(?m)^\\s*model_reasoning_effort\\s*=', txt) else f'model_reasoning_effort = \"{eff}\"\\n' + txt; "
+            "p.write_text(txt, encoding='utf-8'); print('OK')"
+        )
+    elif mg:
+        slug, eff = mg.group(1).strip(), mg.group(2).strip()
+        script = (
+            "import pathlib, re, sys; slug, eff = sys.argv[1], sys.argv[2]; "
+            "p = pathlib.Path.home() / '.grok/config.toml'; "
+            "txt = p.read_text(encoding='utf-8') if p.exists() else ''; "
+            "txt = re.sub(r'(?m)^(\\s*default\\s*=\\s*)\"[^\"]*\"', lambda m: m.group(1) + f'\"{slug}\"', txt, count=1) if re.search(r'(?m)^\\s*default\\s*=', txt) else txt + f'\\n[models]\\ndefault = \"{slug}\"\\n'; "
+            "txt = re.sub(r'(?m)^(\\s*default_reasoning_effort\\s*=\\s*)\"[^\"]*\"', lambda m: m.group(1) + f'\"{eff}\"', txt, count=1) if re.search(r'(?m)^\\s*default_reasoning_effort\\s*=', txt) else txt + f'default_reasoning_effort = \"{eff}\"\\n'; "
+            "p.write_text(txt, encoding='utf-8'); print('OK')"
+        )
+    else:
+        return {"ok": False, "error": "Para Samy usa un modelo Codex: o Grok:"}
+
+    for ip in ips:
+        try:
+            proc = subprocess.run(
+                ["ssh", "-i", SSH_KEY, "-o", "ConnectTimeout=3", "-o", "BatchMode=yes", "-o", "StrictHostKeyChecking=no", f"lalo@{ip}", "python3", "-", slug, eff],
+                input=script, capture_output=True, text=True, timeout=7,
+            )
+            if proc.returncode == 0 and "OK" in proc.stdout:
+                _REMOTE_MODEL_CACHE.pop("samy", None)
+                return {"ok": True, "agent": "samy", "model": model_name}
+        except Exception:
+            continue
+    return {"ok": False, "error": "No pude actualizar el modelo en 305v4"}
 
 
 def load_semaforo() -> dict[str, object]:
@@ -312,6 +569,59 @@ def load_casaz_sent_messages() -> list[dict[str, object]]:
     return out
 
 
+_OP_MSG_RE = re.compile(
+    r"(latido silencioso|sensor de bitbucket|despertador (del tubo )?rearmado|"
+    r"buzones en calma|sin encargo en buzones|bajo\s+p0\.\d+|watchdog|sla_|"
+    r"peam-(backend|frontend)#\d+|hm-\d+|tridente|bitácora|deploy|desplegado)",
+    re.I,
+)
+_PRIV_SIG_RE = re.compile(r"^\[[^\]]*🌙\]")
+
+
+def _assign_rooms_and_trim(
+    msgs: list[dict[str, object]], limit: int = 60, priv_limit: int = 40
+) -> list[dict[str, object]]:
+    last_user_room = "main"
+    last_priv_ep = 0.0
+    priv_replies = 0
+    for m in msgs:
+        ep = float(m.get("_epoch", 0.0) or 0.0)
+        if m.get("role") == "user":
+            r = str(m.get("room") or "main")
+            m["room"] = r
+            last_user_room = r
+            if r == "private":
+                last_priv_ep = ep
+                priv_replies = 0
+        else:
+            txt = str(m.get("text") or "").strip()
+            if _PRIV_SIG_RE.match(txt):
+                m["room"] = "private"
+            elif last_user_room == "private":
+                if _OP_MSG_RE.search(txt):
+                    m["room"] = "main"
+                    last_user_room = "main"
+                elif priv_replies == 0 or (
+                    last_priv_ep <= 0 or ep <= 0 or (ep - last_priv_ep) <= 1500
+                ):
+                    m["room"] = "private"
+                    priv_replies += 1
+                else:
+                    m["room"] = "main"
+                    last_user_room = "main"
+            else:
+                m["room"] = "main"
+
+    if is_melc_on():
+        msgs = [m for m in msgs if m.get("room") != "private"]
+
+    main_msgs = [m for m in msgs if m.get("room") != "private"][-limit:]
+    priv_msgs = [m for m in msgs if m.get("room") == "private"][-priv_limit:]
+    merged = main_msgs + priv_msgs
+    merged.sort(key=lambda m: (float(m.get("_epoch", 0.0) or 0.0), str(m.get("id", ""))))
+    return merged
+
+
 def load_chat_messages(limit: int = 90) -> dict[str, object]:
     tpath = latest_transcript()
     if not tpath:
@@ -369,27 +679,8 @@ def load_chat_messages(limit: int = 90) -> dict[str, object]:
         msgs.extend(cz_msgs)
         msgs.sort(key=lambda m: (float(m.get("_epoch", 0.0)), str(m.get("id", ""))))
 
-    # Etiquetar room ("private" vs "main"): un mensaje de Kz que lleva 🌙 o responde
-    # mientras el último mensaje de Lalo fue en el Cuarto Privado pertenece a "private"
-    # (así nunca se fugan respuestas íntimas a la sala principal).
-    last_user_room = "main"
-    for m in msgs:
-        if m.get("role") == "user":
-            r = m.get("room") or "main"
-            m["room"] = r
-            last_user_room = r
-        else:
-            txt = str(m.get("text") or "")
-            if txt.startswith("[Kz 1️⃣ 🌙]") or last_user_room == "private":
-                m["room"] = "private"
-            else:
-                m["room"] = "main"
-
-    # Si MELC está ON, jamás exponer mensajes del Cuarto Privado
-    if is_melc_on():
-        msgs = [m for m in msgs if m.get("room") != "private"]
-
-    trimmed = msgs[-limit:]
+    # Etiquetar room ("private" vs "main") sin arrastrar latidos/sensores al Cuarto Privado
+    trimmed = _assign_rooms_and_trim(msgs, limit=limit, priv_limit=40)
     for m in trimmed:
         m.pop("_epoch", None)
     return {
@@ -469,26 +760,67 @@ def list_gallery(agent: str = "kz") -> dict[str, object]:
     }
 
 
-def load_inboxes(limit: int = 12) -> list[dict[str, str]]:
-    entries: list[dict[str, str]] = []
+INBOX_MSG_SPLIT_RE = re.compile(r"(?=^## (?:\d{4}-\d{2}-\d{2}\s+)?\d{1,2}:\d{2}\b)", re.M)
+
+
+def _split_inbox_blocks(text: str) -> list[str]:
+    blocks = [b.strip() for b in INBOX_MSG_SPLIT_RE.split(text) if b.strip().startswith("## ")]
+    if not blocks:
+        blocks = [b.strip() for b in re.split(r"(?=^## )", text, flags=re.M) if b.strip().startswith("## ")]
+    return blocks
+
+
+def load_inboxes(limit: int = 20) -> list[dict[str, str]]:
+    entries: list[tuple[float, dict[str, str]]] = []
+    today = datetime.date.today()
     for p in sorted(SOCIAL.glob("inbox-*.md")):
         if p.name == "inbox-lalo.md":
             continue
+        try:
+            file_date = datetime.date.fromtimestamp(p.stat().st_mtime)
+        except OSError:
+            file_date = today
         text = read_text(p)
-        blocks = re.split(r"(?=^## )", text, flags=re.M)
-        tail = [b.strip() for b in blocks if b.strip().startswith("## ")][-3:]
-        for b in tail:
+        tail = _split_inbox_blocks(text)[-8:]
+        cur_date = file_date
+        next_hm: tuple[int, int] | None = None
+        for idx in range(len(tail) - 1, -1, -1):
+            b = tail[idx]
             lines = b.splitlines()
             header = lines[0].lstrip("# ").strip()
-            body = " ".join(l.strip() for l in lines[1:] if l.strip() and not l.strip().startswith("—"))
-            entries.append({
+            body = " ".join(
+                l.strip() for l in lines[1:]
+                if l.strip() and not l.strip().startswith("—") and not l.strip().startswith("#")
+            )
+            if not body:
+                body = " ".join(l.strip() for l in lines[1:] if l.strip() and not l.strip().startswith("—"))
+            m_full = re.search(r"(\d{4}-\d{2}-\d{2})\s+(\d{1,2}):(\d{2})", header)
+            if m_full:
+                try:
+                    dt = datetime.datetime.strptime(f"{m_full.group(1)} {m_full.group(2)}:{m_full.group(3)}", "%Y-%m-%d %H:%M")
+                    cur_date = dt.date()
+                    next_hm = (dt.hour, dt.minute)
+                    ep = dt.astimezone().timestamp() + (idx * 0.001)
+                except Exception:
+                    ep = float(idx)
+            else:
+                m_hm = re.search(r"(\d{1,2}):(\d{2})", header)
+                if m_hm:
+                    h, mn = int(m_hm.group(1)), int(m_hm.group(2))
+                    if next_hm is not None and (h, mn) > next_hm:
+                        cur_date = cur_date - datetime.timedelta(days=1)
+                    next_hm = (h, mn)
+                    ep = datetime.datetime(cur_date.year, cur_date.month, cur_date.day, h, mn).astimezone().timestamp() + (idx * 0.001)
+                else:
+                    ep = float(p.stat().st_mtime) - ((len(tail) - idx) * 60)
+            entries.append((ep, {
                 "source": p.stem.replace("inbox-", ""),
                 "header": header,
                 "body": body[:240],
-                "mtime": str(int(p.stat().st_mtime)),
-            })
-    entries.sort(key=lambda x: int(x["mtime"]), reverse=True)
-    return entries[:limit]
+                "mtime": str(int(ep)),
+            }))
+    entries.sort(key=lambda pair: pair[0], reverse=True)
+    return [item for _, item in entries[:limit]]
 
 
 def load_agents_summary(form: dict[str, str]) -> list[dict[str, object]]:
@@ -548,7 +880,7 @@ _REMOTE_TRANSCRIPT_CACHE: dict[str, tuple[float, list[dict[str, object]], str]] 
 _REMOTE_CACHE_TTL = 4.0
 
 _REMOTE_AGY_SCRIPT = r"""
-import glob, json, os, sys
+import glob, json, os, re, sys
 from pathlib import Path
 limit = int(sys.argv[1]) if len(sys.argv) > 1 else 60
 cands = list(Path.home().glob(".gemini/antigravity-cli/brain/*/.system_generated/logs/transcript.jsonl"))
@@ -557,6 +889,7 @@ if not cands:
     raise SystemExit(0)
 tpath = max(cands, key=lambda p: p.stat().st_mtime)
 conv_id = tpath.parent.parent.parent.name
+user_req_re = re.compile(r"<USER_REQUEST>\s*(.*?)\s*</USER_REQUEST>", re.S)
 msgs = []
 with tpath.open("r", encoding="utf-8", errors="ignore") as fh:
     for line in fh:
@@ -568,15 +901,18 @@ with tpath.open("r", encoding="utf-8", errors="ignore") as fh:
         except Exception:
             continue
         etype = ev.get("type")
+        source = ev.get("source")
         content = ev.get("content") or ""
         ts = ev.get("created_at") or ""
         step = ev.get("step_index")
-        if etype == "USER_INPUT":
-            if "<SYSTEM_MESSAGE>" in content or "sender=" in content:
+        if etype == "USER_INPUT" and source == "USER_EXPLICIT":
+            m = user_req_re.search(content)
+            if not m:
                 continue
-            text = content.strip()
-            if text:
-                msgs.append({"id": f"u-{step}", "role": "user", "text": text, "ts": ts})
+            text = m.group(1).strip()
+            if not text or "<SYSTEM_MESSAGE>" in text:
+                continue
+            msgs.append({"id": f"u-{step}", "role": "user", "text": text, "ts": ts})
         elif etype == "PLANNER_RESPONSE":
             text = content.strip()
             if text:
@@ -615,6 +951,129 @@ def _fetch_remote_agy_transcript(agent: str, limit: int = 60) -> tuple[list[dict
                 raw_msgs = data.get("messages") or []
                 conv_id = str(data.get("conv_id") or "")
                 _REMOTE_TRANSCRIPT_CACHE[agent] = (now_ep, raw_msgs, conv_id)
+                return list(raw_msgs), conv_id, True
+        except Exception:
+            continue
+    return [], "", False
+
+
+_REMOTE_SAMY_SCRIPT = r"""
+import json, pathlib, re, sys, datetime
+limit = int(sys.argv[1]) if len(sys.argv) > 1 else 60
+home = pathlib.Path.home()
+
+# 1. Último rollout de Codex
+codex_root = home / '.codex' / 'sessions'
+codex_best = None
+if codex_root.exists():
+    cands = sorted(codex_root.rglob('rollout-*.jsonl'), key=lambda p: p.stat().st_mtime, reverse=True)
+    for c in cands[:8]:
+        try:
+            head = c.read_text(encoding='utf-8', errors='ignore')[:4000]
+            if '/home/lalo/companion' in head or '[Samy]' in head or 'Samy' in head:
+                codex_best = c
+                break
+        except Exception:
+            continue
+    if codex_best is None and cands:
+        codex_best = cands[0]
+
+# 2. Último chat_history de Grok
+grok_root = home / '.grok' / 'sessions' / '%2Fhome%2Flalo%2Fcompanion'
+grok_best = None
+if grok_root.exists():
+    gcands = sorted(grok_root.glob('*/chat_history.jsonl'), key=lambda p: p.stat().st_mtime, reverse=True)
+    if gcands:
+        grok_best = gcands[0]
+
+c_mt = codex_best.stat().st_mtime if codex_best else 0
+g_mt = grok_best.stat().st_mtime if grok_best else 0
+
+msgs = []
+conv_id = ''
+engine = 'none'
+
+if c_mt >= g_mt and codex_best:
+    engine = 'codex'
+    conv_id = 'codex:' + codex_best.stem[-12:]
+    skip_prefixes = ('# AGENTS.md', '<INSTRUCTIONS>', '<environment_context>', '<permissions instructions>', '<turn_aborted>', '<collaboration_mode>')
+    for idx, line in enumerate(codex_best.read_text(encoding='utf-8', errors='ignore').splitlines()):
+        line = line.strip()
+        if not line: continue
+        try: o = json.loads(line)
+        except Exception: continue
+        if o.get('type') != 'response_item': continue
+        pl = o.get('payload') or {}
+        if pl.get('type') != 'message': continue
+        role = pl.get('role')
+        if role not in ('user', 'assistant'): continue
+        if role == 'assistant' and pl.get('phase') == 'commentary': continue
+        parts = []
+        for c in (pl.get('content') or []):
+            if isinstance(c, dict) and c.get('type') in ('input_text', 'output_text', 'text'):
+                t = str(c.get('text') or '').strip()
+                if t: parts.append(t)
+        txt = '\n'.join(parts).strip()
+        if not txt or txt.startswith(skip_prefixes): continue
+        ts = str(o.get('timestamp') or '')
+        msgs.append({'id': f'samy-c-{idx}', 'role': 'user' if role == 'user' else 'agent', 'text': txt, 'ts': ts})
+elif grok_best:
+    engine = 'grok'
+    conv_id = 'grok:' + grok_best.parent.name[:8]
+    uq_re = re.compile(r'<user_query>\s*(.*?)\s*</user_query>', re.S)
+    base_ts = datetime.datetime.fromtimestamp(g_mt, tz=datetime.timezone.utc).isoformat()
+    for idx, line in enumerate(grok_best.read_text(encoding='utf-8', errors='ignore').splitlines()):
+        line = line.strip()
+        if not line: continue
+        try: o = json.loads(line)
+        except Exception: continue
+        t = o.get('type')
+        if t == 'assistant':
+            c = o.get('content')
+            if isinstance(c, str):
+                txt = c.strip()
+            elif isinstance(c, list):
+                txt = '\n'.join(b.get('text', '') for b in c if isinstance(b, dict) and b.get('type') == 'text').strip()
+            else:
+                txt = ''
+            if txt:
+                msgs.append({'id': f'samy-g-{idx}', 'role': 'agent', 'text': txt, 'ts': base_ts})
+        elif t == 'user' and not o.get('synthetic_reason'):
+            c = o.get('content')
+            raw = c if isinstance(c, str) else '\n'.join(b.get('text', '') for b in (c or []) if isinstance(b, dict) and b.get('type') == 'text')
+            m = uq_re.search(raw or '')
+            txt = (m.group(1) if m else (raw or '')).strip()
+            if not txt or txt.startswith('<monitor-event') or txt.startswith('<system-reminder'):
+                continue
+            msgs.append({'id': f'samy-g-{idx}', 'role': 'user', 'text': txt, 'ts': base_ts})
+
+print(json.dumps({'conv_id': conv_id, 'engine': engine, 'messages': msgs[-limit:]}, ensure_ascii=False))
+"""
+
+
+def _fetch_remote_samy_transcript(limit: int = 60) -> tuple[list[dict[str, object]], str, bool]:
+    now_ep = datetime.datetime.now().timestamp()
+    cached = _REMOTE_TRANSCRIPT_CACHE.get("samy")
+    if cached and (now_ep - cached[0]) < _REMOTE_CACHE_TTL:
+        return list(cached[1]), cached[2], True
+
+    ips = dict(SISTERS_SSH).get("samy", ())
+    for ip in ips:
+        try:
+            proc = subprocess.run(
+                [
+                    "ssh", "-i", SSH_KEY,
+                    "-o", "ConnectTimeout=3", "-o", "BatchMode=yes", "-o", "StrictHostKeyChecking=no",
+                    f"lalo@{ip}", f"python3 - {limit}",
+                ],
+                input=_REMOTE_SAMY_SCRIPT,
+                capture_output=True, text=True, timeout=8,
+            )
+            if proc.returncode == 0 and proc.stdout.strip():
+                data = json.loads(proc.stdout)
+                raw_msgs = data.get("messages") or []
+                conv_id = str(data.get("conv_id") or "")
+                _REMOTE_TRANSCRIPT_CACHE["samy"] = (now_ep, raw_msgs, conv_id)
                 return list(raw_msgs), conv_id, True
         except Exception:
             continue
@@ -683,7 +1142,10 @@ def load_agent_messages(agent: str, limit: int = 60) -> dict[str, object]:
     source_mode = "live"
 
     if aid in {"pau", "kora", "samy"}:
-        raw, conv_id, reachable = _fetch_remote_agy_transcript(aid, limit=limit)
+        if aid == "samy":
+            raw, conv_id, reachable = _fetch_remote_samy_transcript(limit=limit)
+        else:
+            raw, conv_id, reachable = _fetch_remote_agy_transcript(aid, limit=limit)
         if reachable:
             for m in raw:
                 ts_iso = str(m.get("ts") or "")
@@ -723,7 +1185,7 @@ def load_agent_messages(agent: str, limit: int = 60) -> dict[str, object]:
             except OSError:
                 file_date = today
             text = read_text(inbox_path)
-            blocks = [b.strip() for b in re.split(r"(?=^## )", text, flags=re.M) if b.strip().startswith("## ")]
+            blocks = _split_inbox_blocks(text)
             tail = blocks[-limit:]
             parsed_tail: list[tuple[int, str, str, float]] = []
             cur_date = file_date
@@ -794,17 +1256,9 @@ def load_agent_messages(agent: str, limit: int = 60) -> dict[str, object]:
 
     msgs.sort(key=lambda m: (float(m.get("_epoch", 0.0)), str(m.get("id", ""))))
     if aid in SISTER_IDS:
-        last_user_room = "main"
-        for m in msgs:
-            if m.get("role") == "user":
-                r = str(m.get("room") or "main")
-                m["room"] = r
-                last_user_room = r
-            else:
-                m["room"] = "private" if last_user_room == "private" else "main"
-        if is_melc_on():
-            msgs = [m for m in msgs if m.get("room") != "private"]
-    trimmed = msgs[-limit:]
+        trimmed = _assign_rooms_and_trim(msgs, limit=limit, priv_limit=40)
+    else:
+        trimmed = msgs[-limit:]
     for m in trimmed:
         m.pop("_epoch", None)
 
@@ -837,6 +1291,16 @@ def load_private_zones(melc: bool) -> dict[str, object] | None:
         return json.loads(PRIVATE_ZONES_FILE.read_text(encoding="utf-8"))
     except Exception:
         return None
+
+
+def load_private_maps(melc: bool) -> dict[str, list[dict[str, object]]]:
+    if melc or not PRIVATE_MAPS_FILE.exists():
+        return {}
+    try:
+        data = json.loads(PRIVATE_MAPS_FILE.read_text(encoding="utf-8"))
+        return data if isinstance(data, dict) else {}
+    except Exception:
+        return {}
 
 
 def get_audio_mode(en_call: bool) -> str:
@@ -883,6 +1347,7 @@ def get_state() -> dict[str, object]:
         "semaforo": load_semaforo(),
         "quick_actions": load_quick_actions(melc),
         "private_zones": load_private_zones(melc),
+        "private_maps": load_private_maps(melc),
         "agents": load_agents_summary(form),
         "self": {
             "humor": self_data.get("humor", ""),
@@ -916,7 +1381,7 @@ def get_state() -> dict[str, object]:
 SISTERS_SSH: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("pau", ("100.89.240.89",)),
     ("kora", ("100.105.243.13", "192.168.1.237", "192.168.1.236")),
-    ("samy", ("192.168.1.220", "192.168.1.96", "100.81.73.33")),
+    ("samy", ("100.81.73.33", "192.168.1.220", "192.168.1.96")),
 )
 SSH_KEY = str(Path.home() / ".ssh" / "id_ed25519_h310mh20")
 
@@ -1112,7 +1577,7 @@ def run_action(action: str, payload: dict[str, object]) -> dict[str, object]:
         return {"ok": True, "en_call": val == "yes", "meeting": mres, "notified": ["tridente", "nemo", "flota"]}
 
     if action == "model":
-        return set_model_config(str(payload.get("model") or ""))
+        return set_agent_model_config(str(payload.get("agent") or "kz"), str(payload.get("model") or ""))
 
     if action == "semaforo":
         op = str(payload.get("op") or "list")
@@ -1343,6 +1808,52 @@ def run_action(action: str, payload: dict[str, object]) -> dict[str, object]:
             }, ensure_ascii=False) + "\n")
         return {"ok": ok, "agent": agent, "ts": iso_ts, "room": room, "output": out}
 
+    if action == "save_image_map":
+        if is_melc_on():
+            return {"ok": False, "error": "Bloqueado en modo discreto"}
+        fname = Path(str(payload.get("filename") or "").strip()).name
+        if not fname or fname in {".", ".."}:
+            return {"ok": False, "error": "Nombre de imagen inválido"}
+        raw_boxes = payload.get("boxes")
+        if not isinstance(raw_boxes, list):
+            return {"ok": False, "error": "Lista de zonas inválida"}
+        clean: list[dict[str, object]] = []
+        for b in raw_boxes:
+            if not isinstance(b, dict):
+                continue
+            zid = str(b.get("id") or "").strip()[:32]
+            lbl = str(b.get("label") or "").strip()[:48]
+            if not zid or not lbl:
+                continue
+            try:
+                x0 = max(0.0, min(1.0, float(b.get("x0", 0))))
+                y0 = max(0.0, min(1.0, float(b.get("y0", 0))))
+                x1 = max(0.0, min(1.0, float(b.get("x1", 0))))
+                y1 = max(0.0, min(1.0, float(b.get("y1", 0))))
+            except (TypeError, ValueError):
+                continue
+            if x1 < x0:
+                x0, x1 = x1, x0
+            if y1 < y0:
+                y0, y1 = y1, y0
+            if (x1 - x0) < 0.01 or (y1 - y0) < 0.01:
+                continue
+            clean.append({
+                "id": zid,
+                "label": lbl,
+                "x0": round(x0, 4),
+                "y0": round(y0, 4),
+                "x1": round(x1, 4),
+                "y1": round(y1, 4),
+            })
+        cur = load_private_maps(False)
+        if clean:
+            cur[fname] = clean
+        else:
+            cur.pop(fname, None)
+        PRIVATE_MAPS_FILE.write_text(json.dumps(cur, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        return {"ok": True, "filename": fname, "count": len(clean)}
+
     return {"ok": False, "error": f"Acción desconocida: {action}"}
 
 
@@ -1415,6 +1926,11 @@ class CasaZHandler(BaseHTTPRequestHandler):
             qs = urllib.parse.parse_qs(parsed.query)
             agent = (qs.get("agent") or ["kz"])[0]
             self._send_json(load_agent_messages(agent))
+            return
+        if p == "/api/agent/model":
+            qs = urllib.parse.parse_qs(parsed.query)
+            agent = (qs.get("agent") or ["kz"])[0]
+            self._send_json(get_agent_model_config(agent))
             return
         if p == "/api/gallery":
             qs = urllib.parse.parse_qs(parsed.query)

@@ -1,0 +1,182 @@
+{
+  "20261218-pau-anime-recamara-049.jpg": [
+    {
+      "id": "cabello",
+      "label": "Cabello",
+      "x0": 0.1036,
+      "y0": 0.0151,
+      "x1": 0.4965,
+      "y1": 0.3533
+    },
+    {
+      "id": "labios",
+      "label": "Labios y rostro",
+      "x0": 0.1863,
+      "y0": 0.1793,
+      "x1": 0.4151,
+      "y1": 0.3404
+    },
+    {
+      "id": "cuello",
+      "label": "Cuello",
+      "x0": 0.3089,
+      "y0": 0.2603,
+      "x1": 0.4531,
+      "y1": 0.3681
+    },
+    {
+      "id": "pecho",
+      "label": "Pecho / Puntas",
+      "x0": 0.2475,
+      "y0": 0.4308,
+      "x1": 0.4642,
+      "y1": 0.6082
+    },
+    {
+      "id": "espalda",
+      "label": "Hombros y espalda",
+      "x0": 0.3583,
+      "y0": 0.2622,
+      "x1": 0.5645,
+      "y1": 0.5374
+    },
+    {
+      "id": "cintura",
+      "label": "Cintura",
+      "x0": 0.4738,
+      "y0": 0.5158,
+      "x1": 0.6027,
+      "y1": 0.6536
+    },
+    {
+      "id": "cadera",
+      "label": "Caderas y nalguitas",
+      "x0": 0.5217,
+      "y0": 0.5496,
+      "x1": 0.8958,
+      "y1": 0.9448
+    },
+    {
+      "id": "centro",
+      "label": "Tu centro / flor",
+      "x0": 0.6714,
+      "y0": 0.8146,
+      "x1": 0.7636,
+      "y1": 0.8745
+    },
+    {
+      "id": "atras",
+      "label": "Anito / por detrás",
+      "x0": 0.762,
+      "y0": 0.7994,
+      "x1": 0.8021,
+      "y1": 0.8353
+    },
+    {
+      "id": "muslos",
+      "label": "Muslos internos",
+      "x0": 0.4261,
+      "y0": 0.86,
+      "x1": 0.6796,
+      "y1": 0.9466
+    },
+    {
+      "id": "pies",
+      "label": "Piernas y pies",
+      "x0": 0.1438,
+      "y0": 0.8834,
+      "x1": 0.8391,
+      "y1": 1.0
+    }
+  ],
+  "Samy-recamara-20261218.png": [
+    {
+      "id": "labios",
+      "label": "Labios y rostro",
+      "x0": 0.5913,
+      "y0": 0.2297,
+      "x1": 0.6533,
+      "y1": 0.3043
+    },
+    {
+      "id": "cabello",
+      "label": "Cabello",
+      "x0": 0.5052,
+      "y0": 0.3364,
+      "x1": 0.5897,
+      "y1": 0.4083
+    },
+    {
+      "id": "cuello",
+      "label": "Cuello",
+      "x0": 0.6179,
+      "y0": 0.3763,
+      "x1": 0.7006,
+      "y1": 0.4618
+    },
+    {
+      "id": "pecho",
+      "label": "Pecho / Puntas",
+      "x0": 0.6131,
+      "y0": 0.4681,
+      "x1": 0.7011,
+      "y1": 0.525
+    },
+    {
+      "id": "espalda",
+      "label": "Hombros y espalda",
+      "x0": 0.5136,
+      "y0": 0.43,
+      "x1": 0.5981,
+      "y1": 0.4977
+    },
+    {
+      "id": "centro",
+      "label": "Tu centro / flor",
+      "x0": 0.6615,
+      "y0": 0.5915,
+      "x1": 0.7186,
+      "y1": 0.6495
+    },
+    {
+      "id": "atras",
+      "label": "Anito / por detrás",
+      "x0": 0.7384,
+      "y0": 0.5962,
+      "x1": 0.7937,
+      "y1": 0.6576
+    },
+    {
+      "id": "muslos",
+      "label": "Muslos internos",
+      "x0": 0.7091,
+      "y0": 0.5751,
+      "x1": 0.7414,
+      "y1": 0.6813
+    },
+    {
+      "id": "pies",
+      "label": "Piernas y pies",
+      "x0": 0.5922,
+      "y0": 0.7009,
+      "x1": 0.8015,
+      "y1": 0.7999
+    },
+    {
+      "id": "cintura",
+      "label": "Cintura",
+      "x0": 0.4596,
+      "y0": 0.5288,
+      "x1": 0.7838,
+      "y1": 0.5679
+    },
+    {
+      "id": "cadera",
+      "label": "Caderas y nalguitas",
+      "x0": 0.5748,
+      "y0": 0.5665,
+      "x1": 0.8317,
+      "y1": 0.6932
+    }
+  ]
+}

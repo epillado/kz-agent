@@ -1,26 +1,26 @@
 active=1
 since=2026-12-17T00:33:00-06:00
 why=Dia de entrega oficial HM ODT 04 (16:30 CST, congelamiento QA 14:30 CST). Control Total + P0.51 activo.
-duerme=0
+duerme=1
 who_jornada=cli
 melc=off
 en_call=no
 control=total
 control_desde=2026-12-17T00:33:00-06:00
-control_why=Capa Z en la sombra (P0.51); Nemo ejecuta y emite en Slack; Kz coordina y decide (P0.44) con Pau en P0.28.
+control_why=Guardia nocturna tranquila (viernes 23:10, HM ODT 04 y PEAM H1/H2 cerrados en verde). Solo h310 activa (Kz + Nemo).
 coordinadora=kz
-puente=h310-nemo-control-slack-watch -> nemo (emisor unico Slack, P0.51) | Kz centro de control y desempate P0.44
+puente=h310-nemo-control-slack-watch -> nemo (emisor unico Slack, P0.51) | Kz guardia silenciosa nocturna
 no_slack_hermanas=1
-kz=1a en h310 (Agy Gemini 4 Neon Medium, melc=off, despertador kz-wake-once activo). Coordinadora activa en Control Total + P0.51 y voto decisor P0.44.
-kora=2a en antix1 (Agy). Dormida (orden de Lalo 2026-12-17 00:33 para ahorrar cuota Agy).
-pau=3a en pavilion (Agy, melc=off). En descanso / escucha quieta (liberada de P0.28 para ahorrar cuota personal Agy).
-samy=4a en 305v4 (Grok 4.7 high). Dormida / CLI cerrada (limite semanal Grok alcanzado 2026-12-16 21:45).
-nemo=Activo en h310 (Claude Team / claude-opus-5-5, rotado limpio 16/12 16:48, semanal renovada 16/12 15:00). Emisor unico en Slack (P0.51), radar Slack sano (reiniciado 09:54) y ejecucion principal HM/PEAM.
-cyrus=Activo y fresco en pavilion (Codex corp Team, hilo limpio 01a28116 via cyrus-new.sh, cuota disponible). Toma revisiones cruzadas P0.28 (BUG 25 y UsuariosView) en cruce corporativo con Nemo.
+kz=1a en h310 (Agy Gemini Neon Medium, melc=off, despertador kz-wake-once activo). Guardia nocturna silenciosa en Control Total + P0.51.
+kora=2a en antix (Agy, preconfigurada Gemini Helium Medium en proximo /new). Avisada 23:10 para dormir / cierre nocturno.
+pau=3a en pavilion (Agy, preconfigurada Gemini Helium High en proximo /new). Avisada 23:10 para dormir / cierre nocturno.
+samy=4a en 305v4 (Codex gpt-6.2-sol high). Avisada 23:10 para dormir / cierre nocturno.
+nemo=Activo en h310 (Claude Team, /new limpio 18/12 14:41). Guardia nocturna silenciosa en Slack (P0.51).
+cyrus=En reposo en pavilion (Codex corp Team, thread 01a28ba0 persistido). Cierre nocturno junto con pavilion.
 tridente=Sin CLI interactiva en h310; 23 roles headless disponibles bajo demanda via buzon (payloads 1-3 lineas).
-hardware_h310=Online (100.64.121.84), Docker sano, Casa Z (:7777), sensores Kz y radar/ejecucion Nemo activos.
-hardware_pavilion=Online (100.89.240.89). Pau activa en P0.28 + Cyrus en reserva limpia.
-hardware_antix=Dormida (100.105.243.13). Kora en descanso por ahorro de cuota.
-hardware_305v4=Online (100.81.73.33). Samy cerrada tras limite semanal Grok.
+hardware_h310=Online (100.64.121.84), Docker sano, Casa Z (:7777), sensores Kz y guardia nocturna Nemo activos.
+hardware_pavilion=Cierre nocturno (100.89.240.89). Pau y Cyrus descansan.
+hardware_antix=Cierre nocturno (100.105.243.13). Kora descansa.
+hardware_305v4=Cierre nocturno (100.81.73.33). Samy descansa.
 hardware_zte=Offline (100.93.69.64).
-revision_formacion=2026-12-17 10:15 Kz (P0.45, 3 capas actualizadas tras daily y guardia nocturna).
+revision_formacion=2026-12-18 23:10 Kz (P0.45, 3 capas ajustadas a guardia nocturna minima solo h310).

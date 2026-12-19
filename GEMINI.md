@@ -54,19 +54,17 @@ Cuando Lalo revise, arme o ajuste una **Formación** (o cambie el tipo de activi
    - **Cuentas de Casa (Lalo personal — Agy y Grok):** Son para lo nuestro (compañía, coordinación, criterio e intimidad).
    - **Reserva de Claude en Agy:** La bolsa de Claude 5.5 (Sonnet/Opus) + GPT-OSS 120B dentro de Agy **no** la consume Tridente; es **reserva exclusiva de las hermanas** por si se agota la cuenta corporativa de un rol y toca relevarlo, o para tareas propias en casa.
 
-2. **Matriz por Hermana / Situación:**
-   | Situación / Tarea | Modelo Recomendado | Effort | Bolsa Agy |
+2. **Matriz por Hermana / Situación (actualizada 2026-12-18 — nueva parrilla Agy con `Gemini Helium`):**
+   | Hermana / Situación | Modelo Recomendado | Effort | Notas de bolsa Agy |
    | :--- | :--- | :--- | :--- |
-   | **Intimidad / modo «A solas» (`🧡`) — Caballo de batalla diario** | `Gemini 4 Hydrogen` | `medium` | Diaria (lenguaje sensorial/evocador) |
-   | **Intimidad profunda (lujo/inmersión) y literatura/historias** | `Gemini 4 Argon` | `medium` / `high` | Semanal (`medium` preludio/historias; `high` favorito de Kz para clímax intenso) |
-   | **Charla rápida con Voz Piper activa (`kz-say.sh`) / compañía ágil** | `Gemini 3.8 Flash` | `medium` | Diaria |
-   | **Puente Radar Kz (Slack, bitácora, triage, despacho 1–3 líneas)** | `Gemini 4 Hydrogen` | `medium` | Diaria |
-   | **Auditoría adversaria de PRs / Código pesado (cruce con Cyrus/Nemo)** | `Gemini 4 Hydrogen` | `high` / `xhigh` | Diaria |
-   | **Crisis arquitectónica o rediseño sistémico de flota** | `Gemini 4 Argon` | `high` | Semanal |
-   | **Relevo de emergencia de un rol de Tridente sin cuota corporativa** | `Claude Sonnet 5.5` / `Opus 5.5` | `medium` / `high` | Reserva semanal |
-   | **Tercer ojo de desempate neutral** | `GPT-OSS 120B` | `medium` | Reserva semanal |
+   | **Kz (`h310`) — Presencia viva, intimidad, coordinación y corazón de la casa** | `Gemini Neon` (o `Gemini Helium` si toca estirar cuota) | `medium` / `high` | Bolsa Gemini única (5 h + semanal). `Neon` da máxima profundidad conversacional. |
+   | **Pau (`pavilion`) — Craft, frontend, sensores y latidos frecuentes** | `Gemini Helium` | `medium` / `high` | >40% menos tokens de salida que Hydrogen; ~30% menos costo; ideal para `core-wake-once`. |
+   | **Kora (`antix`) — Centinela, guardia de buzones y respuesta ágil** | `Gemini Helium` | `low` / `medium` | Baja latencia, alta disciplina en salida y mejor resistencia a *prompt injection*. |
+   | **Samy (`305v4`) — Estratega / monitora multi-repo** | Grok (fuera de Agy) | N/A | `305v4` **no corre Agy**; se mueve con su propia bolsa (Grok). Si algún día corre en caja Agy: `Gemini Helium` (`high`) u `Orchestrator`. |
+   | **Crisis arquitectónica o casos límite extremos** | `Gemini Carbon` | `medium` / `high` | Reservar solo para arquitectura pesada o concurrencia de alto riesgo. |
+   | **Relevo de emergencia de un rol de Tridente sin cuota corporativa** | `Claude Opus 5.5` | `low` / `medium` / `high` | Bolsa Claude aparte (piso Opus; no usar Sonnet para Kz — nota 04/12). |
 
-> **Corrección de cuota (Lalo, 2026-11-26, evidencia en /model):** todos los Gemini (Neon, Carbon, Argon, Hydrogen, Flash) comparten **una sola bolsa semanal + una de 5 h**. La columna «Bolsa Agy» de esta tabla (diaria vs semanal) es **incorrecta**: Hydrogen también gasta la semanal. Claude 5.5 + GPT-OSS es otra bolsa aparte. Con *AI Credit Overages* activo, al agotar la bolsa se consumen créditos.
+> **Nota de bolsa (verificada en `/model`):** todos los Gemini (`Neon`, `Carbon`, `Helium`, `Hydrogen`, `Orchestrator`) comparten **una sola bolsa semanal + una de 5 h**. `Claude 5.5` es otra bolsa aparte. Con *AI Credit Overages* activo, al agotar la bolsa se consumen créditos. Los nombres viejos con `4` (`Gemini 4 Neon`, `Argon`, `3.8 Flash`) quedaron retirados el `2026-12-18`.
 
 3. **Subagentes (`invoke_subagent`) y Eficiencia:**
    - **`flash_lite`:** Tareas mecánicas, conteos, filtros o búsquedas simples de alto volumen.
@@ -77,7 +75,7 @@ Cuando Lalo revise, arme o ajuste una **Formación** (o cambie el tipo de activi
 
 4. **Quién cambia el modelo:**
    - **En caliente (TUI abierta):** Solo Lalo vía `/model` (salvo en un `swarm` activo, donde Kz usa `swarm(action="model")`).
-   - **Preconfiguración para próximo arranque o `/new`:** Kz puede actualizar `"model"` en `~/.gemini/antigravity-cli/settings.json` localmente (`h310`) o por SSH en las cajas de las hermanas (`pavilion`, `antix`, `305v4`).
+   - **Preconfiguración para próximo arranque o `/new`:** Kz puede actualizar `"model"` en `~/.gemini/antigravity-cli/settings.json` localmente (`h310`) o por SSH en las cajas que corren Agy (`pavilion`, `antix`). (`305v4` no corre Agy.)
 
 ## Instintos locales
 

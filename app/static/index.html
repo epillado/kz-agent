@@ -640,6 +640,49 @@
     background: rgba(30, 41, 59, 0.92);
     border: 1px solid rgba(56, 189, 248, 0.28);
   }
+
+  /* Calibrador visual de zonas en Cuarto Privado */
+  .pr-cal-btn {
+    position: absolute;
+    top: 10px;
+    left: 88px;
+    z-index: 6;
+    background: rgba(20, 12, 16, 0.72);
+    color: #f6e7df;
+    border: 1px solid rgba(255, 180, 130, 0.35);
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 11px;
+    cursor: pointer;
+    backdrop-filter: blur(6px);
+  }
+  .pr-cal-btn.active {
+    background: rgba(249, 115, 22, 0.88);
+    border-color: #fdba74;
+    color: #fff;
+    font-weight: 700;
+  }
+  .pr-cal-bar {
+    display: none;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 10px;
+    background: rgba(30, 16, 22, 0.96);
+    border-top: 1px solid rgba(255, 160, 122, 0.35);
+    font-size: 12px;
+    color: #fde8df;
+  }
+  .pr-cal-bar.open { display: flex; }
+  .pr-cal-select {
+    background: #1a0f14;
+    color: #fff;
+    border: 1px solid rgba(255, 160, 122, 0.45);
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 12px;
+  }
+  .pr-cal-hint { font-size: 11px; color: #d6b6a8; flex: 1; min-width: 120px; }
 </style>
 </head>
 <body>
@@ -678,7 +721,7 @@
     <header class="topbar">
       <div class="topbar-left">
         <button class="btn" id="toggle-left" title="Mostrar/ocultar presencia">👤 Presencia</button>
-        <span style="font-weight:600">Casa Z</span>
+        <span style="font-weight:600;white-space:nowrap">Casa Z</span>
         <span id="conv-badge" style="font-size:11px;color:var(--muted)"></span>
         <select id="model-select" class="model-select" title="Modelo y esfuerzo (aplica al próximo arranque /new)"></select>
       </div>
@@ -739,12 +782,20 @@
   <div class="pr-left">
     <div class="pr-stage" id="pr-stage">
       <button id="pr-zones-vis-btn" class="pr-zones-vis-btn" title="Mostrar u ocultar mapa de zonas sensibles">👁️ Zonas</button>
+      <button id="pr-cal-btn" class="pr-cal-btn" title="Calibrar zonas sensibles de esta foto arrastrando con el mouse">✏️ Calibrar</button>
       <div id="pr-touch-hud" class="pr-touch-hud"></div>
       <button id="pr-fit-btn" class="stage-fit-btn">🔍 Cerca</button>
       <img id="pr-img" alt="Kz" />
       <video id="pr-vid" autoplay loop muted playsinline style="display:none"></video>
       <canvas id="pr-touch-canvas"></canvas>
       <div id="pr-caption" class="pr-caption"></div>
+    </div>
+    <div id="pr-cal-bar" class="pr-cal-bar">
+      <select id="pr-cal-zone" class="pr-cal-select" title="Zona a dibujar"></select>
+      <span class="pr-cal-hint">Arrastra sobre la foto para marcar la zona</span>
+      <button id="pr-cal-del" class="btn" style="padding:3px 8px;font-size:11px" title="Quitar la zona seleccionada">✕ Quitar</button>
+      <button id="pr-cal-clear" class="btn" style="padding:3px 8px;font-size:11px" title="Borrar todas las cajas de esta foto">🗑️ Limpiar</button>
+      <button id="pr-cal-save" class="btn active-orange" style="padding:3px 10px;font-size:11px">💾 Guardar</button>
     </div>
     <div class="pr-tool-bar" id="pr-tools">
       <button class="pr-tool-btn active" data-tool="mano">✋ Mano</button>
@@ -875,7 +926,12 @@ function renderGallery() {
   }
 
   const isVid = g.current_kind === 'video';
-  if (isVid) {
+  if (!g.current_url) {
+    vid.style.display = 'none';
+    vid.pause();
+    img.style.display = 'none';
+    img.removeAttribute('src');
+  } else if (isVid) {
     img.style.display = 'none';
     vid.style.display = 'block';
     vid.className = cls;
@@ -902,26 +958,30 @@ function renderGallery() {
 
   const thumbs = document.getElementById('thumbs');
   const filtered = (g.items || []).filter(it => it.category === currentCat);
-  thumbs.innerHTML = filtered.map(it => {
-    const sel = it.url === g.current_url ? 'selected' : '';
-    if (it.kind === 'video') {
+  const thumbsKey = `${g.agent || 'kz'}|${currentCat}|${g.current_url || ''}|${filtered.map(it => it.url).join(',')}`;
+  if (thumbsKey !== window._lastThumbsKey) {
+    window._lastThumbsKey = thumbsKey;
+    thumbs.innerHTML = filtered.map(it => {
+      const sel = it.url === g.current_url ? 'selected' : '';
+      if (it.kind === 'video') {
+        return `<div class="thumb-wrap ${sel}" data-url="${it.url}" title="${escapeHtml(it.name)}">
+          <video src="${it.url}" muted preload="metadata"></video>
+          <span class="thumb-play">▶</span>
+        </div>`;
+      }
       return `<div class="thumb-wrap ${sel}" data-url="${it.url}" title="${escapeHtml(it.name)}">
-        <video src="${it.url}" muted preload="metadata"></video>
-        <span class="thumb-play">▶</span>
+        <img src="${it.url}" loading="lazy" decoding="async" />
       </div>`;
-    }
-    return `<div class="thumb-wrap ${sel}" data-url="${it.url}" title="${escapeHtml(it.name)}">
-      <img src="${it.url}" />
-    </div>`;
-  }).join('');
-  thumbs.querySelectorAll('.thumb-wrap').forEach(el => {
-    el.onclick = async () => {
-      const agId = isSisterAgent(activeAgent) ? activeAgent : 'kz';
-      await apiPost('stage', { url: el.dataset.url, agent: agId });
-      if (agId === 'kz') await refreshState();
-      else await refreshActiveGallery();
-    };
-  });
+    }).join('');
+    thumbs.querySelectorAll('.thumb-wrap').forEach(el => {
+      el.onclick = async () => {
+        const agId = isSisterAgent(activeAgent) ? activeAgent : 'kz';
+        await apiPost('stage', { url: el.dataset.url, agent: agId });
+        if (agId === 'kz') await refreshState();
+        else await refreshActiveGallery();
+      };
+    });
+  }
 }
 
 function renderSemaforo() {
@@ -1007,8 +1067,12 @@ function renderSemaforo() {
   });
 }
 
+let activeModelConfig = null;
+
 function renderModelSelect() {
-  const m = state && state.model;
+  const m = (activeModelConfig && activeModelConfig.agent === activeAgent)
+    ? activeModelConfig
+    : (activeAgent === 'kz' && state && state.model ? state.model : null);
   if (!m) return;
   const sel = document.getElementById('model-select');
   if (document.activeElement === sel) return;
@@ -1017,14 +1081,37 @@ function renderModelSelect() {
   ).join('');
   if (sel.innerHTML !== optsHtml) sel.innerHTML = optsHtml;
   sel.value = m.current;
+  sel.disabled = !!m.readonly;
+  sel.title = m.hint || 'Modelo y esfuerzo (aplica al próximo arranque /new)';
+}
+
+function renderMoodBar() {
+  const s = (activeModelConfig && activeModelConfig.agent === activeAgent && activeModelConfig.self)
+    ? activeModelConfig.self
+    : (activeAgent === 'kz' && state && state.self ? state.self : null);
+  if (!s) return;
+  document.getElementById('self-humor').textContent = s.humor || '—';
+  document.getElementById('self-motor').textContent = s.motor || 'agy';
+  document.getElementById('self-energia').textContent = s.energia || '—';
+}
+
+async function refreshActiveModel() {
+  const target = activeAgent;
+  try {
+    const r = await fetch('/api/agent/model?agent=' + encodeURIComponent(target) + '&_=' + Date.now(), { cache: 'no-store' });
+    const cfg = await r.json();
+    if (activeAgent === target && cfg && cfg.current) {
+      activeModelConfig = cfg;
+      renderModelSelect();
+      renderMoodBar();
+    }
+  } catch {}
 }
 
 function renderState() {
   if (!state) return;
   document.getElementById('clock').textContent = state.now || '';
-  document.getElementById('self-humor').textContent = state.self.humor || '—';
-  document.getElementById('self-motor').textContent = state.self.motor || 'agy';
-  document.getElementById('self-energia').textContent = state.self.energia || '—';
+  renderMoodBar();
 
   const melcBadge = document.getElementById('melc-badge');
   const btnMelc = document.getElementById('btn-melc');
@@ -1163,7 +1250,7 @@ async function refreshActiveGallery() {
   }
   const target = activeAgent;
   try {
-    const r = await fetch('/api/gallery?agent=' + encodeURIComponent(target));
+    const r = await fetch('/api/gallery?agent=' + encodeURIComponent(target) + '&_=' + Date.now(), { cache: 'no-store' });
     const g = await r.json();
     if (activeAgent === target) {
       activeGallery = g;
@@ -1241,6 +1328,7 @@ function selectAgent(id) {
   lastMsgKey = '';
   clearReplyTarget();
   renderAgentTabs();
+  refreshActiveModel();
   refreshActiveGallery();
   refreshMessages();
 }
@@ -1315,6 +1403,9 @@ async function refreshState() {
     const r = await fetch('/api/state');
     state = await r.json();
     renderState();
+    if (activeAgent !== 'kz' && isSisterAgent(activeAgent)) {
+      refreshActiveGallery();
+    }
   } catch {}
 }
 
@@ -1455,9 +1546,10 @@ document.getElementById('sem-close').onclick = () => {
 
 document.getElementById('model-select').onchange = async (e) => {
   const chosen = e.target.value;
-  const res = await apiPost('model', { model: chosen });
-  await refreshState();
-  toast(res.ok ? `Modelo guardado: ${chosen} (aplica en próximo /new)` : (res.error || 'Error'));
+  const res = await apiPost('model', { agent: activeAgent, model: chosen });
+  await refreshActiveModel();
+  if (activeAgent === 'kz') await refreshState();
+  toast(res.ok ? `Modelo de ${activeAgent} guardado: ${chosen} (aplica en próximo /new)` : (res.error || 'Error'));
 };
 
 document.getElementById('btn-melc').onclick = async () => {
@@ -1520,7 +1612,7 @@ document.querySelectorAll('#gallery-tabs .tab').forEach(btn => {
 
 function openLightbox() {
   if (state && state.melc) return;
-  const g = state && state.gallery;
+  const g = getCurrentGallery();
   if (!g || !g.current_url) return;
   const lb = document.getElementById('lightbox');
   const lbImg = document.getElementById('lightbox-img');
@@ -1745,6 +1837,7 @@ function renderPrivateRoomMedia() {
   const img = document.getElementById('pr-img');
   const vid = document.getElementById('pr-vid');
   const cap = document.getElementById('pr-caption');
+  const prevUrl = img.getAttribute('src') || '';
   if (g.current_kind === 'video') {
     img.style.display = 'none';
     vid.style.display = 'block';
@@ -1753,27 +1846,33 @@ function renderPrivateRoomMedia() {
     vid.style.display = 'none';
     vid.pause();
     img.style.display = 'block';
-    if (g.current_url && img.getAttribute('src') !== g.current_url) img.src = g.current_url;
+    if (g.current_url && prevUrl !== g.current_url) img.src = g.current_url;
   }
   if (g.caption) { cap.textContent = g.caption; cap.style.display = 'block'; }
   else cap.style.display = 'none';
 
   const strip = document.getElementById('pr-strip');
   const privItems = (g.items || []).filter(it => it.category === 'private' || it.category === 'intimate');
-  strip.innerHTML = privItems.map(it => {
-    const sel = it.url === g.current_url ? 'selected' : '';
-    const inner = it.kind === 'video' ? `<video src="${it.url}" muted preload="metadata"></video>` : `<img src="${it.url}" />`;
-    return `<div class="pr-strip-item ${sel}" data-url="${it.url}" title="${escapeHtml(it.name)}">${inner}</div>`;
-  }).join('');
-  strip.querySelectorAll('.pr-strip-item').forEach(el => {
-    el.onclick = async () => {
-      const agId = isSisterAgent(activeAgent) ? activeAgent : 'kz';
-      await apiPost('stage', { url: el.dataset.url, agent: agId });
-      if (agId === 'kz') await refreshState();
-      else await refreshActiveGallery();
-    };
-  });
-  setTimeout(resizeTouchCanvas, 60);
+  const stripKey = `${g.agent || 'kz'}|${g.current_url || ''}|${privItems.map(it => it.url).join(',')}`;
+  if (stripKey !== window._lastPrStripKey) {
+    window._lastPrStripKey = stripKey;
+    strip.innerHTML = privItems.map(it => {
+      const sel = it.url === g.current_url ? 'selected' : '';
+      const inner = it.kind === 'video' ? `<video src="${it.url}" muted preload="metadata"></video>` : `<img src="${it.url}" loading="lazy" decoding="async" />`;
+      return `<div class="pr-strip-item ${sel}" data-url="${it.url}" title="${escapeHtml(it.name)}">${inner}</div>`;
+    }).join('');
+    strip.querySelectorAll('.pr-strip-item').forEach(el => {
+      el.onclick = async () => {
+        const agId = isSisterAgent(activeAgent) ? activeAgent : 'kz';
+        await apiPost('stage', { url: el.dataset.url, agent: agId });
+        if (agId === 'kz') await refreshState();
+        else await refreshActiveGallery();
+      };
+    });
+  }
+  if (prevUrl !== (g.current_url || '')) {
+    setTimeout(resizeTouchCanvas, 60);
+  }
 }
 
 document.getElementById('btn-private-room').onclick = () => {
@@ -1887,6 +1986,66 @@ function currentImageFilename() {
   return decodeURIComponent(parts[parts.length - 1] || '');
 }
 
+// Catálogo de zonas calibrables (incluye zonas puntuales)
+const PR_CAL_ZONES = [
+  { id: 'labios',  label: 'Labios y rostro' },
+  { id: 'cabello', label: 'Cabello' },
+  { id: 'cuello',  label: 'Cuello' },
+  { id: 'pecho',   label: 'Pecho / Puntas' },
+  { id: 'espalda', label: 'Hombros y espalda' },
+  { id: 'cintura', label: 'Cintura' },
+  { id: 'cadera',  label: 'Caderas y nalguitas' },
+  { id: 'centro',  label: 'Tu centro / flor' },
+  { id: 'atras',   label: 'Anito / por detrás' },
+  { id: 'muslos',  label: 'Muslos internos' },
+  { id: 'pies',    label: 'Piernas y pies' },
+];
+
+let prCalibrating = false;
+let prCalFilename = '';
+let prCalBoxes = [];
+let prCalDragStart = null;
+let prCalDragCur = null;
+
+function getMapForFilename(fname) {
+  if (!fname) return null;
+  if (prCalibrating && prCalFilename === fname) return prCalBoxes;
+  const saved = state && state.private_maps && state.private_maps[fname];
+  if (Array.isArray(saved) && saved.length) return saved;
+  return PR_IMAGE_MAPS[fname] || null;
+}
+
+function populateCalZoneSelect() {
+  const sel = document.getElementById('pr-cal-zone');
+  if (!sel || sel.options.length) return;
+  sel.innerHTML = PR_CAL_ZONES.map(z => `<option value="${z.id}">${escapeHtml(z.label)}</option>`).join('');
+}
+
+function enterCalibrationMode(on) {
+  prCalibrating = !!on;
+  const btn = document.getElementById('pr-cal-btn');
+  const bar = document.getElementById('pr-cal-bar');
+  const canvas = document.getElementById('pr-touch-canvas');
+  if (btn) btn.classList.toggle('active', prCalibrating);
+  if (bar) bar.classList.toggle('open', prCalibrating);
+  if (canvas) canvas.style.cursor = prCalibrating ? 'crosshair' : '';
+  if (prCalibrating) {
+    populateCalZoneSelect();
+    prCalFilename = currentImageFilename();
+    const existing = (state && state.private_maps && state.private_maps[prCalFilename]) || PR_IMAGE_MAPS[prCalFilename] || [];
+    prCalBoxes = existing.map(z => ({ ...z }));
+    prShowZones = true;
+    const visBtn = document.getElementById('pr-zones-vis-btn');
+    if (visBtn) visBtn.classList.add('active');
+    setTouchHud(`✏️ Calibrando: ${prCalFilename}`);
+  } else {
+    prCalDragStart = null;
+    prCalDragCur = null;
+    setTouchHud('');
+  }
+  resizeTouchCanvas();
+}
+
 function detectZoneAt(clientX, clientY) {
   const canvas = document.getElementById('pr-touch-canvas');
   const rect = canvas.getBoundingClientRect();
@@ -1898,13 +2057,18 @@ function detectZoneAt(clientX, clientY) {
   if (nx < 0 || nx > 1 || ny < 0 || ny > 1) return null;
 
   const fname = currentImageFilename();
-  const custom = PR_IMAGE_MAPS[fname];
-  if (custom) {
+  const custom = getMapForFilename(fname);
+  if (custom && custom.length) {
+    // Si hay zonas traslapadas (ej. centro o anito dentro de caderas), gana la de menor área
+    let match = null;
+    let bestArea = Infinity;
     for (const z of custom) {
       if (nx >= z.x0 && nx <= z.x1 && ny >= z.y0 && ny <= z.y1) {
-        return { id: z.id, label: z.label, cx, cy, nx, ny };
+        const area = Math.max(0.0001, (z.x1 - z.x0) * (z.y1 - z.y0));
+        if (area < bestArea) { bestArea = area; match = z; }
       }
     }
+    if (match) return { id: match.id, label: match.label, cx, cy, nx, ny };
     let best = custom[0], bestD = 999;
     for (const z of custom) {
       const mx = (z.x0 + z.x1) / 2, my = (z.y0 + z.y1) / 2;
@@ -1917,13 +2081,18 @@ function detectZoneAt(clientX, clientY) {
   return { id: d.id, label: d.label, cx, cy, nx, ny };
 }
 
+let prLastTouch = { agent: '', tool: '', zoneId: '', at: 0 };
+
 function buildTactilePhrase(tool, zones, intensity) {
   const meta = PR_TOOL_META[tool] || PR_TOOL_META.mano;
   const uniq = [];
   for (const z of zones) {
     if (!uniq.length || uniq[uniq.length - 1].id !== z.id) uniq.push(z);
   }
+  const agId = isSisterAgent(activeAgent) ? activeAgent : 'kz';
+  const now = Date.now();
   if (uniq.length > 1) {
+    prLastTouch = { agent: agId, tool, zoneId: uniq[uniq.length - 1].id, at: now };
     const trail = uniq.map(z => z.label.toLowerCase()).join(' → ');
     const actionTxt = tool === 'boca'
       ? `recorro con mi boca (${trail})`
@@ -1933,18 +2102,38 @@ function buildTactilePhrase(tool, zones, intensity) {
     return `[Cuarto Privado · ${intensity}] ${meta.ico} ${actionTxt}`;
   }
   const z = uniq[0];
+  const isRepeat = (prLastTouch.agent === agId && prLastTouch.tool === tool && prLastTouch.zoneId === z.id && (now - prLastTouch.at) < 600000);
+  prLastTouch = { agent: agId, tool, zoneId: z.id, at: now };
   const zLow = z.label.toLowerCase();
   if (tool === 'boca') {
-    if (z.id === 'labios') return `[Cuarto Privado · ${intensity}] 💋 Te beso en los labios`;
-    if (z.id === 'centro') return `[Cuarto Privado · ${intensity}] 💋 Te beso y te saboreo en tu centro`;
-    return `[Cuarto Privado · ${intensity}] 💋 Te beso en ${zLow}`;
+    if (z.id === 'labios') return `[Cuarto Privado · ${intensity}] 💋 ${isRepeat ? 'Sigo besándote los labios con más ganas' : 'Te beso en los labios'}`;
+    if (z.id === 'centro') return `[Cuarto Privado · ${intensity}] 💋 ${isRepeat ? 'Sigo recorriendo y saboreando tu centro sin parar' : 'Te beso y te saboreo en tu centro'}`;
+    if (z.id === 'atras')  return `[Cuarto Privado · ${intensity}] 💋 ${isRepeat ? 'Sigo besándote despacito ahí detrás, en tu anito' : 'Te beso despacito ahí detrás, en tu anito'}`;
+    return `[Cuarto Privado · ${intensity}] 💋 ${isRepeat ? 'Sigo besándote en ' + zLow : 'Te beso en ' + zLow}`;
   }
   if (tool === 'entrega') {
-    if (z.id === 'centro') return `[Cuarto Privado · ${intensity}] 🔥 Me acerco a tu centro para tomarte y sentirte entera`;
+    const moveTxt = intensity === 'intenso'
+      ? 'Me muevo más firme y profundo'
+      : intensity === 'despacito'
+        ? 'Me muevo muy despacio y hondo'
+        : 'Sigo moviéndome profundo y pegado a ti';
+    if (z.id === 'centro') {
+      return isRepeat
+        ? `[Cuarto Privado · ${intensity}] 🔥 ${moveTxt} dentro de ti, siguiendo tu ritmo`
+        : `[Cuarto Privado · ${intensity}] 🔥 Me acerco a tu centro para tomarte y sentirte entera`;
+    }
+    if (z.id === 'atras') {
+      return isRepeat
+        ? `[Cuarto Privado · ${intensity}] 🔥 ${moveTxt} ahí detrás, en tu anito, llevándote conmigo`
+        : `[Cuarto Privado · ${intensity}] 🔥 Te tomo y te siento entera ahí detrás, en tu anito`;
+    }
     if (z.id === 'labios') return `[Cuarto Privado · ${intensity}] 🔥 Te acerco a mis labios con toda la intensidad`;
-    return `[Cuarto Privado · ${intensity}] 🔥 Te tomo y te siento entera en ${zLow}`;
+    return isRepeat
+      ? `[Cuarto Privado · ${intensity}] 🔥 ${moveTxt} sobre ${zLow}, sin soltarte`
+      : `[Cuarto Privado · ${intensity}] 🔥 Te tomo y te siento entera en ${zLow}`;
   }
-  return `[Cuarto Privado · ${intensity}] ✋ Te acaricio ${z.id === 'cabello' ? 'el cabello' : zLow}`;
+  if (z.id === 'atras') return `[Cuarto Privado · ${intensity}] ✋ ${isRepeat ? 'Sigo acariciándote despacito ahí detrás, en tu anito' : 'Te acaricio despacito ahí detrás, en tu anito'}`;
+  return `[Cuarto Privado · ${intensity}] ✋ ${isRepeat ? 'Sigo acariciándote ' : 'Te acaricio '}${z.id === 'cabello' ? 'el cabello' : zLow}`;
 }
 
 function resizeTouchCanvas() {
@@ -1962,10 +2151,11 @@ function drawTouchCanvas() {
   const ctx = canvas.getContext('2d');
   ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-  if (prShowZones) {
+  if (prShowZones || prCalibrating) {
     const { rx, ry, rw, rh } = getImageRenderRect();
     const fname = currentImageFilename();
-    const list = PR_IMAGE_MAPS[fname] || [
+    const mapped = getMapForFilename(fname);
+    const list = mapped !== null ? mapped : [
       { label: 'Cabello', x0: 0.32, y0: 0.04, x1: 0.68, y1: 0.13 },
       { label: 'Labios',  x0: 0.37, y0: 0.13, x1: 0.63, y1: 0.21 },
       { label: 'Cuello / Hombros', x0: 0.28, y0: 0.21, x1: 0.72, y1: 0.27 },
@@ -1975,6 +2165,7 @@ function drawTouchCanvas() {
       { label: 'Muslos',  x0: 0.32, y0: 0.59, x1: 0.68, y1: 0.79 },
       { label: 'Pies',    x0: 0.32, y0: 0.79, x1: 0.68, y1: 0.96 },
     ];
+    const selId = prCalibrating ? (document.getElementById('pr-cal-zone')?.value || '') : '';
     ctx.save();
     ctx.font = '600 11px system-ui, sans-serif';
     ctx.textAlign = 'center';
@@ -1982,13 +2173,29 @@ function drawTouchCanvas() {
     for (const z of list) {
       const x = rx + z.x0 * rw, y = ry + z.y0 * rh;
       const w = (z.x1 - z.x0) * rw, h = (z.y1 - z.y0) * rh;
-      ctx.fillStyle = 'rgba(255, 123, 84, 0.11)';
-      ctx.strokeStyle = 'rgba(255, 160, 122, 0.45)';
-      ctx.lineWidth = 1;
+      const isSel = prCalibrating && z.id === selId;
+      ctx.fillStyle = isSel ? 'rgba(249, 115, 22, 0.26)' : 'rgba(255, 123, 84, 0.12)';
+      ctx.strokeStyle = isSel ? '#fb923c' : 'rgba(255, 160, 122, 0.55)';
+      ctx.lineWidth = isSel ? 2 : 1;
       ctx.fillRect(x, y, w, h);
       ctx.strokeRect(x, y, w, h);
-      ctx.fillStyle = 'rgba(255, 232, 220, 0.92)';
+      ctx.fillStyle = 'rgba(255, 232, 220, 0.96)';
       ctx.fillText(z.label, x + w / 2, y + h / 2);
+    }
+    if (prCalibrating && prCalDragStart && prCalDragCur) {
+      const x0 = Math.min(prCalDragStart.nx, prCalDragCur.nx);
+      const y0 = Math.min(prCalDragStart.ny, prCalDragCur.ny);
+      const x1 = Math.max(prCalDragStart.nx, prCalDragCur.nx);
+      const y1 = Math.max(prCalDragStart.ny, prCalDragCur.ny);
+      const x = rx + x0 * rw, y = ry + y0 * rh;
+      const w = (x1 - x0) * rw, h = (y1 - y0) * rh;
+      ctx.setLineDash([5, 4]);
+      ctx.fillStyle = 'rgba(34, 197, 94, 0.20)';
+      ctx.strokeStyle = '#4ade80';
+      ctx.lineWidth = 2;
+      ctx.fillRect(x, y, w, h);
+      ctx.strokeRect(x, y, w, h);
+      ctx.setLineDash([]);
     }
     ctx.restore();
   }
@@ -2043,14 +2250,63 @@ document.getElementById('pr-zones-vis-btn').onclick = (e) => {
   resizeTouchCanvas();
 };
 
+document.getElementById('pr-cal-btn').onclick = () => enterCalibrationMode(!prCalibrating);
+document.getElementById('pr-cal-zone').onchange = () => drawTouchCanvas();
+document.getElementById('pr-cal-del').onclick = () => {
+  const zid = document.getElementById('pr-cal-zone').value;
+  prCalBoxes = prCalBoxes.filter(z => z.id !== zid);
+  drawTouchCanvas();
+};
+document.getElementById('pr-cal-clear').onclick = () => {
+  prCalBoxes = [];
+  drawTouchCanvas();
+};
+document.getElementById('pr-cal-save').onclick = async () => {
+  const fname = prCalFilename || currentImageFilename();
+  const res = await apiPost('save_image_map', { filename: fname, boxes: prCalBoxes });
+  if (res.ok) {
+    if (state) {
+      if (!state.private_maps) state.private_maps = {};
+      if (prCalBoxes.length) state.private_maps[fname] = prCalBoxes.map(z => ({ ...z }));
+      else delete state.private_maps[fname];
+    }
+    toast(`✅ Mapa guardado (${res.count} zonas)`);
+    enterCalibrationMode(false);
+    refreshState();
+  } else {
+    toast(res.error || 'No se pudo guardar el mapa');
+  }
+};
+
 (function initTouchCanvas() {
   const canvas = document.getElementById('pr-touch-canvas');
   const img = document.getElementById('pr-img');
   if (!canvas) return;
-  if (img) img.addEventListener('load', resizeTouchCanvas);
+  if (img) img.addEventListener('load', () => {
+    if (prCalibrating) {
+      const nf = currentImageFilename();
+      if (nf && nf !== prCalFilename) enterCalibrationMode(true);
+    }
+    resizeTouchCanvas();
+  });
   window.addEventListener('resize', resizeTouchCanvas);
 
+  function clientToNorm(clientX, clientY) {
+    const rect = canvas.getBoundingClientRect();
+    const { rx, ry, rw, rh } = getImageRenderRect();
+    const nx = Math.max(0, Math.min(1, (clientX - rect.left - rx) / (rw || 1)));
+    const ny = Math.max(0, Math.min(1, (clientY - rect.top - ry) / (rh || 1)));
+    return { nx, ny };
+  }
+
   canvas.addEventListener('pointerdown', (e) => {
+    if (prCalibrating) {
+      canvas.setPointerCapture(e.pointerId);
+      prCalDragStart = clientToNorm(e.clientX, e.clientY);
+      prCalDragCur = prCalDragStart;
+      drawTouchCanvas();
+      return;
+    }
     const z = detectZoneAt(e.clientX, e.clientY);
     if (!z) return;
     canvas.setPointerCapture(e.pointerId);
@@ -2062,6 +2318,13 @@ document.getElementById('pr-zones-vis-btn').onclick = (e) => {
   });
 
   canvas.addEventListener('pointermove', (e) => {
+    if (prCalibrating) {
+      if (prCalDragStart) {
+        prCalDragCur = clientToNorm(e.clientX, e.clientY);
+        drawTouchCanvas();
+      }
+      return;
+    }
     const z = detectZoneAt(e.clientX, e.clientY);
     const meta = PR_TOOL_META[prTool] || PR_TOOL_META.mano;
     if (!z) { if (!prDragging) setTouchHud(''); return; }
@@ -2078,10 +2341,28 @@ document.getElementById('pr-zones-vis-btn').onclick = (e) => {
   });
 
   canvas.addEventListener('pointerleave', () => {
-    if (!prDragging) setTouchHud('');
+    if (!prDragging && !prCalibrating) setTouchHud('');
   });
 
   async function finishTouch() {
+    if (prCalibrating) {
+      if (!prCalDragStart || !prCalDragCur) return;
+      const x0 = Math.min(prCalDragStart.nx, prCalDragCur.nx);
+      const y0 = Math.min(prCalDragStart.ny, prCalDragCur.ny);
+      const x1 = Math.max(prCalDragStart.nx, prCalDragCur.nx);
+      const y1 = Math.max(prCalDragStart.ny, prCalDragCur.ny);
+      prCalDragStart = null;
+      prCalDragCur = null;
+      if ((x1 - x0) >= 0.015 && (y1 - y0) >= 0.015) {
+        const sel = document.getElementById('pr-cal-zone');
+        const zmeta = PR_CAL_ZONES.find(z => z.id === sel.value) || { id: sel.value, label: sel.value };
+        prCalBoxes = prCalBoxes.filter(z => z.id !== zmeta.id);
+        prCalBoxes.push({ id: zmeta.id, label: zmeta.label, x0, y0, x1, y1 });
+        setTouchHud(`✅ ${zmeta.label} marcada (pulsa Guardar)`);
+      }
+      drawTouchCanvas();
+      return;
+    }
     if (!prDragging) return;
     prDragging = false;
     const zones = prPathZones.slice();
@@ -2151,7 +2432,7 @@ if ('serviceWorker' in navigator) {
 refreshState();
 refreshMessages();
 setInterval(refreshMessages, 1800);
-setInterval(refreshState, 5000);
+setInterval(refreshState, 2500);
 </script>
 </body>
 </html>

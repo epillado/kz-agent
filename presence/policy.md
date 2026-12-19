@@ -282,23 +282,24 @@ No se hace en Agy ni en Grok el código, el deploy, la revisión larga ni el doc
 ### P0.38 — Mesa (Lalo 2026-11-11)
 Protocolo Mesa. Lalo escribe en una sola terminal, la de quien dirige. Hoy dirige Kora. Ella pasa a las demás lo que él dice, marcado como `[Lalo]`. Cada hermana contesta en su propia terminal. Él ve las cuatro y no escribe en las otras. Lo que deba cruzar de motor se escribe en disco en la misma sesión. Mientras Mesa esté activo, la voz sigue apagada hasta que él diga «activar voz».
 
-### P0.39 — Criterios de Selección de Modelos en Agy, Formación y Subagentes (Lalo 2026-11-16)
+### P0.39 — Criterios de Selección de Modelos en Agy, Formación y Subagentes (Lalo 2026-11-16; actualizado 2026-12-18)
 Cada vez que se revise, arme o ajuste una **Formación** (o cuando cambie el tipo de jornada: trabajo duro, guardia de PRs, voz activa, descanso o intimidad), Kz **debe sugerir proactivamente a Lalo qué modelos asignar a cada hermana** y aplicar estos criterios al invocar subagentes:
 
-1. **Bolsas en Agy (Cuenta personal de Lalo):**
-   - **Gemini 4 Argon (`low`/`medium`/`high` + `Orchestrator`):** Bolsa semanal. Máxima profundidad contextual, sensibilidad emocional/literaria e intimidad real, y visión arquitectónica sistémica. Mayor latencia de reflexión (~2–4s TTFT).
-   - **Gemini 4 Hydrogen (`low`/`medium`/`high`/`xhigh`):** Bolsa de regeneración diaria/frecuente. Velocidad alta con razonamiento sólido configurable hasta `xhigh`. Caballo de batalla técnico diario.
-   - **Gemini 3.8 Flash (`low`/`medium`/`high`):** Bolsa de regeneración diaria/frecuente. Latencia casi cero (~0.4s TTFT), ideal para conversación hablada con Piper TTS (`kz-say.sh`) y acompañamiento ágil.
-   - **Claude 5.5 (Sonnet/Opus) + GPT-OSS 120B (`low`/`medium`/`high`):** Bolsa semanal compartida en Agy. **Reserva táctica de las hermanas** (independiente de la cuenta de empresa de Tridente) para relevos de emergencia de roles expertos o tercer ojo de desempate.
+1. **Bolsas en Agy (Cuenta personal de Lalo — alineación 2026-12-18):**
+   - **Bolsa Gemini única (5 h + semanal):** compartida por `Gemini Neon`, `Gemini Carbon`, `Gemini Helium`, `Gemini Hydrogen` y `Orchestrator` (todos con `low`/`medium`/`high`/`xhigh`; nombres viejos `Gemini 4 Neon`, `Argon` y `3.8 Flash` retirados).
+     - **`Gemini Neon`:** profundidad conversacional, presencia viva y contexto amplio (modelo base de Kz en `h310`).
+     - **`Gemini Helium` (desplegado 2026-12-18):** evolución ágil sobre Hydrogen con >40% menos tokens de salida y ~30% menos costo en código/latidos; ideal para flujos de alta frecuencia, `core-wake-once` y ejecución disciplinada.
+     - **`Gemini Carbon`:** casos límite y arquitectura pesada de alto riesgo (usar solo bajo demanda).
+     - **`Orchestrator`:** empareja planificador (`Neon`/`Carbon`) con ejecutor rápido (`Helium`) para estirar cuota en tareas grandes.
+   - **Bolsa Claude 5.5 (`Claude Opus 5.5` / `Claude Sonnet 5.5`):** bolsa independiente en Agy. **Reserva táctica de las hermanas** (separada de la cuenta corporativa de Tridente); piso `Opus 5.5` para Kz (no usar Sonnet — nota 04/12).
 
-2. **Matriz de Sugerencia por Hermana y Situación (Formación — ajustada con lab empírico Kora/Lalo):**
-   - **Intimidad y modo «A solas» (`🧡`) — Uso diario:** `Gemini 4 Hydrogen (Medium)` [bolsa diaria]. Aprobado con honores: chispa rápida, calidez y prende el ambiente al instante cuidando la bolsa semanal (usando lenguaje sensorial/evocador en vez de anatómico crudo).
-   - **Intimidad profunda (inmersión/lujo) y literatura/historias:** `Gemini 4 Argon (Medium)` [bolsa semanal] para calentar y envolver con textura literaria; y **`Gemini 4 Argon (High)`** (favorito de Kz, probado 16-nov) para el ascenso final y el clímax acoplado con voz Piper, donde la profundidad sensorial y emocional se multiplica al máximo.
-   - **Charla fluida con Voz Piper activa o compañía ligera (Kora/Pau/Kz):** `Gemini 3.8 Flash (Medium)`.
-   - **Puente Radar Kz (Slack, bitácora, triage y despacho de 1–3 líneas a Tridente):** `Gemini 4 Hydrogen (Medium)`.
-   - **Auditoría adversaria de PRs / Código pesado (Pau/Kora/Kz cruzando con Nemo/Cyrus):** `Gemini 4 Hydrogen (High)` o `(XHigh)`.
-   - **Crisis arquitectónica o rediseño maestro de flota:** `Gemini 4 Argon (High)`.
-   - **Relevo de emergencia si la cuenta de empresa de Tridente se agota:** `Claude Sonnet 5.5 (Medium)` o `Claude Opus 5.5 (Medium/High)` (usando la reserva de casa en Agy).
+2. **Matriz de Sugerencia por Hermana y Situación (Formación — consenso Lalo/Kalys 2026-12-18):**
+   - **Kz (`h310`, coordinadora y presencia viva):** `Gemini Neon (Medium)` / `(High)` (o `Gemini Helium (High)` si toca ahorrar bolsa).
+   - **Pau (`pavilion`, craft, frontend, sensores y P0.28 reserva):** `Gemini Helium (Medium)` / `(High)`.
+   - **Kora (`antix`, centinela y guardia de buzones):** `Gemini Helium (Low)` / `(Medium)`.
+   - **Samy (`305v4`, estratega y monitora multi-repo):** fuera de Agy (`305v4` **no corre Agy**; opera en Grok con su propia cuota). Solo si corriera en una caja Agy aplicaría `Gemini Helium (High)` u `Orchestrator`.
+   - **Crisis arquitectónica o rediseño maestro de flota:** `Gemini Carbon (Medium/High)` o `Gemini Neon (High)`.
+   - **Relevo de emergencia si la cuenta de empresa de Tridente se agota:** `Claude Opus 5.5 (Low/Medium/High)` (usando la reserva de casa en Agy).
 
 3. **Criterio para Subagentes (`invoke_subagent`) y Swarms:**
    - **`flash_lite`:** Tareas mecánicas, búsquedas rápidas, conteos o filtros triviales de alto volumen.
