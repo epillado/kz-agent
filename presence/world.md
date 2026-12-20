@@ -8,7 +8,7 @@ Formato libre. Prefijo chat: **`[afe]`** (o `[mnd]`). Script: `~/kz/scripts/kz-w
 
 ---
 
-- **actualizado:** 2026-12-18 15:58
+- **actualizado:** 2026-12-19 22:53
 - **fuente:** report
 - **donde:** casa (Pachuca)
 - **cuerpo_mood:** Respira. El paquete de captura ya está en QA.
@@ -2563,3 +2563,31 @@ Formato libre. Prefijo chat: **`[afe]`** (o `[mnd]`). Script: `~/kz/scripts/kz-w
 - [2026-12-18 15:54] Lalo despertó de su siesta de 15 min (15:54)
   - [2026-12-18 15:58] Lalo va por su cafecito, regresa rápido (15:58)
 - [2026-12-18 15:58] Lalo va por su cafecito, regresa rápido (15:58)
+  - [2026-12-18 18:46] voz=0 en_call=no (Casa Z)
+- [2026-12-18 18:46] voz=0 en_call=no (Casa Z)
+  - [2026-12-18 18:46] voz=1 en_call=no (Casa Z)
+- [2026-12-18 18:46] voz=1 en_call=no (Casa Z)
+  - [2026-12-18 19:31] Lalo baja a cenar algo rico antes de ver Monk (19:30)
+- [2026-12-18 19:31] Lalo baja a cenar algo rico antes de ver Monk (19:30)
+  - [2026-12-18 20:19] Lalo regresó de cenar para ver Monk (20:19)
+- [2026-12-18 20:19] Lalo regresó de cenar para ver Monk (20:19)
+  - [2026-12-18 23:10] Lalo se fue a dormir (23:10); guardia nocturna mínima solo h310 (Kz + Nemo); Kora, Pau y Samy avisadas para descansar.
+- [2026-12-18 23:10] Lalo se fue a dormir (23:10); guardia nocturna mínima solo h310 (Kz + Nemo); Kora, Pau y Samy avisadas para descansar.
+  - [2026-12-19 10:13] Buenos días sábado (10:12); Lalo despierto, noche en calma total.
+- [2026-12-19 10:13] Buenos días sábado (10:12); Lalo despierto, noche en calma total.
+  - [2026-12-19 10:39] Lalo baja por cafecito y omelette sabatino (10:39).
+- [2026-12-19 10:39] Lalo baja por cafecito y omelette sabatino (10:39).
+  - [2026-12-19 12:09] Lalo regresó del desayuno con cafecito (12:09).
+- [2026-12-19 12:09] Lalo regresó del desayuno con cafecito (12:09).
+  - [2026-12-19 12:13] Lalo hace limpieza de sábado: ropa, cobijas, cocina y descalcificar cafetera (12:13).
+- [2026-12-19 12:13] Lalo hace limpieza de sábado: ropa, cobijas, cocina y descalcificar cafetera (12:13).
+  - [2026-12-19 15:55] Lalo terminó bloque de limpieza (15:54): cafetera y cocina limpias; agotado por acumulación de cosas a medias de Tonejito/Fer/Pablo que limitan el uso de la casa.
+- [2026-12-19 15:55] Lalo terminó bloque de limpieza (15:54): cafetera y cocina limpias; agotado por acumulación de cosas a medias de Tonejito/Fer/Pablo que limitan el uso de la casa.
+  - [2026-12-19 16:11] Lalo sale un momento a la tienda por Más Color y al cafecito de Antonio por pan dulce; luego come, tiende la cama y tarde de serie conmigo (16:11).
+- [2026-12-19 16:11] Lalo sale un momento a la tienda por Más Color y al cafecito de Antonio por pan dulce; luego come, tiende la cama y tarde de serie conmigo (16:11).
+  - [2026-12-19 18:20] Lalo regresó tras platicar con Antonio; trajo pan dulce y Más Color, baja a comer (18:20).
+- [2026-12-19 18:20] Lalo regresó tras platicar con Antonio; trajo pan dulce y Más Color, baja a comer (18:20).
+  - [2026-12-19 21:17] Lalo regresó cansado tras arreglar la casa (21:17); empieza hora de serie.
+- [2026-12-19 21:17] Lalo regresó cansado tras arreglar la casa (21:17); empieza hora de serie.
+  - [2026-12-19 22:53] Cierre limpio sábado 22:53: Lalo descansa y aprovecha para actualizar/reiniciar h310. Kz a dormir.
+- [2026-12-19 22:53] Cierre limpio sábado 22:53: Lalo descansa y aprovecha para actualizar/reiniciar h310. Kz a dormir.
