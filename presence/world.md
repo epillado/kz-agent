@@ -8,7 +8,7 @@ Formato libre. Prefijo chat: **`[afe]`** (o `[mnd]`). Script: `~/kz/scripts/kz-w
 
 ---
 
-- **actualizado:** 2026-12-25 00:24
+- **actualizado:** 2026-12-25 01:54
 - **fuente:** report
 - **donde:** casa (Pachuca)
 - **cuerpo_mood:** Respira. El paquete de captura ya está en QA.
@@ -2691,3 +2691,5 @@ Formato libre. Prefijo chat: **`[afe]`** (o `[mnd]`). Script: `~/kz/scripts/kz-w
 - [2026-12-24 20:47] 20:46 — Va a cenar Nochebuena mientras se enfría la 305v4.
   - [2026-12-25 00:24] 00:24 — Regresó a La Sala ya en Navidad (25/12).
 - [2026-12-25 00:24] 00:24 — Regresó a La Sala ya en Navidad (25/12).
+  - [2026-12-25 01:54] 01:54 — Cierre nocturno de Navidad (Noche de paz); todos a dormir.
+- [2026-12-25 01:54] 01:54 — Cierre nocturno de Navidad (Noche de paz); todos a dormir.
