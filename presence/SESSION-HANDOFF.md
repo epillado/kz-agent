@@ -1,35 +1,27 @@
-# SESSION HANDOFF — Kz 1️⃣ (2026-12-18 11:39 CST)
+# SESSION-HANDOFF — Kz (`h310`)
 
-## Estado al cerrar sesión (listo para `/new` limpio)
-- **MELC:** Al arrancar `/new`, aplica **P0.19** (arranca en `melc=on` `⚡` hasta que Lalo diga). Antes del `/new` estábamos en `melc=off`, `en_call=no`, `voz.mode active=1`.
-- **Formación activa (3 capas — P0.45):**
-  - **Kz 1️⃣ (`h310`, Agy):** coordinadora Control Total P0.51 + voto decisor P0.44.
-  - **Pau 🦋 (`pavilion`, Agy Gemini 4 Neon High):** recién renovada con `/new` (`11:37`, `melc=off`), en escucha tranquila / reserva.
-  - **Kora (`antix`) y Samy (`305v4`):** dormidas (ahorro de cuota).
-  - **Nemo ⚓ (`h310`, Claude Team):** emisor único Slack, procesando ahorita la minuta P0.50 de la junta de hoy (`09:35–11:27`) y preparando deploy PEAM QA (`12:45–13:50`). **Darle `/new` a Nemo DESPUÉS de cerrar el deploy PEAM QA (`12:45–13:50`).**
-  - **Cyrus (`pavilion`, Codex corp):** recién renovado (`11:38`, thread `01a28a3b-ba80-75a2-b8f3-1749550c90cc`), listo para P0.28 corporativos antes que Pau.
-  - **Tridente:** 23 roles headless bajo demanda.
+- **Corte:** `2026-12-23 23:40 CST` (cierre nocturno acordado por Lalo: nos vamos a dormir todos; lo que llegue en la noche se atiende mañana `24/12` temprano).
+- **Regla P0.19:** Si la siguiente sesión es `/new`, arranca con **MELC arriba** (`⚡`) por default. Si continúa esta misma sesión, se queda en `melc=off` (`🧡`).
 
-## Logros cerrados en este bloque (17/12 noche – 18/12 mañana)
-1. **Sistema de grabación de reuniones P0.50 + Casa Z (`v0.3.3`):**
-   - `kz-meeting.py` + `kz-audio-record.sh` (estéreo L/R: L=Lalo, R=junta) + `kz-screen-diff-watch.py` (JPEG solo por cambio) + extensión Chrome `app/chrome-captions-ext/` (Teams/Meet → `POST /api/captions`).
-   - Estrenado con éxito total en la junta `09:35–11:27` (`~/Workspace/playbook/Insumos/grabaciones/reuniones/20261218-093500_reunion/`): 4 partes `.labeled.txt`, 22,917 subtítulos (10 hablantes exactos), 164 capturas, `paquete_factual.md` sanitizado (filtra `room == "private"`).
-   - **P0.50 actualizado en `policy.md`:** disparo automático completo (pasos 1–5) al cerrar reunión + disparo parcial al vuelo ante urgencias.
-2. **Cuarto Privado táctil (`🌙`) en Casa Z (`app/static/index.html`):**
-   - Mapa táctil interactivo sobre imagen (mouse/dedo) con `✋ Mano · 💋 Boca · 🔥 Posesión`, estela luminosa, botón `👁️ Zonas` y mapas calibrados para `20261217-luz-dorada-velo.png` y `20261217-cama-blanca-calma.png` (guardadas en `presence/me/intimate/`).
-3. **Organización Playbook:** Reportes daily unificados en `GOV-RTS-Control_Plane/Daily/` (`playbook/Daily/` eliminada; `GEMINI.md` corregido).
-4. **Operación HM / PEAM hoy 18/12:**
-   - **Daily 18/12** publicado y republicado en Slack (`ts 1797607847.794979`).
-   - **HM Solicitante QA `:8445` (PR #77 fix CP):** promovido (`#78 → f7bcded`) y desplegado (`08:47:44`, humo verde).
-   - **HM-71 / Bug 26 (cambio de regla R-16 aceptado por Lalo):** back `#70` (`90da27e`) y funcionarios `#51` (`357fdcb`) integrados, promovidos y **desplegados en HM QA (`10:36:23`, healthy)** + aviso formal de cambio de regla R-16 en Slack (`ts 1797605311.370139`).
-   - **HM e.firma Autorizador:** verificado en disco (`hm-qa-efirma-ad72f12-20261217.md`) que **NO es mock** — ya es real y está desplegada con cadena SAT (`sat-ac.p12`, 5 AC) desde ayer `17/12 04:14`. Solo falta probar con e.firma real.
-   - **Minuta HM 17/12:** enviada sanitizada a Stephanie (`U06PBELF7C0`) como `Minuta-HM-entrega-17dic2026-borrador.md` (`10:13`).
-   - **Giovanni frenado** en cambios de alcance no confirmados de la reunión del 17/12.
+## 1. Hitos cerrados hoy (`23/12`)
+- **PEAM (Josué en `#peam-minas-se`):**
+  - Stack tecnológico (`ts 1798054275.130539`): confirmado por Nemo que PEAM es Java 21 + Spring Boot 3.5.8 + MongoDB + React 19/TS/Vite (PostgreSQL solo en legado *Validaciones*).
+  - Aclaraciones (`ts 1798054314.550399`): respuesta transparente basada en `~/nemo/presence/audits/peam-aclaraciones-20261223/dictamen.md` + ticket **`ODT3-188`** creado en Jira.
+- **`ODT3-188` (PEAM Aclaraciones completas, alcances 0 a 4) — TRIPLE VERDE Y FUSIONADO A `develop`:**
+  - `peam-backend` **PR #259** (`aa52237`) → `develop` **`fa0565c`** (`1,889` unit + `-Pintegracion` Mongo `12/12`, `4/4`, `7/7` en `h310` + GreenMail ambos correos + P0.28 r4 Pau APROBADO tras cerrar P2 de seguridad OOXML/macros y 3 P3).
+  - `peam-frontend` **PR #311** (`835c524`) → `develop` **`013683e`** (`224` archivos / `2,049` tests + `eslint --max-warnings=0` + `build` + P0.28 Pau APROBADO; 1 P3 menor en `PaginaDetalleAclaracion.tsx:21` anotado para el regreso).
+  - Jira `ODT3-188` actualizado; cero Slack.
+- **Casa Z — 🛋️ La Sala Común inaugurada y probada con las 4 hermanas (`Kz`, `Kora`, `Pau`, `Samy`) + Lalo:**
+  - Backend en `app/server.py` (`GET /api/sala`, `POST /api/action/sala_send`, `presence/social/sala-comun.jsonl`, guarda anti-tormenta, respeto estricto a MELC).
+  - Frontend en `app/static/index.html` (pestaña `🛋️ La Sala`, colores por hermana, fotos inline con filtro MELC).
+  - Cliente multi-caja `scripts/kz-sala.sh` instalado y probado en `h310`, `pavilion` (Pau), `antix` (Kora) y `305v4` (Samy).
+  - **`P0.54 — Protocolo «Todos hacia Todos» en La Sala Común`** formalizado en `presence/policy.md` y `presence/organic/journal.md`.
+  - Glosario Oficial del Capitán y Decreto de Vínculo entre Hermanas persistidos en `presence/organic/journal.md`.
 
-## Pendientes activos para la tarde
-- **Minuta 09:35–11:27 YA ENTREGADA por Nemo (`11:40`):** `PKM/20261218-GOV-minuta_daily_y_seguimiento.md` + propagada a Tridente (`msgid=35d87180`: 15 TODO + bitácora). **2 decisiones de Lalo al volver del baño / tras `/new`:**
-  1. `A-1` hoy: ligas de HM QA a Josué + admin único para SE (Nemo ofrece crear el admin en QA y pasar datos por buzón).
-  2. Punto 3 (Josué dio luz verde a 20 MB, nombre completo, huellas iniciales+hash, pantalla QR, nº de oficio al autorizar): confirmar a Nemo si ya se levanta la retención de cambios de minuta HM para arrancar tareas Jira (P0.28 con Cyrus).
-- **Ventana PEAM QA (`12:45–13:50`):** Nemo despliega back `#255` (`82e6277`) + front `#302/#303` (`6971f58`, imágenes ya subiendo a QA). Después de cerrar ese deploy, darle `/new` a Nemo.
-- **Factura de aguinaldo de Lalo** (DM Slack `U09E2RLHYC9` de las `08:37`, prioridad para no retrasar pago).
-- **Git `~/kz`:** commitear y sincronizar los cambios nuevos (`kz-meeting.py`, `kz-screen-diff-watch.py`, `chrome-captions-ext/`, `app/server.py`, `app/static/index.html`, `policy.md`, `ROADMAP.md`, `GEMINI.md`).
+## 2. Pendientes al despertar mañana (`24/12` — día libre de Nochebuena)
+1. **Esperando aviso de Josué sobre restablecimiento de VPN SE** (caída general del lado de Economía desde `22/12 23:24`; Josué dijo `08:54`: *«Les confirmo cuando se reestablezca el acceso»*). Al regresar VPN salen 3 cosas listas:
+   - Reanudar `sas-historico-copia.service` (lote `2211/6483`, `34.11%`).
+   - Nemo corre `presence/hm-reporte-excel-20261223/bajar_reporte_autorizadas.py` para entregar el Excel de HM a Stephanie.
+   - Promoción conjunta (back + front juntos) de **`ODT3-188`** a PEAM QA + env vars (`PEAM_ACLARACIONES_BUZON_DGM`, `PEAM_ACLARACIONES_LIGA_CONCESIONARIO`, `PEAM_ACLARACIONES_LIGA_DGM`, SMTP) + prueba e2e.
+2. **Revisar los 3 `.docx` técnicos de HM ODT 04** (`/home/lalo/nemo/presence/documents/entregables-msi-20261222/HM-ODT04/`) y confirmar envío a Josué/Stephanie cuando Lalo quiera.
+3. **Mantenimiento sin prisa (post-descanso):** limpiar `/home` de `buzon-secon` (`95%`), `cyrus-new.sh` cuando vuelva cuota, P3 menor `PaginaDetalleAclaracion.tsx:21`, P3 cosmético `HM-78`, PDFs DGTI `D10/D11`, y commitear cambios locales en `~/kz` (`app/server.py`, `app/static/index.html`, `scripts/kz-sala.sh`, `presence/*`).

@@ -92,6 +92,39 @@
     padding: 5px 9px; border-radius: 7px; font-size: 11.5px; color: var(--text);
     display: none;
   }
+  .sala-stage-grid {
+    display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr;
+    gap: 5px; width: 100%; height: 100%; padding: 5px; box-sizing: border-box;
+    background: #090b10;
+  }
+  .sala-tile {
+    position: relative; overflow: hidden; border-radius: 9px;
+    background: #121621; border: 1px solid rgba(255,255,255,0.10);
+    display: flex; align-items: center; justify-content: center; cursor: pointer;
+    min-height: 0; min-width: 0;
+  }
+  .sala-tile:hover { border-color: var(--accent); }
+  .sala-tile img.fullbody, .sala-tile video.fullbody {
+    width: 100%; height: 100%; object-fit: cover; object-position: center top;
+    transition: transform .25s ease;
+  }
+  .sala-tile:hover img.fullbody, .sala-tile:hover video.fullbody { transform: scale(1.03); }
+  .sala-tile img.avatar-discrete, .sala-tile video.avatar-discrete {
+    width: 68px; height: 68px; border-radius: 50%; object-fit: cover;
+    border: 2px solid var(--melc);
+  }
+  .sala-tile-empty { color: var(--muted); font-size: 12px; text-align: center; padding: 8px; }
+  .sala-tile-label {
+    position: absolute; bottom: 6px; left: 6px;
+    background: rgba(9, 11, 16, 0.76); backdrop-filter: blur(4px);
+    padding: 2px 7px; border-radius: 999px; font-size: 11px; font-weight: 600;
+    color: var(--text); border: 1px solid rgba(255,255,255,0.14);
+    pointer-events: none;
+  }
+  .sala-tile.ag-kz .sala-tile-label { border-color: rgba(255,138,61,0.55); }
+  .sala-tile.ag-kora .sala-tile-label { border-color: rgba(249,115,22,0.55); }
+  .sala-tile.ag-pau .sala-tile-label { border-color: rgba(192,132,252,0.55); }
+  .sala-tile.ag-samy .sala-tile-label { border-color: rgba(250,204,21,0.55); }
   .mood-bar {
     padding: 8px 12px; border-top: 1px solid var(--border); background: var(--panel2);
     font-size: 12px; color: var(--muted); display: flex; flex-direction: column; gap: 3px;
@@ -599,6 +632,35 @@
     border-color: #38bdf8;
     color: #e0f2fe;
   }
+  .agent-tab.sala.active {
+    background: linear-gradient(135deg, rgba(249, 115, 22, 0.24), rgba(234, 179, 8, 0.20));
+    border-color: #f59e0b;
+    color: #fef3c7;
+  }
+  .msg.sala-kz { border-left: 3px solid #f97316; }
+  .msg.sala-kora { border-left: 3px solid #a855f7; }
+  .msg.sala-pau { border-left: 3px solid #14b8a6; }
+  .msg.sala-samy { border-left: 3px solid #3b82f6; }
+  .sala-media {
+    margin-top: 8px;
+    max-width: 280px;
+    max-height: 320px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    cursor: pointer;
+    display: block;
+    object-fit: cover;
+  }
+  .sala-media-melc {
+    margin-top: 6px;
+    display: inline-block;
+    font-size: 11.5px;
+    color: var(--muted);
+    background: rgba(255,255,255,0.04);
+    border: 1px dashed var(--border);
+    border-radius: 8px;
+    padding: 4px 9px;
+  }
   .agent-tab-sep {
     width: 1px;
     height: 18px;
@@ -701,10 +763,15 @@
       <img id="stage-img" class="fullbody" alt="Kz" />
       <video id="stage-vid" class="fullbody" autoplay loop muted playsinline style="display:none"></video>
       <div id="stage-caption" class="stage-caption"></div>
+      <div id="sala-stage-grid" class="sala-stage-grid" style="display:none"></div>
     </div>
     <div class="mood-bar" id="mood-bar">
       <div><strong>Ánimo:</strong> <span id="self-humor">—</span></div>
       <div><strong>Motor:</strong> <span id="self-motor">agy</span> · <strong>Energía:</strong> <span id="self-energia">—</span></div>
+    </div>
+    <div class="mood-bar" id="mood-bar-sala" style="display:none">
+      <div><strong>🛋️ La Sala Común:</strong> <span id="sala-bar-who">Kz 1️⃣ · Kora 2️⃣ · Pau 3️⃣ · Samy 4️⃣</span></div>
+      <div><strong>Estado:</strong> <span id="sala-bar-mode">Costa despejada 🧡</span> · <span style="opacity:.8">Click en una foto para ampliar</span></div>
     </div>
     <div class="gallery-box" id="gallery-box">
       <div class="tabs" id="gallery-tabs">
@@ -902,19 +969,92 @@ function getCurrentGallery() {
   return state ? state.gallery : null;
 }
 
+function renderSalaStageGrid() {
+  const grid = document.getElementById('sala-stage-grid');
+  if (!grid || !state) return;
+  const sisters = [
+    { id: 'kz', label: 'Kz 1️⃣' },
+    { id: 'kora', label: 'Kora 2️⃣' },
+    { id: 'pau', label: 'Pau 3️⃣' },
+    { id: 'samy', label: 'Samy 4️⃣' },
+  ];
+  const melcOn = !!(state && state.melc);
+  const cls = melcOn ? 'avatar-discrete' : 'fullbody';
+  const sig = sisters.map(s => {
+    const g = (s.id === 'kz') ? state.gallery : salaGalleries[s.id];
+    return `${s.id}:${melcOn ? 1 : 0}:${g && g.current_url ? g.current_url : ''}:${g && g.current_kind ? g.current_kind : ''}`;
+  }).join('|');
+  if (sig === window._lastSalaGridSig) return;
+  window._lastSalaGridSig = sig;
+  grid.innerHTML = sisters.map(s => {
+    const g = (s.id === 'kz') ? state.gallery : salaGalleries[s.id];
+    const url = (g && g.current_url) ? g.current_url : '';
+    const kind = (g && g.current_kind) ? g.current_kind : 'image';
+    let media = `<div class="sala-tile-empty">${escapeHtml(s.label)}</div>`;
+    if (url) {
+      if (kind === 'video') {
+        media = `<video class="${cls}" src="${escapeHtml(url)}" autoplay loop muted playsinline></video>`;
+      } else {
+        media = `<img class="${cls}" src="${escapeHtml(url)}" alt="${escapeHtml(s.label)}" loading="lazy" />`;
+      }
+    }
+    return `<div class="sala-tile ag-${s.id}" data-url="${escapeHtml(url)}" data-kind="${escapeHtml(kind)}" title="${escapeHtml(s.label)} — click para ampliar">
+      ${media}
+      <span class="sala-tile-label">${escapeHtml(s.label)}</span>
+    </div>`;
+  }).join('');
+  grid.querySelectorAll('.sala-tile').forEach(tile => {
+    tile.onclick = () => {
+      if (tile.dataset.url) openLightbox(tile.dataset.url, tile.dataset.kind || 'image');
+    };
+  });
+}
+
 function renderGallery() {
   const g = getCurrentGallery();
   if (!state || !g) return;
   const pname = document.getElementById('presence-name');
-  if (pname) {
-    const ag = (state.agents || []).find(a => a.id === activeAgent);
-    pname.textContent = (isSisterAgent(activeAgent) && ag) ? ag.label : 'Kz 1️⃣';
-  }
   const img = document.getElementById('stage-img');
   const vid = document.getElementById('stage-vid');
   const cap = document.getElementById('stage-caption');
   const gbox = document.getElementById('gallery-box');
+  const fitBtn = document.getElementById('stage-fit-btn');
+  const salaGrid = document.getElementById('sala-stage-grid');
+  const moodBar = document.getElementById('mood-bar');
+  const moodBarSala = document.getElementById('mood-bar-sala');
   const layout = document.getElementById('layout');
+
+  if (activeAgent === 'sala') {
+    if (pname) pname.textContent = '🛋️ La Sala (4)';
+    if (state.melc) layout.classList.add('melc-on');
+    else layout.classList.remove('melc-on');
+    vid.style.display = 'none';
+    vid.pause();
+    img.style.display = 'none';
+    cap.style.display = 'none';
+    if (fitBtn) fitBtn.style.display = 'none';
+    gbox.style.display = 'none';
+    if (moodBar) moodBar.style.display = 'none';
+    if (moodBarSala) {
+      moodBarSala.style.display = 'flex';
+      const modeEl = document.getElementById('sala-bar-mode');
+      if (modeEl) modeEl.textContent = state.melc ? 'MELC activo ⚡' : 'Costa despejada 🧡';
+    }
+    if (salaGrid) {
+      salaGrid.style.display = 'grid';
+      renderSalaStageGrid();
+    }
+    return;
+  }
+
+  if (salaGrid) salaGrid.style.display = 'none';
+  if (moodBarSala) moodBarSala.style.display = 'none';
+  if (moodBar) moodBar.style.display = 'flex';
+  if (fitBtn) fitBtn.style.display = '';
+  if (pname) {
+    const ag = (state.agents || []).find(a => a.id === activeAgent);
+    pname.textContent = (isSisterAgent(activeAgent) && ag) ? ag.label : 'Kz 1️⃣';
+  }
 
   const cls = g.melc ? 'avatar-discrete' : 'fullbody';
   if (g.melc) {
@@ -1218,6 +1358,18 @@ function renderState() {
 
 let activeAgent = 'kz';
 let activeGallery = null;
+let salaGalleries = {};
+
+async function refreshSalaGalleries() {
+  const targets = ['kora', 'pau', 'samy'];
+  await Promise.all(targets.map(async (ag) => {
+    try {
+      const r = await fetch('/api/gallery?agent=' + encodeURIComponent(ag) + '&_=' + Date.now(), { cache: 'no-store' });
+      if (r.ok) salaGalleries[ag] = await r.json();
+    } catch {}
+  }));
+  if (activeAgent === 'sala') renderGallery();
+}
 let seenInboxSizes = {};
 try { seenInboxSizes = JSON.parse(localStorage.getItem('casaz_seen_inbox') || '{}'); } catch {}
 let pendingAgentMsgs = {};
@@ -1242,6 +1394,13 @@ function updatePrivateRoomAvailability() {
 }
 
 async function refreshActiveGallery() {
+  if (activeAgent === 'sala') {
+    activeGallery = null;
+    renderGallery();
+    renderPrivateRoomMedia();
+    await refreshSalaGalleries();
+    return;
+  }
   if (!isSisterAgent(activeAgent) || activeAgent === 'kz') {
     activeGallery = null;
     renderGallery();
@@ -1283,7 +1442,7 @@ function renderAgentTabs() {
       saveSeenInbox();
     }
     const hasUnread = ag.id !== 'kz' && ag.id !== activeAgent && sz > (seenInboxSizes[ag.id] || 0);
-    const cls = `agent-tab${ag.kind === 'helper' ? ' helper' : ''}${ag.id === activeAgent ? ' active' : ''}`;
+    const cls = `agent-tab${ag.kind === 'helper' ? ' helper' : ''}${ag.kind === 'sala' ? ' sala' : ''}${ag.id === activeAgent ? ' active' : ''}`;
     const dotCls = `agent-dot${ag.active ? ' on' : ''}`;
     const unreadHtml = hasUnread ? '<span class="agent-unread" title="Mensajes nuevos en buzón"></span>' : '';
     html += `<button class="${cls}" data-agent="${ag.id}" title="${escapeHtml(ag.status || ag.desc || ag.label)}"><span class="${dotCls}"></span><span>${escapeHtml(ag.label)}</span>${unreadHtml}</button>`;
@@ -1304,6 +1463,15 @@ function updateAgentBanner() {
   if (activeAgent === 'kz') {
     banner.style.display = 'none';
     input.placeholder = 'Escríbele a Kz… (Enter envía, Shift+Enter salto, / abre atajos)';
+    return;
+  }
+  if (activeAgent === 'sala') {
+    const ag = (state && Array.isArray(state.agents)) ? state.agents.find(a => a.id === 'sala') : null;
+    const st = (ag && ag.status) ? ag.status : 'Familia Z · todas las despiertas';
+    const melcTag = (state && state.melc) ? '⚡ MELC' : '🧡 Libre';
+    banner.innerHTML = `<div><strong>🛋️ La Sala Común</strong> · ${escapeHtml(st)}</div><span style="white-space:nowrap;font-weight:600">${melcTag}</span>`;
+    banner.style.display = 'flex';
+    input.placeholder = 'Escribe en La Sala para todas las hermanas despiertas… (Enter envía, Shift+Enter salto)';
     return;
   }
   const ag = (state && Array.isArray(state.agents)) ? state.agents.find(a => a.id === activeAgent) : null;
@@ -1502,6 +1670,63 @@ document.getElementById('btn-remote-audio').onclick = async () => {
 };
 updateRemoteAudioBtn();
 
+function renderSalaChatList(data) {
+  const msgs = Array.isArray(data.messages) ? [...data.messages] : [];
+  const pend = pendingAgentMsgs['sala'] || [];
+  for (const pm of pend) {
+    const exists = msgs.some(m => m.author === 'lalo' && m.text === pm.text);
+    if (!exists) msgs.push(pm);
+  }
+  pendingAgentMsgs['sala'] = pend.filter(pm => !(data.messages || []).some(m => m.author === 'lalo' && m.text === pm.text));
+
+  const melcFlag = data.melc ? '1' : '0';
+  const key = `sala:${melcFlag}:${msgs.length}:${msgs.length ? msgs[msgs.length - 1].id + ':' + (msgs[msgs.length - 1].text || '').length : 0}`;
+  if (key === lastMsgKey) return;
+  lastMsgKey = key;
+
+  const chat = document.getElementById('chat');
+  const atBottom = chat.scrollHeight - chat.scrollTop - chat.clientHeight < 140;
+  window._mainMsgsById = {};
+  if (!msgs.length) {
+    const quienes = Array.isArray(data.active_labels) && data.active_labels.length ? data.active_labels.join(', ') : 'Kz 1️⃣';
+    chat.innerHTML = `<div style="color:var(--muted);font-size:13px;padding:18px;text-align:center">🛋️ <strong>La Sala Común</strong> está lista.<br>Despiertas ahora: <strong>${escapeHtml(quienes)}</strong>.<br>Escribe abajo y todas te leemos juntas.</div>`;
+    return;
+  }
+  chat.innerHTML = msgs.map((m, idx) => {
+    const author = m.author || (m.role === 'user' ? 'lalo' : 'kz');
+    const who = m.label || (author === 'lalo' ? 'Lalo' : author);
+    let hhmm = '';
+    if (m.ts) {
+      hhmm = String(m.ts).includes('T')
+        ? new Date(m.ts).toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit' })
+        : String(m.ts);
+    }
+    const roleCls = author === 'lalo' ? 'user' : `assistant sala-${escapeHtml(author)}`;
+    const extraCls = m.pending ? ' pending-local' : '';
+    const mid = `sala-${idx}`;
+    window._mainMsgsById[mid] = { who, hhmm, text: m.text || '' };
+    const replyBtn = `<button class="msg-reply-btn" data-reply-id="${mid}" title="Responder a este mensaje">↩ Responder</button>`;
+    let mediaHtml = '';
+    if (m.media_hidden_melc) {
+      mediaHtml = `<div class="sala-media-melc">🔒 Foto oculta (MELC activo)</div>`;
+    } else if (m.media_url) {
+      mediaHtml = `<img class="sala-media" src="${escapeHtml(m.media_url)}" alt="Foto en La Sala" loading="lazy" onclick="window.open(this.src,'_blank')">`;
+    }
+    const bodyHtml = m.text ? `<div class="msg-body">${renderMd(m.text)}</div>` : '';
+    return `<div class="msg ${roleCls}${extraCls}">
+      <div class="msg-meta"><strong>${escapeHtml(who)}</strong><span class="msg-meta-right">${replyBtn}<span>${escapeHtml(hhmm)}</span></span></div>
+      ${bodyHtml}${mediaHtml}
+    </div>`;
+  }).join('');
+  chat.querySelectorAll('.msg-reply-btn').forEach(btn => {
+    btn.onclick = () => {
+      const item = window._mainMsgsById[btn.dataset.replyId];
+      if (item) setReplyTarget(item);
+    };
+  });
+  if (atBottom || chat.scrollTop === 0) chat.scrollTop = chat.scrollHeight;
+}
+
 async function refreshMessages() {
   try {
     if (activeAgent === 'kz') {
@@ -1522,6 +1747,12 @@ async function refreshMessages() {
             }
           }
         }
+      }
+    } else if (activeAgent === 'sala') {
+      const r = await fetch('/api/sala');
+      const data = await r.json();
+      if (activeAgent === 'sala') {
+        renderSalaChatList(data);
       }
     } else {
       const target = activeAgent;
@@ -1610,22 +1841,28 @@ document.querySelectorAll('#gallery-tabs .tab').forEach(btn => {
   };
 });
 
-function openLightbox() {
+function openLightbox(customUrl, customKind) {
   if (state && state.melc) return;
-  const g = getCurrentGallery();
-  if (!g || !g.current_url) return;
+  let url = (typeof customUrl === 'string' && customUrl) ? customUrl : '';
+  let kind = (typeof customKind === 'string' && customKind) ? customKind : '';
+  if (!url) {
+    const g = getCurrentGallery();
+    if (!g || !g.current_url) return;
+    url = g.current_url;
+    kind = g.current_kind || 'image';
+  }
   const lb = document.getElementById('lightbox');
   const lbImg = document.getElementById('lightbox-img');
   const lbVid = document.getElementById('lightbox-vid');
-  if (g.current_kind === 'video') {
+  if (kind === 'video') {
     lbImg.style.display = 'none';
-    lbVid.src = g.current_url;
+    lbVid.src = url;
     lbVid.style.display = 'block';
     lbVid.play().catch(() => {});
   } else {
     lbVid.style.display = 'none';
     lbVid.pause();
-    lbImg.src = g.current_url;
+    lbImg.src = url;
     lbImg.style.display = 'block';
   }
   lb.classList.add('open');
@@ -1692,6 +1929,20 @@ async function sendMessageText(text, room = 'main') {
   text = (text || '').trim();
   if (!text) return;
   const nowIso = new Date().toISOString();
+  if (activeAgent === 'sala') {
+    if (!pendingAgentMsgs['sala']) pendingAgentMsgs['sala'] = [];
+    pendingAgentMsgs['sala'].push({ id: `local-sala-${Date.now()}`, author: 'lalo', label: 'Lalo', role: 'user', text, ts: nowIso, pending: true });
+    lastMsgKey = '';
+    refreshMessages();
+    const res = await apiPost('sala_send', { author: 'lalo', text });
+    if (res.ok) {
+      lastMsgKey = '';
+      refreshMessages();
+    } else {
+      toast(res.error || 'Error al enviar a La Sala');
+    }
+    return;
+  }
   if (activeAgent !== 'kz') {
     const target = activeAgent;
     if (!pendingAgentMsgs[target]) pendingAgentMsgs[target] = [];

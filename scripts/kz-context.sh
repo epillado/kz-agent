@@ -82,6 +82,14 @@ case "${cmd}" in
     motivo="${*:-Sincronía de estado de reunión}"
     sed -i "s|^- \*\*actualizado:\*\*.*|- **actualizado:** ${ts}|" "${CTX}"
     sed -i "s|^- \*\*en_call:\*\*.*|- **en_call:** ${val}|" "${CTX}"
+    FMODE="${KZ_HOME}/presence/formacion.mode"
+    if [[ -f "${FMODE}" ]]; then
+      if grep -q '^en_call=' "${FMODE}"; then
+        sed -i "s|^en_call=.*|en_call=${val}|" "${FMODE}"
+      else
+        printf '\nen_call=%s\n' "${val}" >> "${FMODE}"
+      fi
+    fi
     if [[ "${val}" == "yes" ]]; then
       printf "active=0\nen_call=yes\nupdated=%s\n" "$(date -Iseconds)" > "${KZ_HOME}/presence/voz.mode"
       pkill -f "[p]iper" 2>/dev/null || true

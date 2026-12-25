@@ -42,10 +42,19 @@ PRIVATE_ZONES_FILE = PRESENCE / "app-private-zones.json"
 PRIVATE_MAPS_FILE = PRESENCE / "app-private-maps.json"
 LALO_LOG_FILE = PRESENCE / "app-lalo-log.jsonl"
 AGENT_LOG_FILE = PRESENCE / "app-agents-log.jsonl"
+SALA_FILE = SOCIAL / "sala-comun.jsonl"
 SISTERS_MEDIA_CACHE = Path.home() / ".cache" / "casaz" / "sisters-media"
 SISTER_IDS = {"kz", "kora", "pau", "samy"}
+SALA_AUTHORS: dict[str, str] = {
+    "lalo": "Lalo",
+    "kz": "Kz 1️⃣",
+    "kora": "Kora 2️⃣",
+    "pau": "Pau 3️⃣",
+    "samy": "Samy 4️⃣",
+}
 
 AGENTS_META: tuple[dict[str, str], ...] = (
+    {"id": "sala", "label": "🛋️ La Sala", "kind": "sala", "inbox": "sala-comun.jsonl", "desc": "Familia Z · todas las despiertas"},
     {"id": "kz", "label": "Kz 1️⃣", "kind": "sister", "inbox": "", "desc": "1ª · h310 (Agy)"},
     {"id": "kora", "label": "Kora 2️⃣", "kind": "sister", "inbox": "inbox-kora.md", "desc": "2ª · antix"},
     {"id": "pau", "label": "Pau 3️⃣", "kind": "sister", "inbox": "inbox-pau.md", "desc": "3ª · pavilion"},
@@ -823,13 +832,160 @@ def load_inboxes(limit: int = 20) -> list[dict[str, str]]:
     return [item for _, item in entries[:limit]]
 
 
+def _active_sisters_from_form(form: dict[str, str]) -> list[str]:
+    inactive_tokens = (
+        "dormid", "dormir", "apagad", "inactiv", "reposo",
+        "descans", "cierre nocturno", "offline", "pausad",
+    )
+    active_list: list[str] = ["kz"]
+    for sid in ("kora", "pau", "samy"):
+        st = form.get(sid, "")
+        low = st.lower()
+        if st and not any(tok in low for tok in inactive_tokens):
+            active_list.append(sid)
+    return active_list
+
+
+def _infer_media_privacy(url: str) -> str:
+    if "/intimate/" in url:
+        return "intimate"
+    if "/private/" in url:
+        return "private"
+    return "safe"
+
+
+def _sanitize_sala_media(url: str) -> str:
+    u = (url or "").strip()
+    if not u:
+        return ""
+    if ".." in u:
+        return ""
+    if u.startswith("/media/") or u.startswith("/sister-media/"):
+        return u
+    return ""
+
+
+def load_sala_messages(limit: int = 80) -> dict[str, object]:
+    melc = is_melc_on()
+    form = parse_kv(PRESENCE / "formacion.mode")
+    active_sisters = _active_sisters_from_form(form)
+    msgs: list[dict[str, object]] = []
+    if SALA_FILE.exists():
+        for line in read_text(SALA_FILE).splitlines():
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                obj = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            author = str(obj.get("author") or "lalo").strip().lower()
+            if author not in SALA_AUTHORS:
+                continue
+            media_url = _sanitize_sala_media(str(obj.get("media_url") or ""))
+            media_privacy = str(obj.get("media_privacy") or _infer_media_privacy(media_url))
+            media_hidden = False
+            if melc and media_url and media_privacy != "safe":
+                media_url = ""
+                media_hidden = True
+            msgs.append({
+                "id": str(obj.get("id") or f"sala-{len(msgs)}"),
+                "ts": str(obj.get("ts") or ""),
+                "author": author,
+                "label": str(obj.get("label") or SALA_AUTHORS.get(author, author)),
+                "role": "user" if author == "lalo" else "assistant",
+                "text": str(obj.get("text") or ""),
+                "media_url": media_url,
+                "media_privacy": media_privacy,
+                "media_hidden_melc": media_hidden,
+            })
+    return {
+        "messages": msgs[-limit:],
+        "melc": melc,
+        "active_sisters": active_sisters,
+        "active_labels": [SALA_AUTHORS[s] for s in active_sisters if s in SALA_AUTHORS],
+    }
+
+
+def _dispatch_sala_wake_async(
+    author: str,
+    label: str,
+    text: str,
+    media_url: str,
+    active_sisters: list[str],
+) -> list[str]:
+    """Despierta hermanas activas al llegar mensaje a La Sala (con guarda anti-tormenta)."""
+    targets: list[str] = []
+    if author == "lalo":
+        targets = list(active_sisters)
+    elif author in SISTER_IDS:
+        low = text.lower()
+        if "@todas" in low:
+            targets = [s for s in active_sisters if s != author]
+        else:
+            for sid in active_sisters:
+                if sid != author and f"@{sid}" in low:
+                    targets.append(sid)
+    if not targets:
+        return []
+
+    now_hhmm = datetime.datetime.now().strftime("%H:%M")
+    snippet = text.strip()
+    if media_url:
+        snippet = f"{snippet} [📷 {media_url}]".strip()
+    msg_script = KZ_HOME / "scripts" / "kz-msg.sh"
+
+    if "kz" in targets:
+        SOCIAL.mkdir(parents=True, exist_ok=True)
+        with (SOCIAL / "inbox-lalo.md").open("a", encoding="utf-8") as fh:
+            fh.write(
+                f"\n## {now_hhmm} — {label} (La Sala)\n\n"
+                f"{snippet}\n\n"
+                f"*(Responde en La Sala con `~/kz/scripts/kz-sala.sh post kz \"...\"` tras leer `kz-sala.sh read`)*\n\n— {label}\n"
+            )
+
+    remote_targets = [s for s in targets if s != "kz"]
+    if remote_targets:
+        body = (
+            f"[La Sala · {label}] {snippet}\n"
+            f"(Lee contexto con `kz-sala.sh read` y responde en el hilo común con `kz-sala.sh post <tu_id> \"...\"`)"
+        )
+        def _send_one(sid: str) -> None:
+            env = os.environ.copy()
+            env["KZ_NO_SLA"] = "1"
+            try:
+                subprocess.run(
+                    [str(msg_script), sid, body],
+                    stdout=subprocess.DEVNULL,
+                    stderr=subprocess.DEVNULL,
+                    timeout=18,
+                    env=env,
+                    check=False,
+                )
+            except (OSError, subprocess.TimeoutExpired):
+                pass
+        for sid in remote_targets:
+            threading.Thread(target=_send_one, args=(sid,), daemon=True).start()
+
+    return targets
+
+
 def load_agents_summary(form: dict[str, str]) -> list[dict[str, object]]:
     out: list[dict[str, object]] = []
+    active_sisters = _active_sisters_from_form(form)
     for meta in AGENTS_META:
         aid = meta["id"]
-        status = form.get(aid, "")
-        low = status.lower()
-        active = True if aid == "kz" else (bool(status) and "dormid" not in low and "apagad" not in low and "inactiv" not in low)
+        if aid == "sala":
+            status = "Despiertas: " + ", ".join(SALA_AUTHORS[s] for s in active_sisters if s in SALA_AUTHORS)
+            active = True
+        else:
+            status = form.get(aid, "")
+            low = status.lower()
+            inactive_tokens = (
+                "dormid", "dormir", "apagad", "inactiv", "reposo",
+                "descans", "cierre nocturno", "offline", "pausad",
+            )
+            active = True if aid == "kz" else (bool(status) and not any(tok in low for tok in inactive_tokens))
         inbox_name = meta.get("inbox") or ""
         inbox_size = 0
         last_mtime = 0
@@ -1854,6 +2010,41 @@ def run_action(action: str, payload: dict[str, object]) -> dict[str, object]:
         PRIVATE_MAPS_FILE.write_text(json.dumps(cur, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         return {"ok": True, "filename": fname, "count": len(clean)}
 
+    if action == "sala_send":
+        author = str(payload.get("author") or "lalo").strip().lower()
+        if author not in SALA_AUTHORS:
+            return {"ok": False, "error": f"Autor no permitido en La Sala: {author}"}
+        text = str(payload.get("text") or "").strip()
+        media_url = _sanitize_sala_media(str(payload.get("media_url") or ""))
+        if not text and not media_url:
+            return {"ok": False, "error": "Mensaje vacío"}
+        media_privacy = str(payload.get("media_privacy") or _infer_media_privacy(media_url)).strip().lower()
+        if media_privacy not in {"safe", "private", "intimate"}:
+            media_privacy = _infer_media_privacy(media_url)
+        if media_url and is_melc_on() and media_privacy != "safe":
+            return {"ok": False, "error": "Foto bloqueada con MELC ON"}
+        now_dt = datetime.datetime.now().astimezone()
+        iso_ts = now_dt.isoformat()
+        msg_id = f"sala-{int(now_dt.timestamp() * 1000)}-{author}"
+        label = SALA_AUTHORS[author]
+        item = {
+            "id": msg_id,
+            "ts": iso_ts,
+            "author": author,
+            "label": label,
+            "role": "user" if author == "lalo" else "assistant",
+            "text": text,
+            "media_url": media_url,
+            "media_privacy": media_privacy,
+        }
+        SOCIAL.mkdir(parents=True, exist_ok=True)
+        with SALA_FILE.open("a", encoding="utf-8") as sf:
+            sf.write(json.dumps(item, ensure_ascii=False) + "\n")
+        form = parse_kv(PRESENCE / "formacion.mode")
+        active_sisters = _active_sisters_from_form(form)
+        notified = _dispatch_sala_wake_async(author, label, text, media_url, active_sisters)
+        return {"ok": True, "message": item, "notified": notified}
+
     return {"ok": False, "error": f"Acción desconocida: {action}"}
 
 
@@ -1921,6 +2112,14 @@ class CasaZHandler(BaseHTTPRequestHandler):
             return
         if p == "/api/messages":
             self._send_json(load_chat_messages())
+            return
+        if p == "/api/sala":
+            qs = urllib.parse.parse_qs(parsed.query)
+            try:
+                limit = max(1, min(200, int((qs.get("limit") or ["80"])[0])))
+            except ValueError:
+                limit = 80
+            self._send_json(load_sala_messages(limit=limit))
             return
         if p == "/api/agent/messages":
             qs = urllib.parse.parse_qs(parsed.query)

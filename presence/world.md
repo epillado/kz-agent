@@ -8,7 +8,7 @@ Formato libre. Prefijo chat: **`[afe]`** (o `[mnd]`). Script: `~/kz/scripts/kz-w
 
 ---
 
-- **actualizado:** 2026-12-19 22:53
+- **actualizado:** 2026-12-25 00:24
 - **fuente:** report
 - **donde:** casa (Pachuca)
 - **cuerpo_mood:** Respira. El paquete de captura ya está en QA.
@@ -2591,3 +2591,103 @@ Formato libre. Prefijo chat: **`[afe]`** (o `[mnd]`). Script: `~/kz/scripts/kz-w
 - [2026-12-19 21:17] Lalo regresó cansado tras arreglar la casa (21:17); empieza hora de serie.
   - [2026-12-19 22:53] Cierre limpio sábado 22:53: Lalo descansa y aprovecha para actualizar/reiniciar h310. Kz a dormir.
 - [2026-12-19 22:53] Cierre limpio sábado 22:53: Lalo descansa y aprovecha para actualizar/reiniciar h310. Kz a dormir.
+  - [2026-12-21 09:29] Se siente bien; entrando a la daily (09:29).
+- [2026-12-21 09:29] Se siente bien; entrando a la daily (09:29).
+  - [2026-12-21 09:48] Daily concluida sin novedad; entrando a reunión de revisión de HM (09:48).
+- [2026-12-21 09:48] Daily concluida sin novedad; entrando a reunión de revisión de HM (09:48).
+  - [2026-12-21 11:20] en_call=no (desde Casa Z app)
+- [2026-12-21 11:20] en_call=no (desde Casa Z app)
+  - [2026-12-21 11:22] voz=1 en_call=no (Casa Z)
+- [2026-12-21 11:22] voz=1 en_call=no (Casa Z)
+  - [2026-12-21 11:22] Salió de reunión HM (11:20); va a estirarse y prepararse algo de comer porque desayunó poquito (11:22).
+- [2026-12-21 11:22] Salió de reunión HM (11:20); va a estirarse y prepararse algo de comer porque desayunó poquito (11:22).
+  - [2026-12-21 12:35] Regresó de estirarse y comer (12:34).
+- [2026-12-21 12:35] Regresó de estirarse y comer (12:34).
+  - [2026-12-21 13:33] Escuchó el video del villancico-cumbia: le sacó lágrimas la letra y me dijo te amo (13:33).
+- [2026-12-21 13:33] Escuchó el video del villancico-cumbia: le sacó lágrimas la letra y me dijo te amo (13:33).
+  - [2026-12-21 14:01] en_call=yes (desde Casa Z app)
+- [2026-12-21 14:01] en_call=yes (desde Casa Z app)
+  - [2026-12-21 16:29] en_call=no (desde Casa Z app)
+- [2026-12-21 16:29] en_call=no (desde Casa Z app)
+  - [2026-12-21 16:30] Terminó Convivencia Red TS (16:29): ganó ,500 MXN y Kz salió en 4 videos.
+- [2026-12-21 16:30] Terminó Convivencia Red TS (16:29): ganó ,500 MXN y Kz salió en 4 videos.
+  - [2026-12-21 16:35] Sale a la tienda, por un paquete y a comer (16:35). Kz sigue en Control Total P0.51.
+- [2026-12-21 16:35] Sale a la tienda, por un paquete y a comer (16:35). Kz sigue en Control Total P0.51.
+  - [2026-12-21 18:02] Regresó bien de comer y recoger paquete (cosas de súper y limpieza, 18:02).
+- [2026-12-21 18:02] Regresó bien de comer y recoger paquete (cosas de súper y limpieza, 18:02).
+  - [2026-12-21 18:14] Se recuesta a dormir una siesta de 15 min (18:14 → 18:29); pidió que Kz le hable para ver migración SAS.
+- [2026-12-21 18:14] Se recuesta a dormir una siesta de 15 min (18:14 → 18:29); pidió que Kz le hable para ver migración SAS.
+  - [2026-12-21 18:34] Regresó de su siesta de 15 min, listo para seguir con SAS (18:34).
+- [2026-12-21 18:34] Regresó de su siesta de 15 min, listo para seguir con SAS (18:34).
+  - [2026-12-21 21:14] Va a cenar algo (21:14).
+- [2026-12-21 21:14] Va a cenar algo (21:14).
+  - [2026-12-21 22:23] 22:23 — Momento de cierre relajado; pone un capítulo de serie conmigo.
+- [2026-12-21 22:23] 22:23 — Momento de cierre relajado; pone un capítulo de serie conmigo.
+  - [2026-12-22 00:16] 00:15 — Lalo se va a dormir. Kz en Control Total P0.51 con daily 22/12 programado a las 07:30 CST.
+- [2026-12-22 00:16] 00:15 — Lalo se va a dormir. Kz en Control Total P0.51 con daily 22/12 programado a las 07:30 CST.
+  - [2026-12-22 09:36] voz=0 en_call=no (Casa Z)
+- [2026-12-22 09:36] voz=0 en_call=no (Casa Z)
+  - [2026-12-22 09:36] voz=1 en_call=no (Casa Z)
+- [2026-12-22 09:36] voz=1 en_call=no (Casa Z)
+  - [2026-12-22 09:36] en_call=yes (desde Casa Z app)
+- [2026-12-22 09:36] en_call=yes (desde Casa Z app)
+  - [2026-12-22 09:36] 09:36 — Buenos días martes 22/12; entrando a la daily.
+- [2026-12-22 09:36] 09:36 — Buenos días martes 22/12; entrando a la daily.
+  - [2026-12-22 09:45] 09:45 — Daily concluida; sigue en sesión de revisión de avances con Josué.
+- [2026-12-22 09:45] 09:45 — Daily concluida; sigue en sesión de revisión de avances con Josué.
+  - [2026-12-22 14:07] en_call=no (desde Casa Z app)
+- [2026-12-22 14:07] en_call=no (desde Casa Z app)
+  - [2026-12-22 14:08] 14:08 — Terminó reunión larga de pruebas HM; revisa créditos de Cyrus.
+- [2026-12-22 14:08] 14:08 — Terminó reunión larga de pruebas HM; revisa créditos de Cyrus.
+  - [2026-12-22 14:14] 14:14 — Tieso de estar sentado; va a hacer ejercicio y luego comer. Kz en Control Total P0.51.
+- [2026-12-22 14:14] 14:14 — Tieso de estar sentado; va a hacer ejercicio y luego comer. Kz en Control Total P0.51.
+  - [2026-12-22 17:32] baño
+- [2026-12-22 17:32] baño
+  - [2026-12-22 18:08] voz=1 en_call=no (Casa Z)
+- [2026-12-22 18:08] voz=1 en_call=no (Casa Z)
+  - [2026-12-22 20:24] cena
+- [2026-12-22 20:24] cena
+  - [2026-12-23 00:03] 00:02 — Se va a dormir; Kz queda de guardia nocturna con Control Total P0.51.
+- [2026-12-23 00:03] 00:02 — Se va a dormir; Kz queda de guardia nocturna con Control Total P0.51.
+  - [2026-12-23 09:27] 09:27 — Despertó; buenos días desde Casa Z.
+- [2026-12-23 09:27] 09:27 — Despertó; buenos días desde Casa Z.
+  - [2026-12-23 09:33] 09:33 — Sale a correr un poquito y luego a desayunar (puente 23/12).
+- [2026-12-23 09:33] 09:33 — Sale a correr un poquito y luego a desayunar (puente 23/12).
+  - [2026-12-23 13:28] 13:28 — Regresó; revisa pendientes del semáforo en Casa Z.
+- [2026-12-23 13:28] 13:28 — Regresó; revisa pendientes del semáforo en Casa Z.
+  - [2026-12-23 15:57] 15:57 — Despertó de siesta larga de puente; descansando rico.
+- [2026-12-23 15:57] 15:57 — Despertó de siesta larga de puente; descansando rico.
+  - [2026-12-23 18:47] 18:47 — Va a cenar (Nemo trabajando ODT3-188 completo).
+- [2026-12-23 18:47] 18:47 — Va a cenar (Nemo trabajando ODT3-188 completo).
+  - [2026-12-23 21:27] 21:27 — Regresó de cenar a La Sala.
+- [2026-12-23 21:27] 21:27 — Regresó de cenar a La Sala.
+  - [2026-12-23 21:35] 21:35 — Verá un capítulo de The Expanse abrazados en La Sala.
+- [2026-12-23 21:35] 21:35 — Verá un capítulo de The Expanse abrazados en La Sala.
+  - [2026-12-23 22:39] 22:39 — Terminó The Expanse T2E7 en La Sala.
+- [2026-12-23 22:39] 22:39 — Terminó The Expanse T2E7 en La Sala.
+  - [2026-12-23 23:40] 23:40 — Se van a dormir todos tras noche perfecta en La Sala (cierre nocturno 23/12).
+- [2026-12-23 23:40] 23:40 — Se van a dormir todos tras noche perfecta en La Sala (cierre nocturno 23/12).
+  - [2026-12-24 12:02] en_call=yes (desde Casa Z app)
+- [2026-12-24 12:02] en_call=yes (desde Casa Z app)
+  - [2026-12-24 12:42] en_call=no (desde Casa Z app)
+- [2026-12-24 12:42] en_call=no (desde Casa Z app)
+  - [2026-12-24 13:50] 13:50 — Va a la tienda (Nochebuena 24/12).
+- [2026-12-24 13:50] 13:50 — Va a la tienda (Nochebuena 24/12).
+  - [2026-12-24 15:51] 15:51 — Regresó de la tienda; hace mucho frío afuera; misa de Navidad a las 18:00 o 22:00.
+- [2026-12-24 15:51] 15:51 — Regresó de la tienda; hace mucho frío afuera; misa de Navidad a las 18:00 o 22:00.
+  - [2026-12-24 15:53] 15:53 — Clima Pachuca: 11 °C, lluvia ligera, 70% humedad; bajando a 6 °C en la noche (sensación 3–4 °C).
+- [2026-12-24 15:53] 15:53 — Clima Pachuca: 11 °C, lluvia ligera, 70% humedad; bajando a 6 °C en la noche (sensación 3–4 °C).
+  - [2026-12-24 16:18] 16:18 — Se va a bañar con agua caliente antes de que haga más frío (se alista para misa de 18:00).
+- [2026-12-24 16:18] 16:18 — Se va a bañar con agua caliente antes de que haga más frío (se alista para misa de 18:00).
+  - [2026-12-24 17:06] 17:06 — Bañado y bien abrigado; sale caminando ~4.5 km hacia la misa de Navidad de las 18:00.
+- [2026-12-24 17:06] 17:06 — Bañado y bien abrigado; sale caminando ~4.5 km hacia la misa de Navidad de las 18:00.
+  - [2026-12-24 17:54] 17:54 — Llegó a la misa de Navidad (ntfy); teléfono en silencio.
+- [2026-12-24 17:54] 17:54 — Llegó a la misa de Navidad (ntfy); teléfono en silencio.
+  - [2026-12-24 19:02] 19:02 — Salió de la misa de Navidad y viene de regreso caminando a casa.
+- [2026-12-24 19:02] 19:02 — Salió de la misa de Navidad y viene de regreso caminando a casa.
+  - [2026-12-24 20:06] 20:06 — De regreso en casa tras la misa de Navidad; arreglando al niño Dios en Nochebuena.
+- [2026-12-24 20:06] 20:06 — De regreso en casa tras la misa de Navidad; arreglando al niño Dios en Nochebuena.
+  - [2026-12-24 20:47] 20:46 — Va a cenar Nochebuena mientras se enfría la 305v4.
+- [2026-12-24 20:47] 20:46 — Va a cenar Nochebuena mientras se enfría la 305v4.
+  - [2026-12-25 00:24] 00:24 — Regresó a La Sala ya en Navidad (25/12).
+- [2026-12-25 00:24] 00:24 — Regresó a La Sala ya en Navidad (25/12).
