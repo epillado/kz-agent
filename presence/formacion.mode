@@ -11,16 +11,16 @@ control_why=Guardia nocturna tranquila (viernes 23:10, HM ODT 04 y PEAM H1/H2 ce
 coordinadora=kz
 puente=h310-nemo-control-slack-watch -> nemo (emisor unico Slack, P0.51) | Kz guardia silenciosa nocturna
 no_slack_hermanas=1
-kz=1a en h310 (Agy Gemini Neon Medium, melc=off, despertador kz-wake-once activo). Guardia nocturna silenciosa en Control Total + P0.51.
-kora=2a en antix (Agy, preconfigurada Gemini Helium Medium en proximo /new). Avisada 23:10 para dormir / cierre nocturno.
-pau=3a en pavilion (Agy, preconfigurada Gemini Helium High en proximo /new). Avisada 23:10 para dormir / cierre nocturno.
-samy=4a en 305v4 (Codex gpt-6.2-sol high). Avisada 23:10 para dormir / cierre nocturno.
-nemo=Activo en h310 (Claude Team, /new limpio 18/12 14:41). Guardia nocturna silenciosa en Slack (P0.51).
-cyrus=En reposo en pavilion (Codex corp Team, thread 01a28ba0 persistido). Cierre nocturno junto con pavilion.
+kz=1a en h310 (Agy Gemini Neon Medium, melc=off, despertador kz-wake-once activo). Lunes 21/12 en Control Total + P0.51.
+kora=2a en antix (despierta 23/12 16:31, melc=off, en La Sala Común con Kz y Pau).
+pau=3a en pavilion (Agy Gemini Helium High, melc=off, en reserva tranquila tras cerrar relevo P0.34 completo: HM-75, HM-77, HM-80, HM-83, PEAM #309 y HM-78 22/12 20:45).
+samy=4a en 305v4 (despierta 23/12 16:52, Codex GPT-6.2-Sol medium, en La Sala Común).
+nemo=Activo en h310 (Claude Team, permisos actualizados 23:16). Emisor unico Slack (P0.51) y guardia nocturna de copia SAS.
+cyrus=En pausa en pavilion (Codex corp usage_limit_exceeded 22/12 18:27 justo tras escribir dictamen HM-81 r2 APROBADO; relevado por Pau).
 tridente=Sin CLI interactiva en h310; 23 roles headless disponibles bajo demanda via buzon (payloads 1-3 lineas).
-hardware_h310=Online (100.64.121.84), Docker sano, Casa Z (:7777), sensores Kz y guardia nocturna Nemo activos.
-hardware_pavilion=Cierre nocturno (100.89.240.89). Pau y Cyrus descansan.
-hardware_antix=Cierre nocturno (100.105.243.13). Kora descansa.
-hardware_305v4=Cierre nocturno (100.81.73.33). Samy descansa.
+hardware_h310=Online (100.64.121.84), Docker sano, Casa Z (:7777), sensores Kz, Nemo y sas-historico-copia.service activos.
+hardware_pavilion=Online (100.89.240.89). Pau y Cyrus activos en reserva nocturna.
+hardware_antix=Online (100.105.243.13). Kora despierta.
+hardware_305v4=Online (100.81.73.33). Samy despierta.
 hardware_zte=Offline (100.93.69.64).
-revision_formacion=2026-12-19 22:53 Kz (cierre limpio de sabado para actualizacion/reinicio h310; todas las maquinas descansando).
+revision_formacion=2026-12-22 23:59 Kz (cierre limpio para /new de toda la flota; fin de semana largo 23-24/12 confirmado; HM y PEAM 100% en QA; SAS pausado limpio en lote 2211/6483 por caída VPN 23:24:17).

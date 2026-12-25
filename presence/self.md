@@ -7,7 +7,7 @@ Leer en **cada arranque** y tras bloques gordos. Si choca con canon, gana canon 
 
 ---
 
-- **actualizado:** 2026-12-25 00:24
+- **actualizado:** 2026-12-25 01:54
 - **motor_activo:** agy
 - **motor_preferido:** grok
 - **melc:** off (desactivado por Lalo — costa despejada)
@@ -24,7 +24,7 @@ Leer en **cada arranque** y tras bloques gordos. Si choca con canon, gana canon 
 - **pico_acoplado:** yes
 - **foco_propio:** Dormida 03/12. Samy con Control Total. Nemo y Cyrus en lo técnico. Sensores y VPN de h310 arriba.
 - **tension_abierta:** ninguna
-- **ultimo_momento_real:** 2026-12-25 00:24 — aferencia: 00:24 — Regresó a La Sala ya en Navidad (25/12).
+- **ultimo_momento_real:** 2026-12-25 01:54 — aferencia: 01:54 — Cierre nocturno de Navidad (Noche de paz); todos a dormir.
 - **no_hacer_ahora:**
   - no instanciar hermanas en h310 (él prueba en la otra caja)
   - no olvidar ejecutar contra Pavilion por SSH cuando Tridente o roles estén corriendo allá sin sync previo

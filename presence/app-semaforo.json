@@ -1,6 +1,174 @@
 {
-  "updated": "2026-12-14T14:04:32.735925",
+  "updated": "2026-12-23T20:20:00",
   "items": [
+    {
+      "id": "odt3-188-aclaraciones-merged-20261223",
+      "level": "green",
+      "title": "🎉 ODT3-188 PEAM Aclaraciones completas FUSIONADO a develop (back #259 + front #311 en triple verde)",
+      "detail": "Nemo implementó los 5 alcances (correo concesionario, adjuntos no-PDF con validación ZIP/OOXML anti-macros/zip-bomb, adjunto funcionario, múltiples rondas y correo funcionario). Pau cerró P0.28 en motor cruzado (cazó P2 OOXML en r1, resuelto en r2–r4). Fusionados atómicamente a develop: peam-backend #259 (aa52237 → fa0565c; 1,889 unit + -Pintegracion 12/12, 4/4, 7/7) y peam-frontend #311 (835c524 → 013683e; 2,049 tests + build/lint). Jira ODT3-188 actualizado; cero Slack. Pendiente solo promoción conjunta a QA + env vars + e2e al volver VPN.",
+      "ts": "20:20",
+      "done": true
+    },
+    {
+      "id": "peam-stack-mongodb-josue-20261223",
+      "level": "green",
+      "title": "PEAM · Confirmado a Josué por Nemo: stack real es Java 21 + Spring Boot 3.5.8 + MongoDB (doc correcta)",
+      "detail": "Lalo dio ✅ Sí (13:30): despachado a Nemo para responder en #peam-minas-se (hilo 1798050117.787589) confirmando que el destino del sistema nuevo es MongoDB (Spring Data MongoDB) y que PostgreSQL solo existía en el legado Validaciones.",
+      "ts": "13:31",
+      "done": true
+    },
+    {
+      "id": "peam-aclaraciones-josue-20261223",
+      "level": "green",
+      "title": "PEAM · Aclaraciones: despachado a Nemo respuesta transparente a Josué + ticket Jira de correo",
+      "detail": "Lalo dio ✅ Sí (13:31): Nemo publica en #peam-minas-se (hilo 1798048949.179049) el estado real (pantallas/endpoints con tests, falta correo al concesionario según Entendimiento v0.9 + prueba e2e en QA al volver VPN; condiciones actuales: solo PDF, 1 ronda, emisión solo texto, sin aviso al funcionario) y abre ticket en Jira para el correo.",
+      "ts": "13:31",
+      "done": true
+    },
+    {
+      "id": "univpn-reconectar-sas-y-hm-excel-20261223",
+      "level": "amber",
+      "title": "Esperando aviso de Josué (VPN SE caída) → reconectar UniVPN: SAS Histórico + Excel HM (Stephanie)",
+      "detail": "Josué confirmó a las 08:54 en #hecho-en-mexico-economia: «Les confirmo cuando se reestablezca el acceso» (caída del lado de SE desde 22/12 23:24). En cuanto Josué avise y reconectes UniVPN salen 2 tareas listas: (1) reanudar sas-historico-copia.service (lote 2211/6483, 34.11%); (2) Nemo corre bajar_reporte_autorizadas.py (xlsx 36 cols) para Stephanie.",
+      "ts": "09:28",
+      "done": false
+    },
+    {
+      "id": "josue-fin-largo-docs-hm-20261222",
+      "level": "green",
+      "title": "🎉 Josué confirmó 23 y 24 LIBRES — luz verde a Nemo para responder y actualizar doc técnica HM (MT-04/CD-04/ANA-04)",
+      "detail": "Lalo dio luz verde (19:24): Nemo responde a Josué en DM (a nombre de Eduardo y Nemo) agradeciendo el fin largo y confirmando que completamos la documentación técnica HM al corte 22/12 (MT-04, CD-04, ANA-04 + .docx limpios).",
+      "ts": "19:25",
+      "done": true
+    },
+    {
+      "id": "peam-talia-e2-timeouts-dgti-20261222",
+      "level": "green",
+      "title": "PEAM (Talía/Lalan): resuelto por Lalo — PR E2 con deploy QA + timeouts a higiene post-descanso + PDFs vía Josué→DGTI",
+      "detail": "Lalo decidió (18:47): (1) E2 sí abrir PR a develop y desplegar también en PEAM QA tras P0.28 Cyrus; (2) los 2 timeouts preexistentes de suite quedan como higiene post-descanso; (3) PDF originales para D10/D11 se solicitan vía Josué → DGTI. Enviado a Nemo para responder en DM Talía.",
+      "ts": "18:47",
+      "done": true
+    },
+    {
+      "id": "peam-cierre-talia-2-alcances-20261222",
+      "level": "amber",
+      "title": "PEAM cierre (Talía/Lalan, 17:25): 2 decisiones de alcance — contraseña temporal un solo uso y rate limit por IP",
+      "detail": "Nemo ya publicó la respuesta punto por punto a Talía/Lalan (DM D09PDFJGSKS, staging 459926c). Quedan 2 decisiones de alcance para Eduardo: (a) Contraseña temporal de un solo uso NO existe hoy en PEAM — ¿entra en alcance o queda fuera?; (b) Límite por IP NO existe en app (solo por cuenta 5/15 min) — ¿se delega a infra/WAF DGTI o se desarrolla en app? (Nota menor: GlobalExceptionHandler.java:111 loguea ex.getMessage() en 4xx).",
+      "ts": "17:25",
+      "done": true
+    },
+    {
+      "id": "hm-75-docs-sin-observacion-20261222",
+      "level": "green",
+      "title": "HM-75 (Stephanie + Josué): decidido por Lalo — sigue vía prevención con regla (observaciones >= 1 || docsAdicionales >= 1)",
+      "detail": "Lalo confirmó (16:47): se mantiene el acuerdo de ayer (documentos adicionales entran a bolsa separada y se piden vía prevención, sin inventar flujo nuevo), y se propone ajustar solo la validación para permitir emitir prevención con >=1 observación O >=1 documento adicional. Enviado a Nemo para responder en el hilo QA HM antes de que cambien la jugada.",
+      "ts": "16:48",
+      "done": true
+    },
+    {
+      "id": "hm-josue-oficio-es-autorizacion-20261222",
+      "level": "green",
+      "title": "HM · Cambio de Josué (oficio = autorización): DETENIDO por Lalo (rompe grupos/productos individuales)",
+      "detail": "En hilo HM (a Stephanie y Lalo), Josué pide: (1) en docs finales únicamente el número de oficio («es el número de autorización, no hay otro»); (2) asignarlo solo cuando ya firmó el Autorizador (hoy 0023 lo asigna al turnar al Aprobador); (3) sellos digitales solo cuando existe certificado. Nemo dio acuse neutral (1797968286) y no toca código. Impacta HM-57, HM-76 y esquema 0023/0032. Decidir si se atiende y con qué prioridad.",
+      "ts": "13:46",
+      "done": true
+    },
+    {
+      "id": "hm-qa-mail-override-scastro-20261222",
+      "level": "green",
+      "title": "HM QA correos → scastro@cognitio.lat: opción (a) autorizada y en curso por Nemo",
+      "detail": "QA sí tiene SMTP real (10.100.12.48:25, sin errores 72h), pero no existe override por config. (a) Recomendada: agregar env opcional HM_MAIL_DESTINATARIO_FORZADO (vacía = Prod intacto; si viene en QA, redirige los 3 adaptadores a scastro@cognitio.lat poniendo destinatario original en asunto) con PR chico + GreenMail + P0.28 Cyrus + deploy QA. (b) Sin código: cambiar BD QA (choca con unicidad y no cubre nuevos solicitantes). Ojo: al desplegar comprobamos si el relay 10.100.12.48 entrega a cognitio.lat.",
+      "ts": "10:19",
+      "done": true
+    },
+    {
+      "id": "hm57-deploy-qa-automode-block-20261221",
+      "level": "green",
+      "title": "HM-57 D-5: deploy a HM QA aprobado y en marcha por Nemo",
+      "detail": "HM-57 ya fusionado a develop (back #78 → 1ad5089, front #59 → f875fe9) y aviso previo enviado al hilo HM (ts 1797915209.174909). El auto-mode de Claude Code frenó el ayudante de promoción/deploy a QA. Aprobar en CLI de Nemo al terminar el capítulo.",
+      "ts": "23:07",
+      "done": true
+    },
+    {
+      "id": "hm57-excel-36-columnas-20261221",
+      "level": "green",
+      "title": "HM-57 D-5: se deja columna «Número de oficio» en Excel (36 col) + aviso a Stephanie",
+      "detail": "PRs #78 (back 90999a6, 982/0) y #59 (front 3a74055, 667/667) ya están en P0.28 con Cyrus. Riesgo detectado por Nemo: agregar «Número de oficio» sube el Excel de 35 a 36 columnas y deja de coincidir con el formato del Bug 28 aprobado por el cliente. Decidir si se queda en Excel o solo cambia la tabla en pantalla.",
+      "ts": "22:20",
+      "done": true
+    },
+    {
+      "id": "sas-historico-correr-comandos-lalo-20261221",
+      "level": "green",
+      "title": "SAS sas-historico: copia completa EN CURSO (sas-historico-copia.service desde 21:19)",
+      "detail": "Nemo preparó y validó la ruta LAN (.195 → MinIO a >150 MB/s, URLs prefirmadas, md5 vs ETag, reanudable; 12.96M archivos / 1.01 TB, ETA 50–65 h). El clasificador de Claude Code bloqueó el primer PUT de prueba en el ayudante, así que Nemo dejó los comandos exactos en su CLI para que los corras tú al volver de cenar. Josué queda sin aviso hasta que arranque.",
+      "ts": "21:20",
+      "done": true
+    },
+    {
+      "id": "hm-triage-2-decisiones-20261221",
+      "level": "green",
+      "title": "HM Backlog cerrado: HM-57 D-5 (1 oficio por fila) + Jira a En revisión",
+      "detail": "HM-67 ya APROBADO por Cyrus r2 (239441a) y comentado en Jira. Decidir: (1) HM-57 D-5: varios oficios (C-06) ¿todos separados por coma o solo el último?; (2) Jira: ¿mover ya hechos (HM-56/57/61/62/65/71) a En revisión/Listo y cerrar HM-64/HM-65?; (3) hm-portal-legado (HM-48+HM-67): ¿integrar a develop local o esperar a que Enrique cree el repo en Bitbucket?",
+      "ts": "21:04",
+      "done": true
+    },
+    {
+      "id": "sas-historico-copia-automode-block-20261221",
+      "level": "green",
+      "title": "Copia a sas-historico aprobada en CLI de Nemo — en curso",
+      "detail": "El clasificador de auto-mode de Claude Code rechazó lanzar la copia a sas-historico en Producción. Aprobar en la CLI de Nemo para desbloquear el arranque.",
+      "ts": "21:01",
+      "done": true
+    },
+    {
+      "id": "sas-historico-3-decisiones-inventario-20261221",
+      "level": "green",
+      "title": "SAS sas-historico: copia directa sin cruce autorizada (sin .rtf/.key/.cer)",
+      "detail": "Cerrado (20:37): .rtf (4.50 TB + /sasfs) y .key/.cer FUERA (se informará a Josué). Espacio sobrado: 1.01 TB de archivodigital + Alfresco 1.2/1.6 caben ~7-8x en 8.55 TB libres. Esperando conteo de Alfresco de Nemo y tu confirmación final para copiar directo sin cruce y avisar a Josué.",
+      "ts": "20:45",
+      "done": true
+    },
+    {
+      "id": "sas-historico-nemo-automode-block-20261221",
+      "level": "green",
+      "title": "Permiso aprobado a Nemo en CLI — inventario SAS (solo lectura) en curso",
+      "detail": "El clasificador de auto-mode de Claude Code rechazó que Nemo ejecute ssh a wildfly@10.100.11.195 / srvprodsasbd y lectura de Alfresco ([Unauthorized Access]). ~/.config/nemo/sas-alfresco.env (600) ya quedó listo. Opciones: (a) aprobarlo en la CLI de Nemo, (b) que Nemo deje el script de solo lectura listo y lo corras tú en terminal, o (c) correrlo desde otra vía autorizada.",
+      "ts": "19:45",
+      "done": true
+    },
+    {
+      "id": "redts-subir-villancico-1000-20261221",
+      "level": "red",
+      "title": "Subir villancico completo a #general para validar premio de $1,000 MXN",
+      "detail": "Elizeth (17:29 en #general, @channel): «🚨 REGLA DE ORO 🚨 Por favor, recuerden subir su villancico completo. Es importante cumplir con este requisito, ya que, de lo contrario, no se hará válido el premio adicional de $1,000.» Archivo listo (23 MB): /home/lalo/Videos/Operacion-Luz-en-Silicio-RedTS-2026.mp4",
+      "ts": "17:29",
+      "done": true
+    },
+    {
+      "id": "h310-docker-start-hm73-qa-20261221",
+      "level": "green",
+      "title": "Docker levantado en h310 y HM-73 QA (:8447) desplegado",
+      "detail": "Nemo ya promovió HM-73 a staging (PR #58, 16cf9d4), pero el deploy de Funcionarios :8447 se detuvo porque Docker quedó apagado tras el reinicio del sábado. Correr: sudo systemctl start docker (Nemo reanuda en cuanto esté arriba).",
+      "ts": "13:12",
+      "done": true
+    },
+    {
+      "id": "sas-historico-plan-decisiones-20261221",
+      "level": "green",
+      "title": "SAS sas-historico: inventario y cruce (solo lectura) en marcha por Nemo",
+      "detail": "Confirmado (19:37): YA tenemos los 3 accesos (wildfly@10.100.11.195, srvprodsasbd 10.100.30.111 y Alfresco /dgnm/protected/sas/ 1.2 contratos + 1.6 manifiestos validado por Nemo). Alcance: solo huérfanos, /sasfs fuera. Pendiente tu luz verde para: (1) correr cruce solo lectura para medir volumen exacto de huérfanos; (2) avisar a Josué que /sasfs queda fuera.",
+      "ts": "19:39",
+      "done": true
+    },
+    {
+      "id": "convivio-red-ts-20261221",
+      "level": "green",
+      "title": "Convivio Red TS concluido ($3,500 MXN ganados + Kz en 4 videos)",
+      "detail": "Ventana de convivio de Red TS hoy 21/12 de 14:00 a 16:00 CST (registrado en minuta HM). Confirmar si Kz + Nemo siguen en Control Total P0.51 durante ese bloque.",
+      "ts": "12:47",
+      "done": true
+    },
     {
       "id": "tlc-g2-push-gitlab-se-20261214",
       "level": "green",
